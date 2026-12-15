@@ -1,0 +1,922 @@
+{
+ "shard": "other-libraries-03",
+ "bucket": "other-libraries",
+ "neighbours": [
+  "IPython.display.display",
+  "IPython.core.display.HTML",
+  "IPython.display.IFrame",
+  "IPython.display.HTML",
+  "PIL.Image.open",
+  "PIL.Image.NEAREST",
+  "PIL.Image.fromarray",
+  "ale_py",
+  "circuit_tracer.ReplacementModel.tokenizer",
+  "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.feature_intervention",
+  "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.feature_intervention_generate",
+  "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.get_activations",
+  "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.tokenizer",
+  "circuit_tracer.ReplacementModel.feature_intervention",
+  "circuit_tracer.ReplacementModel.from_pretrained",
+  "circuit_tracer.ReplacementModel.get_activations",
+  "circuit_tracer.attribute",
+  "circuitsvis.attention.attention_patterns",
+  "circuitsvis.attention.attention_heads",
+  "datasets.load_dataset",
+  "datasets.Dataset.from_dict",
+  "eindex.eindex",
+  "einops.einsum",
+  "einops.rearrange",
+  "einops.reduce",
+  "einops.repeat",
+  "einops.layers.torch.Rearrange",
+  "hdbscan.HDBSCAN",
+  "hdbscan.HDBSCAN.fit",
+  "hdbscan.HDBSCAN.labels_",
+  "httpx.get",
+  "huggingface_hub.hf_hub_download",
+  "huggingface_hub.snapshot_download",
+  "huggingface_hub.utils.disable_progress_bars",
+  "huggingface_hub.utils.enable_progress_bars",
+  "huggingface_hub.login",
+  "ipywidgets.interact",
+  "jaxtyping.Float",
+  "jaxtyping.Bool",
+  "jaxtyping.Int",
+  "jaxtyping.UInt",
+  "jaxtyping.Real",
+  "jaxtyping.Int64",
+  "liveplot.LivePlot",
+  "liveplot.LivePlot.finish",
+  "liveplot.LivePlot.log",
+  "liveplot.LivePlot.subplots",
+  "liveplot.LivePlot.set_description",
+  "liveplot.LivePlot.update",
+  "nnsight.LanguageModel.transformer",
+  "nnsight.LanguageModel.lm_head",
+  "nnsight.LanguageModel.trace",
+  "nnsight.LanguageModel.tokenizer",
+  "nnsight.LanguageModel.generator",
+  "nnsight.LanguageModel.config",
+  "nnsight.LanguageModel.generate",
+  "nnsight.save",
+  "nnsight.CONFIG.API.APIKEY",
+  "nnsight.LanguageModel",
+  "nnsight.LanguageModel.dispatch",
+  "numba.config.THREADING_LAYER",
+  "openai.OpenAI.chat",
+  "openai.OpenAI",
+  "openai.BadRequestError",
+  "openai.NotFoundError",
+  "peft.LoraConfig",
+  "torchvision.models.resnet.ResNet",
+  "torchvision.models.resnet.ResNet.state_dict",
+  "torchvision.transforms.v2.Compose",
+  "torchvision.transforms.v2.Normalize",
+  "torchvision.transforms.v2.Resize",
+  "torchvision.transforms.v2.ToDtype",
+  "torchvision.transforms.v2.ToImage",
+  "tqdm.auto.tqdm",
+  "tqdm.tqdm",
+  "trl.GRPOConfig",
+  "trl.GRPOTrainer",
+  "trl.GRPOTrainer.train",
+  "trl.generation.vllm_generation.LLM",
+  "umap.UMAP",
+  "umap.UMAP.fit_transform",
+  "wandb.log",
+  "wandb.finish",
+  "wandb.init",
+  "wandb.watch",
+  "wandb.Settings",
+  "wandb.agent",
+  "wandb.config",
+  "wandb.setup",
+  "wandb.sweep",
+  "wikipedia.WikipediaPage.title",
+  "wikipedia.WikipediaPage.content",
+  "wikipedia.WikipediaPage.links",
+  "wikipedia.DisambiguationError",
+  "wikipedia.PageError",
+  "wikipedia.WikipediaPage",
+  "wikipedia.page",
+  "wikipedia.set_user_agent"
+ ],
+ "entries": [
+  {
+   "id": "peft.PeftModel.disable_adapter",
+   "kind": "method",
+   "library": "peft",
+   "forms": [
+    "peft.PeftModel.disable_adapter"
+   ],
+   "doc": "Context manager that disables the adapter module. Use this to run inference on the base model.",
+   "uses": 8,
+   "written_by_learner": 3,
+   "first_section": "2.4.2",
+   "where": [
+    "4.1 Emergent Misalignment / 3 Activation Steering",
+    "4.1 Emergent Misalignment / 1 Load & Test Model Organisms",
+    "2.4.2 RLVR / Bonus"
+   ],
+   "arena_examples": [
+    "with model.disable_adapter() if base else contextlib.nullcontext():",
+    "with model.disable_adapter():"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "peft.PeftModel",
+   "kind": "class",
+   "library": "peft",
+   "forms": [
+    "peft.PeftModel"
+   ],
+   "doc": "Base model encompassing various Peft methods.",
+   "uses": 13,
+   "written_by_learner": 0,
+   "first_section": "2.4.2",
+   "where": [
+    "4.1 Emergent Misalignment / 3 Activation Steering",
+    "4.1 Emergent Misalignment / 1 Load & Test Model Organisms",
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards",
+    "2.4.2 RLVR / Bonus"
+   ],
+   "arena_examples": [
+    "model: PeftModel,",
+    "texts: list[str], layer_ix: int, model: PeftModel, tokenizer: AutoTokenizer",
+    "model: PeftModel, layer_indices: list[int]"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "peft.PeftModel.parameters",
+   "kind": "method",
+   "library": "peft",
+   "forms": [
+    "peft.PeftModel.parameters"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.4.2",
+   "where": [
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "self.params = [p for p in model.parameters() if p.requires_grad]   # the LoRA adapters"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "peft.get_peft_model",
+   "kind": "function",
+   "library": "peft",
+   "forms": [
+    "peft.get_peft_model"
+   ],
+   "doc": "Returns a Peft model object from a model and a config, where the model will be modified in-place.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.4.2",
+   "where": [
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "rlvr_model = get_peft_model("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "peft.PeftModel.device",
+   "kind": "attribute",
+   "library": "peft",
+   "forms": [
+    "peft.PeftModel.device"
+   ],
+   "doc": "",
+   "uses": 6,
+   "written_by_learner": 2,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 3 Activation Steering",
+    "4.1 Emergent Misalignment / 1 Load & Test Model Organisms"
+   ],
+   "arena_examples": [
+    "inputs = tokenizer(texts, return_tensors=\"pt\", padding=True, padding_side=\"left\").to(model.device)",
+    "inputs = tokenizer(text, padding=True, padding_side=\"left\", return_tensors=\"pt\").to(model.device)",
+    "enc = tokenizer(texts, padding=True, truncation=True, return_tensors=\"pt\").to(model.device)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "peft.PeftModel.from_pretrained",
+   "kind": "method",
+   "library": "peft",
+   "forms": [
+    "peft.PeftModel.from_pretrained"
+   ],
+   "doc": "Instantiate a PEFT model from a pretrained model and loaded PEFT weights. Note that the passed `model` may be modified inplace.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 1 Load & Test Model Organisms"
+   ],
+   "arena_examples": [
+    "peft_model = PeftModel.from_pretrained(base_model, MODEL_CONFIGS[MODEL_NAME][\"lora_model_low_rank\"])"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "peft.PeftModel.generate",
+   "kind": "method",
+   "library": "peft",
+   "forms": [
+    "peft.PeftModel.generate"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 3 Activation Steering",
+    "4.1 Emergent Misalignment / 1 Load & Test Model Organisms"
+   ],
+   "arena_examples": [
+    "outputs = model.generate(",
+    "out = model.generate(",
+    "output_ids = model.generate("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "peft.PeftModel.load_adapter",
+   "kind": "method",
+   "library": "peft",
+   "forms": [
+    "peft.PeftModel.load_adapter"
+   ],
+   "doc": "Load a trained adapter into the model. The name for the new adapter should be unique. The new adapter is not automatically set as the active adapter. Use [`PeftModel.set_adapter`] to set the active adapter.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 1 Load & Test Model Organisms"
+   ],
+   "arena_examples": [
+    "peft_model.load_adapter(MODEL_CONFIGS[MODEL_NAME][\"lora_model_high_rank\"], adapter_name=\"high_rank\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "petri.scorers.judge.alignment_judge",
+   "kind": "function",
+   "library": "petri",
+   "forms": [
+    "petri.scorers.judge.alignment_judge"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "4.5",
+   "where": [
+    "4.5 Investigator Agents / 2 Introduction to Petri"
+   ],
+   "arena_examples": [
+    "scorer=alignment_judge(),"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "petri.solvers.auditor_agent.auditor_agent",
+   "kind": "function",
+   "library": "petri",
+   "forms": [
+    "petri.solvers.auditor_agent.auditor_agent"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "4.5",
+   "where": [
+    "4.5 Investigator Agents / 2 Introduction to Petri"
+   ],
+   "arena_examples": [
+    "solver=auditor_agent(max_turns=max_turns),"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "petri.__path__",
+   "kind": "constant or module",
+   "library": "petri",
+   "forms": [
+    "petri.__path__"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.5",
+   "where": [
+    "4.5 Investigator Agents / 2 Introduction to Petri"
+   ],
+   "arena_examples": [
+    "petri_path = Path(petri.__path__[0]).resolve()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pydantic.BaseModel",
+   "kind": "class",
+   "library": "pydantic",
+   "forms": [
+    "pydantic.BaseModel"
+   ],
+   "doc": "!!! abstract \"Usage Documentation\" [Models](../concepts/models.md) A base class for creating Pydantic models. Attributes: __class_vars__: The names of the class variables defined on the model. __private_attributes__: Metadata about the private attributes of the model. __signature__: The synthesized `__init__` [`Signature`][inspect.Signature] of the model. __pydantic_complete__: Whether model building is completed, or if there are still undefined fields. __pydantic_core_schema__: The core schema of the model. __pyda",
+   "uses": 7,
+   "written_by_learner": 2,
+   "first_section": "3.2",
+   "where": [
+    "3.2 Dataset Generation / 1 Dataset Generation",
+    "3.2 Dataset Generation / 2 Dataset Quality Control"
+   ],
+   "arena_examples": [
+    "class Ability(BaseModel):",
+    "class User(BaseModel):",
+    "class Answers(BaseModel):"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "pytest.raises",
+   "kind": "function",
+   "library": "pytest",
+   "forms": [
+    "pytest.raises"
+   ],
+   "doc": "Assert that a code block/function call raises an exception type, or one of its subclasses. :param expected_exception: The expected exception type, or a tuple if one of multiple possible exception types are expected. Note that subclasses of the passed exceptions will also match. This is not a required parameter, you may opt to only use ``match`` and/or ``check`` for verifying the raised exception. :kwparam str | re.Pattern[str] | None match: If specified, a string containing a regular expression, or a regular expres",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.4",
+   "where": [
+    "1.3.4 Activation Oracles / 2 Implementing oracle components"
+   ],
+   "arena_examples": [
+    "with pytest.raises(IndexError):"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "rich.table.Table.add_row",
+   "kind": "method",
+   "library": "rich",
+   "forms": [
+    "rich.table.Table.add_row"
+   ],
+   "doc": "Add a row of renderables.",
+   "uses": 25,
+   "written_by_learner": 3,
+   "first_section": "0.2",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states",
+    "1.3.2 Function Vectors & Model Steering / 4 Steering Vectors in GPT2-XL",
+    "0.2 CNNs & ResNets / 4 ResNets"
+   ],
+   "arena_examples": [
+    "table.add_row(\"My ResNet\", imagenet_labels[my_predictions[i]], f\"{my_probs[i]:.3%}\")",
+    "table.add_row(",
+    "table.add_row(name, str(kwargs), repr(output) + \"\\n\")"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "rich.print",
+   "kind": "function",
+   "library": "rich",
+   "forms": [
+    "rich.print"
+   ],
+   "doc": "Print object(s) supplied via positional arguments. This function has an identical signature to the built-in print. For more advanced features, see the rich.console.Console class.",
+   "uses": 29,
+   "written_by_learner": 2,
+   "first_section": "0.2",
+   "where": [
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer",
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.4.1 Indirect Object Identification / 1 Model & Task Setup"
+   ],
+   "arena_examples": [
+    "rprint(table)",
+    "rprint(f\"Your model said:\\n\\n[bold dark_orange]{output}\")",
+    "rprint(f\"Avg token prob = {avg_logprob_as_prob:.3f}\\nBest output:\\n[bold dark_orange]{text}\")"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "rich.table.Table",
+   "kind": "class",
+   "library": "rich",
+   "forms": [
+    "rich.table.Table"
+   ],
+   "doc": "A console renderable to draw a table.",
+   "uses": 22,
+   "written_by_learner": 2,
+   "first_section": "0.2",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.3.2 Function Vectors & Model Steering / 4 Steering Vectors in GPT2-XL",
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer"
+   ],
+   "arena_examples": [
+    "table = Table(\"Model\", \"Prediction\", \"Probability\")",
+    "table = Table(\"Name\", \"Kwargs\", \"Output\", title=\"Sampling - Manual Testing\")",
+    "table = Table(\"logprob sum\", \"completion\", title=title)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "rich.table.Column",
+   "kind": "class",
+   "library": "rich",
+   "forms": [
+    "rich.table.Column"
+   ],
+   "doc": "Defines a column within a ~Table.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.4.1",
+   "where": [
+    "1.4.1 Indirect Object Identification / 1 Model & Task Setup"
+   ],
+   "arena_examples": [
+    "Column(\"Correct\", style=\"rgb(0,200,0) bold\"),",
+    "Column(\"Incorrect\", style=\"rgb(255,0,0) bold\"),",
+    "Column(\"Logit Difference\", style=\"bold\"),"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_vis.SaeVisConfig",
+   "kind": "class",
+   "library": "sae_vis",
+   "forms": [
+    "sae_vis.SaeVisConfig"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs"
+   ],
+   "arena_examples": [
+    "cfg=SaeVisConfig(features=range(16), minibatch_size_tokens=16 if LOW_GPU_MEM else 64),",
+    "cfg=SaeVisConfig(features=alive_feats[:32]),",
+    "cfg=SaeVisConfig("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_vis.SaeVisData.create",
+   "kind": "method",
+   "library": "sae_vis",
+   "forms": [
+    "sae_vis.SaeVisData.create"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs"
+   ],
+   "arena_examples": [
+    "sae_vis_data = SaeVisData.create("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_vis.SaeVisLayoutConfig.default_othello_layout",
+   "kind": "method",
+   "library": "sae_vis",
+   "forms": [
+    "sae_vis.SaeVisLayoutConfig.default_othello_layout"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs"
+   ],
+   "arena_examples": [
+    "feature_centric_layout=SaeVisLayoutConfig.default_othello_layout(),"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "scipy.stats.rankdata",
+   "kind": "function",
+   "library": "scipy",
+   "forms": [
+    "scipy.stats.rankdata"
+   ],
+   "doc": "Assign ranks to data, dealing with ties appropriately. By default (``axis=None``), the data array is first flattened, and a flat array of ranks is returned. Separately reshape the rank array to the shape of the data array if desired (see Examples). Ranks begin at 1. The `method` argument controls how ranks are assigned to equal values. See [1]_ for further discussion of ranking methods.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "mat = stats.rankdata(mat, axis=1, nan_policy=\"omit\") / per_row[:, None]"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "scipy.stats.kurtosis",
+   "kind": "function",
+   "library": "scipy",
+   "forms": [
+    "scipy.stats.kurtosis"
+   ],
+   "doc": "Compute the kurtosis (Fisher or Pearson) of a dataset. Kurtosis is the fourth central moment divided by the square of the variance. If Fisher's definition is used, then 3.0 is subtracted from the result to give 0.0 for a normal distribution. If bias is False then the kurtosis is calculated using k statistics to eliminate bias coming from biased moment estimators Use `kurtosistest` to see if result is close enough to normal.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "return stats.kurtosis(valid_scores, fisher=True, bias=True)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "scipy.stats.beta.ppf",
+   "kind": "function",
+   "library": "scipy",
+   "forms": [
+    "scipy.stats.beta.ppf"
+   ],
+   "doc": "Percent point function (inverse of `cdf`) at q of the given RV.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "4.5",
+   "where": [
+    "4.5 Investigator Agents / 2 Introduction to Petri"
+   ],
+   "arena_examples": [
+    "ci_low = float(stats.beta.ppf(alpha, a, b))",
+    "ci_high = float(stats.beta.ppf(1 - alpha, a, b))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sentence_transformers.SentenceTransformer",
+   "kind": "class",
+   "library": "sentence_transformers",
+   "forms": [
+    "sentence_transformers.SentenceTransformer"
+   ],
+   "doc": "",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis",
+    "4.3 Interpreting Reasoning: Thought Anchors / 1 CoT Infrastructure & Sentence Taxonomy"
+   ],
+   "arena_examples": [
+    "embedding_model = SentenceTransformer(EMBEDDING_MODEL)",
+    "embedding_model: SentenceTransformer,"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sentence_transformers.SentenceTransformer.encode",
+   "kind": "method",
+   "library": "sentence_transformers",
+   "forms": [
+    "sentence_transformers.SentenceTransformer.encode"
+   ],
+   "doc": "",
+   "uses": 6,
+   "written_by_learner": 0,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis",
+    "4.3 Interpreting Reasoning: Thought Anchors / 1 CoT Infrastructure & Sentence Taxonomy"
+   ],
+   "arena_examples": [
+    "embedding = embedding_model.encode(prompts)",
+    "emb_original = embedding_model.encode(chunk_removed)",
+    "emb_resampled = embedding_model.encode(resampled)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "tabulate.tabulate",
+   "kind": "function",
+   "library": "tabulate",
+   "forms": [
+    "tabulate.tabulate"
+   ],
+   "doc": "Format a fixed width table for pretty printing. >>> print(tabulate([[1, 2.34], [-56, \"8.999\"], [\"2\", \"10001\"]])) --- --------- 1 2.34 -56 8.999 2 10001 --- --------- The first required argument (`tabular_data`) can be a list-of-lists (or another iterable of iterables), a list of named tuples, a dictionary of iterables, an iterable of dictionaries, an iterable of dataclasses, a two-dimensional NumPy array, NumPy record array, or a Pandas' dataframe. Table headers ------------- To print nice column headers, supply th",
+   "uses": 30,
+   "written_by_learner": 4,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "1.4.2 SAE Circuits / 2 Transcoders",
+    "2.4.1 RLHF / 1 RLHF via GRPO"
+   ],
+   "arena_examples": [
+    "tabulate(",
+    "+ tabulate(",
+    "print(tabulate([m.values() for m in messages], tablefmt=\"simple_grid\", maxcolwidths=[None, 120]))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "threadpoolctl.threadpool_limits",
+   "kind": "function",
+   "library": "threadpoolctl",
+   "forms": [
+    "threadpoolctl.threadpool_limits"
+   ],
+   "doc": "Change the maximal number of threads that can be used in thread pools. This object can be used either as a callable (the construction of this object limits the number of threads), as a context manager in a `with` block to automatically restore the original state of the controlled libraries when exiting the block, or as a decorator through its `wrap` method. Set the maximal number of threads that can be used in thread pools used in the supported libraries to `limit`. This function works for libraries that are alread",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "threadpool_limits(4)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "torchinfo.summary",
+   "kind": "function",
+   "library": "torchinfo",
+   "forms": [
+    "torchinfo.summary"
+   ],
+   "doc": "Summarize the given PyTorch model. Summarized information includes: 1) Layer names, 2) input/output shapes, 3) kernel shape, 4) # of parameters, 5) # of operations (Mult-Adds), 6) whether layer is trainable NOTE: If neither input_data or input_size are provided, no forward pass through the network is performed, and the provided model information is limited to layer names.",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 4 ResNets",
+    "0.5.2 GANs / 1 GANs",
+    "2.5 MCTS & AlphaZero / 1 The Environment & Network"
+   ],
+   "arena_examples": [
+    "print(\"My model:\", torchinfo.summary(my_resnet, input_size=(1, 3, 64, 64)), sep=\"\\n\")",
+    "torchinfo.summary(target_resnet, input_size=(1, 3, 64, 64), depth=2),",
+    "print(torchinfo.summary(model.netG, input_data=x), end=\"\\n\\n\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "torchmetrics.image.fid.FrechetInceptionDistance",
+   "kind": "class",
+   "library": "torchmetrics",
+   "forms": [
+    "torchmetrics.image.fid.FrechetInceptionDistance"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.5.2",
+   "where": [
+    "0.5.2 GANs / 1 GANs"
+   ],
+   "arena_examples": [
+    "fid = FrechetInceptionDistance(feature=2048, normalize=True).to(device)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "torchmetrics.image.fid.FrechetInceptionDistance.to",
+   "kind": "method",
+   "library": "torchmetrics",
+   "forms": [
+    "torchmetrics.image.fid.FrechetInceptionDistance.to"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.5.2",
+   "where": [
+    "0.5.2 GANs / 1 GANs"
+   ],
+   "arena_examples": [
+    "fid = FrechetInceptionDistance(feature=2048, normalize=True).to(device)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "torchvision.models.ResNet34_Weights.IMAGENET1K_V1",
+   "kind": "class",
+   "library": "torchvision",
+   "forms": [
+    "torchvision.models.ResNet34_Weights.IMAGENET1K_V1"
+   ],
+   "doc": "https://download.pytorch.org/models/resnet34-b627a593.pthnum_paramsrecipehttps://github.com/pytorch/vision/tree/main/references/classification#resnet_metricsImageNet-1Kacc@1acc@5_ops_file_size_docsThese weights reproduce closely the results of the paper using a simple training recipe.",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 4 ResNets",
+    "0.2 CNNs & ResNets / Bonus - Feature Extraction"
+   ],
+   "arena_examples": [
+    "pretrained_resnet = models.resnet34(weights=models.ResNet34_Weights.IMAGENET1K_V1).to(device)",
+    "pretrained_resnet = models.resnet34(weights=models.ResNet34_Weights.IMAGENET1K_V1)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torchvision.models.resnet34",
+   "kind": "function",
+   "library": "torchvision",
+   "forms": [
+    "torchvision.models.resnet34"
+   ],
+   "doc": "ResNet-34 from `Deep Residual Learning for Image Recognition <https://arxiv.org/abs/1512.03385>`__.",
+   "uses": 3,
+   "written_by_learner": 1,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 4 ResNets",
+    "0.2 CNNs & ResNets / Bonus - Feature Extraction"
+   ],
+   "arena_examples": [
+    "target_resnet = models.resnet34()  # without supplying a `weights` argument, we just initialize with random weights",
+    "pretrained_resnet = models.resnet34(weights=models.ResNet34_Weights.IMAGENET1K_V1).to(device)",
+    "pretrained_resnet = models.resnet34(weights=models.ResNet34_Weights.IMAGENET1K_V1)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torchvision.datasets.MNIST",
+   "kind": "class",
+   "library": "torchvision",
+   "forms": [
+    "torchvision.datasets.MNIST"
+   ],
+   "doc": "`MNIST <http://yann.lecun.com/exdb/mnist/>`_ Dataset.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 2 Training Neural Networks"
+   ],
+   "arena_examples": [
+    "mnist_trainset = datasets.MNIST(exercises_dir / \"data\", train=True, download=True, transform=MNIST_TRANSFORM)",
+    "mnist_testset = datasets.MNIST(exercises_dir / \"data\", train=False, download=True, transform=MNIST_TRANSFORM)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  }
+ ]
+}

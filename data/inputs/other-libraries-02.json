@@ -1,0 +1,952 @@
+{
+ "shard": "other-libraries-02",
+ "bucket": "other-libraries",
+ "neighbours": [
+  "IPython.display.display",
+  "IPython.core.display.HTML",
+  "IPython.display.IFrame",
+  "IPython.display.HTML",
+  "PIL.Image.open",
+  "PIL.Image.NEAREST",
+  "PIL.Image.fromarray",
+  "ale_py",
+  "circuit_tracer.ReplacementModel.tokenizer",
+  "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.feature_intervention",
+  "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.feature_intervention_generate",
+  "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.get_activations",
+  "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.tokenizer",
+  "circuit_tracer.ReplacementModel.feature_intervention",
+  "circuit_tracer.ReplacementModel.from_pretrained",
+  "circuit_tracer.ReplacementModel.get_activations",
+  "circuit_tracer.attribute",
+  "circuitsvis.attention.attention_patterns",
+  "circuitsvis.attention.attention_heads",
+  "datasets.load_dataset",
+  "datasets.Dataset.from_dict",
+  "eindex.eindex",
+  "einops.einsum",
+  "einops.rearrange",
+  "einops.reduce",
+  "einops.repeat",
+  "einops.layers.torch.Rearrange",
+  "hdbscan.HDBSCAN",
+  "hdbscan.HDBSCAN.fit",
+  "hdbscan.HDBSCAN.labels_",
+  "httpx.get",
+  "huggingface_hub.hf_hub_download",
+  "huggingface_hub.snapshot_download",
+  "peft.PeftModel.disable_adapter",
+  "peft.PeftModel",
+  "peft.PeftModel.parameters",
+  "peft.get_peft_model",
+  "peft.PeftModel.device",
+  "peft.PeftModel.from_pretrained",
+  "peft.PeftModel.generate",
+  "peft.PeftModel.load_adapter",
+  "petri.scorers.judge.alignment_judge",
+  "petri.solvers.auditor_agent.auditor_agent",
+  "petri.__path__",
+  "pydantic.BaseModel",
+  "pytest.raises",
+  "rich.table.Table.add_row",
+  "rich.print",
+  "rich.table.Table",
+  "rich.table.Column",
+  "sae_vis.SaeVisConfig",
+  "sae_vis.SaeVisData.create",
+  "sae_vis.SaeVisLayoutConfig.default_othello_layout",
+  "scipy.stats.rankdata",
+  "scipy.stats.kurtosis",
+  "scipy.stats.beta.ppf",
+  "sentence_transformers.SentenceTransformer",
+  "sentence_transformers.SentenceTransformer.encode",
+  "tabulate.tabulate",
+  "threadpoolctl.threadpool_limits",
+  "torchinfo.summary",
+  "torchmetrics.image.fid.FrechetInceptionDistance",
+  "torchmetrics.image.fid.FrechetInceptionDistance.to",
+  "torchvision.models.ResNet34_Weights.IMAGENET1K_V1",
+  "torchvision.models.resnet34",
+  "torchvision.datasets.MNIST",
+  "torchvision.models.resnet.ResNet",
+  "torchvision.models.resnet.ResNet.state_dict",
+  "torchvision.transforms.v2.Compose",
+  "torchvision.transforms.v2.Normalize",
+  "torchvision.transforms.v2.Resize",
+  "torchvision.transforms.v2.ToDtype",
+  "torchvision.transforms.v2.ToImage",
+  "tqdm.auto.tqdm",
+  "tqdm.tqdm",
+  "trl.GRPOConfig",
+  "trl.GRPOTrainer",
+  "trl.GRPOTrainer.train",
+  "trl.generation.vllm_generation.LLM",
+  "umap.UMAP",
+  "umap.UMAP.fit_transform",
+  "wandb.log",
+  "wandb.finish",
+  "wandb.init",
+  "wandb.watch",
+  "wandb.Settings",
+  "wandb.agent",
+  "wandb.config",
+  "wandb.setup",
+  "wandb.sweep",
+  "wikipedia.WikipediaPage.title",
+  "wikipedia.WikipediaPage.content",
+  "wikipedia.WikipediaPage.links",
+  "wikipedia.DisambiguationError",
+  "wikipedia.PageError",
+  "wikipedia.WikipediaPage",
+  "wikipedia.page",
+  "wikipedia.set_user_agent"
+ ],
+ "entries": [
+  {
+   "id": "huggingface_hub.utils.disable_progress_bars",
+   "kind": "function",
+   "library": "huggingface_hub",
+   "forms": [
+    "huggingface_hub.utils.disable_progress_bars"
+   ],
+   "doc": "Disable progress bars either globally or for a specified group. This function updates the state of progress bars based on a group name. If no group name is provided, all progress bars are disabled. The operation respects the `HF_HUB_DISABLE_PROGRESS_BARS` environment variable's setting. Works as both a regular call and a context manager: disable_progress_bars() # disables until enable_progress_bars() with disable_progress_bars(): # disables for the block, re-enables on exit ...",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis"
+   ],
+   "arena_examples": [
+    "disable_progress_bars()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "huggingface_hub.utils.enable_progress_bars",
+   "kind": "function",
+   "library": "huggingface_hub",
+   "forms": [
+    "huggingface_hub.utils.enable_progress_bars"
+   ],
+   "doc": "Enable progress bars either globally or for a specified group. This function sets the progress bars to enabled for the specified group or globally if no group is specified. The operation is subject to the `HF_HUB_DISABLE_PROGRESS_BARS` environment setting.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis"
+   ],
+   "arena_examples": [
+    "enable_progress_bars()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "huggingface_hub.login",
+   "kind": "function",
+   "library": "huggingface_hub",
+   "forms": [
+    "huggingface_hub.login"
+   ],
+   "doc": "Login the machine to access the Hub. The `token` is persisted in cache and set as a git credential. Once done, the machine is logged in and the access token will be available across all `huggingface_hub` components. If `token` is not provided, a browser-based OAuth flow is used to authenticate: open a URL, enter a short code, and the token is retrieved and saved. In a terminal, you can also choose to paste an existing access token instead. To log in from outside of a script, one can also use `hf auth login` which i",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.4",
+   "where": [
+    "4.4 LLM Psychology & Persona Vectors / 1 Mapping Persona Space"
+   ],
+   "arena_examples": [
+    "login(token=HF_TOKEN)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "ipywidgets.interact",
+   "kind": "function",
+   "library": "ipywidgets",
+   "forms": [
+    "ipywidgets.interact"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.1",
+   "where": [
+    "0.1 Ray Tracing / 1 Rays & Segments"
+   ],
+   "arena_examples": [
+    "@interact(v=(0.0, 6.0, 0.01), seed=(0, 10, 1))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "jaxtyping.Float",
+   "kind": "class",
+   "library": "jaxtyping",
+   "forms": [
+    "jaxtyping.Float"
+   ],
+   "doc": "",
+   "uses": 715,
+   "written_by_learner": 61,
+   "first_section": "0.1",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "0.2 CNNs & ResNets / Bonus - Convolutions From Scratch",
+    "2.4.1 RLHF / 1 RLHF via GRPO",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "def intersect_ray_1d(ray: Float[Tensor, \"points dims\"], segment: Float[Tensor, \"points dims\"]) -> bool:",
+    "rays: Float[Tensor, \"nrays 2 3\"], segments: Float[Tensor, \"nsegments 2 3\"]",
+    "def make_rays_2d(num_pixels_y: int, num_pixels_z: int, y_limit: float, z_limit: float) -> Float[Tensor, \"nrays 2 3\"]:"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "jaxtyping.Bool",
+   "kind": "class",
+   "library": "jaxtyping",
+   "forms": [
+    "jaxtyping.Bool"
+   ],
+   "doc": "",
+   "uses": 37,
+   "written_by_learner": 2,
+   "first_section": "0.1",
+   "where": [
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "2.3 PPO / 1 Setting up our agent",
+    "2.5 MCTS & AlphaZero / Bonus - Vectorized AlphaZero MCTS",
+    "2.5 MCTS & AlphaZero / Bonus - Gumbel AlphaZero"
+   ],
+   "arena_examples": [
+    ") -> Bool[Tensor, \" nrays\"]:",
+    ") -> tuple[Float[Tensor, \"n seq d_model\"], Bool[Tensor, \"n seq\"]]:",
+    "def last_token_acts(acts: Float[Tensor, \"n s d\"], masks: Bool[Tensor, \"n s\"]) -> Float[Tensor, \"n d\"]:"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "jaxtyping.Int",
+   "kind": "class",
+   "library": "jaxtyping",
+   "forms": [
+    "jaxtyping.Int"
+   ],
+   "doc": "",
+   "uses": 130,
+   "written_by_learner": 7,
+   "first_section": "0.2",
+   "where": [
+    "2.5 MCTS & AlphaZero / Bonus - Vectorized AlphaZero MCTS",
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "2.4.1 RLHF / 1 RLHF via GRPO",
+    "2.5 MCTS & AlphaZero / Bonus - Gumbel AlphaZero"
+   ],
+   "arena_examples": [
+    "num_batches_tracked: Int[Tensor, \"\"]  # This is how we denote a scalar tensor",
+    ") -> tuple[Float[Tensor, \" batch\"], Int[Tensor, \" batch\"]]:",
+    "labels: Int[Tensor, \" batch\"],"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "jaxtyping.UInt",
+   "kind": "class",
+   "library": "jaxtyping",
+   "forms": [
+    "jaxtyping.UInt"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases"
+   ],
+   "arena_examples": [
+    "imgs: UInt[Tensor, \"batch channels height width\"],"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "jaxtyping.Real",
+   "kind": "class",
+   "library": "jaxtyping",
+   "forms": [
+    "jaxtyping.Real"
+   ],
+   "doc": "",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.4.2 SAE Circuits / 2 Transcoders",
+    "2.5 MCTS & AlphaZero / Bonus - Gumbel AlphaZero"
+   ],
+   "arena_examples": [
+    "x: Real[Tensor, \"batch seq\"], indices: Int[Tensor, \"k 2\"], buffer: int | None = None",
+    ") -> Real[Tensor, \" k *buffer_x2_plus1\"]:",
+    "considered_visit: Real[Tensor, \"B\"],  # visit counts: floats in the tree, ints from the halving schedule"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "jaxtyping.Int64",
+   "kind": "class",
+   "library": "jaxtyping",
+   "forms": [
+    "jaxtyping.Int64"
+   ],
+   "doc": "",
+   "uses": 9,
+   "written_by_learner": 0,
+   "first_section": "2.4.2",
+   "where": [
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards",
+    "2.4.2 RLVR / Bonus"
+   ],
+   "arena_examples": [
+    "mask: Int64[Tensor, \"batch gen_len\"],",
+    "prompt_mask: Int64[Tensor, \"batch prefix_len\"],",
+    "gen_mask: Int64[Tensor, \"batch gen_len\"],"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "liveplot.LivePlot",
+   "kind": "class",
+   "library": "liveplot",
+   "forms": [
+    "liveplot.LivePlot"
+   ],
+   "doc": "",
+   "uses": 19,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 2 Training Neural Networks",
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch",
+    "0.2 CNNs & ResNets / Bonus - Feature Extraction",
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases"
+   ],
+   "arena_examples": [
+    "plot = LivePlot(\"loss\", total=epochs * len(mnist_trainloader), unit=\"examples\", unit_scale=batch_size)",
+    "def train(args: SimpleMLPTrainingArgs) -> tuple[LivePlot, SimpleMLP]:",
+    "plot = LivePlot("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "liveplot.LivePlot.finish",
+   "kind": "method",
+   "library": "liveplot",
+   "forms": [
+    "liveplot.LivePlot.finish"
+   ],
+   "doc": "",
+   "uses": 13,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 2 Training Neural Networks",
+    "0.2 CNNs & ResNets / Bonus - Feature Extraction",
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases",
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "plot.finish()",
+    "self.plot.finish()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "liveplot.LivePlot.log",
+   "kind": "method",
+   "library": "liveplot",
+   "forms": [
+    "liveplot.LivePlot.log"
+   ],
+   "doc": "",
+   "uses": 24,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 2 Training Neural Networks",
+    "0.2 CNNs & ResNets / Bonus - Feature Extraction",
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases",
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "plot.log(loss=loss.item())",
+    "plot.log(accuracy=0.1)  # we start by assuming a uniform accuracy of 10%",
+    "plot.log(accuracy=accuracy)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "liveplot.LivePlot.subplots",
+   "kind": "method",
+   "library": "liveplot",
+   "forms": [
+    "liveplot.LivePlot.subplots"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "0.5.1",
+   "where": [
+    "0.5.1 VAEs / 1 Autoencoders & VAEs",
+    "0.5.2 GANs / 1 GANs"
+   ],
+   "arena_examples": [
+    "self.plot, (ax_loss, self.ax_samples) = LivePlot.subplots(",
+    "self.plot, (ax_loss, ax_latent, self.ax_samples) = LivePlot.subplots(",
+    "self.plot, (ax_loss, ax_d, self.ax_samples) = LivePlot.subplots("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "liveplot.LivePlot.set_description",
+   "kind": "method",
+   "library": "liveplot",
+   "forms": [
+    "liveplot.LivePlot.set_description"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 3 Training a Transformer"
+   ],
+   "arena_examples": [
+    "plot.set_description(f\"Epoch {epoch + 1}\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "liveplot.LivePlot.update",
+   "kind": "method",
+   "library": "liveplot",
+   "forms": [
+    "liveplot.LivePlot.update"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 3 Training a Transformer"
+   ],
+   "arena_examples": [
+    "plot.update()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "nnsight.LanguageModel.transformer",
+   "kind": "attribute",
+   "library": "nnsight",
+   "forms": [
+    "nnsight.LanguageModel.transformer"
+   ],
+   "doc": "",
+   "uses": 14,
+   "written_by_learner": 13,
+   "first_section": "1.3.2",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states",
+    "1.3.2 Function Vectors & Model Steering / 3 Function Vectors",
+    "1.3.2 Function Vectors & Model Steering / 1 Introduction to `nnsight`",
+    "1.3.2 Function Vectors & Model Steering / 4 Steering Vectors in GPT2-XL"
+   ],
+   "arena_examples": [
+    "out = model.transformer.h[-1].output",
+    "attn_patterns = model.transformer.h[0].attn.attn_dropout.input.save()",
+    "out = model.transformer.h[layer].output"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "nnsight.LanguageModel.lm_head",
+   "kind": "method",
+   "library": "nnsight",
+   "forms": [
+    "nnsight.LanguageModel.lm_head"
+   ],
+   "doc": "",
+   "uses": 11,
+   "written_by_learner": 10,
+   "first_section": "1.3.2",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states",
+    "1.3.2 Function Vectors & Model Steering / 3 Function Vectors",
+    "1.3.2 Function Vectors & Model Steering / 1 Introduction to `nnsight`",
+    "1.3.2 Function Vectors & Model Steering / Bonus"
+   ],
+   "arena_examples": [
+    "logits = model.lm_head.output[0, -1].save()",
+    "logits = model.lm_head.output[:, -1]",
+    "token_completions_zero_shot = model.lm_head.output[:, -1].argmax(dim=-1).save()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "nnsight.LanguageModel.trace",
+   "kind": "method",
+   "library": "nnsight",
+   "forms": [
+    "nnsight.LanguageModel.trace"
+   ],
+   "doc": "",
+   "uses": 8,
+   "written_by_learner": 7,
+   "first_section": "1.3.2",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states",
+    "1.3.2 Function Vectors & Model Steering / 1 Introduction to `nnsight`",
+    "1.3.2 Function Vectors & Model Steering / 3 Function Vectors"
+   ],
+   "arena_examples": [
+    "with model.trace(prompt, remote=REMOTE):",
+    "with model.trace(dataset.prompts, remote=REMOTE):",
+    "with model.trace(remote=remote) as tracer:"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "nnsight.LanguageModel.tokenizer",
+   "kind": "attribute",
+   "library": "nnsight",
+   "forms": [
+    "nnsight.LanguageModel.tokenizer"
+   ],
+   "doc": "",
+   "uses": 10,
+   "written_by_learner": 5,
+   "first_section": "1.3.2",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states",
+    "1.3.2 Function Vectors & Model Steering / 1 Introduction to `nnsight`",
+    "1.3.2 Function Vectors & Model Steering / 4 Steering Vectors in GPT2-XL",
+    "1.3.2 Function Vectors & Model Steering / Bonus"
+   ],
+   "arena_examples": [
+    "tokenizer = model.tokenizer",
+    "str_tokens = model.tokenizer.tokenize(prompt)",
+    "completions = model.tokenizer.batch_decode(next_tok_id.unsqueeze(-1))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "nnsight.LanguageModel.generator",
+   "kind": "attribute",
+   "library": "nnsight",
+   "forms": [
+    "nnsight.LanguageModel.generator"
+   ],
+   "doc": "",
+   "uses": 4,
+   "written_by_learner": 4,
+   "first_section": "1.3.2",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / 3 Function Vectors",
+    "1.3.2 Function Vectors & Model Steering / 4 Steering Vectors in GPT2-XL"
+   ],
+   "arena_examples": [
+    "tokens = model.generator.output.save()",
+    "tokens_intervention = model.generator.output.save()",
+    "unsteered_out = model.generator.output.save()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "nnsight.LanguageModel.config",
+   "kind": "attribute",
+   "library": "nnsight",
+   "forms": [
+    "nnsight.LanguageModel.config"
+   ],
+   "doc": "",
+   "uses": 6,
+   "written_by_learner": 2,
+   "first_section": "1.3.2",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / 1 Introduction to `nnsight`",
+    "1.3.2 Function Vectors & Model Steering / 3 Function Vectors"
+   ],
+   "arena_examples": [
+    "N_HEADS = model.config.n_head",
+    "N_LAYERS = model.config.n_layer",
+    "D_MODEL = model.config.n_embd"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "nnsight.LanguageModel.generate",
+   "kind": "method",
+   "library": "nnsight",
+   "forms": [
+    "nnsight.LanguageModel.generate"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "1.3.2",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / 3 Function Vectors",
+    "1.3.2 Function Vectors & Model Steering / 4 Steering Vectors in GPT2-XL"
+   ],
+   "arena_examples": [
+    "with model.generate(remote=REMOTE, max_new_tokens=n_tokens, repetition_penalty=1.2) as tracer:",
+    "with model.generate(max_new_tokens=n_tokens, remote=REMOTE, **SAMPLING_KWARGS) as generator:"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "nnsight.save",
+   "kind": "function",
+   "library": "nnsight",
+   "forms": [
+    "nnsight.save"
+   ],
+   "doc": "Mark ``value`` to be returned to the user after the outermost trace. Marks the concrete object by identity and returns it unchanged, so the idiom is to save the value you bind: ``h = model.layer1.output.save()``. A value built from a saved one is not itself saved — ``(x.save() * 2)`` returns ``x``, not the product; write ``(x * 2).save()`` instead. Only meaningful inside a trace — a saved value is what the ``with model.trace(...):`` block hands back — so calling it with no trace running (e.g. ``x = nnsight.save([])",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.3.2",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / 3 Function Vectors"
+   ],
+   "arena_examples": [
+    "nnsight.save(correct_logprobs_dict)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "nnsight.CONFIG.API.APIKEY",
+   "kind": "class",
+   "library": "nnsight",
+   "forms": [
+    "nnsight.CONFIG.API.APIKEY"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.3.2",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / 1 Introduction to `nnsight`"
+   ],
+   "arena_examples": [
+    "CONFIG.API.APIKEY = os.environ.get(\"NDIF_API_KEY\") or CONFIG.API.APIKEY",
+    "assert CONFIG.API.APIKEY, \"REMOTE = True needs NDIF_API_KEY: add it, then re-run the setup cell at the top\""
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "nnsight.LanguageModel",
+   "kind": "class",
+   "library": "nnsight",
+   "forms": [
+    "nnsight.LanguageModel"
+   ],
+   "doc": "",
+   "uses": 12,
+   "written_by_learner": 0,
+   "first_section": "1.3.2",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states",
+    "1.3.2 Function Vectors & Model Steering / 3 Function Vectors",
+    "1.3.2 Function Vectors & Model Steering / 4 Steering Vectors in GPT2-XL",
+    "1.3.2 Function Vectors & Model Steering / 1 Introduction to `nnsight`"
+   ],
+   "arena_examples": [
+    "model = LanguageModel(\"EleutherAI/gpt-j-6b\", device_map=\"auto\", dtype=t.bfloat16)",
+    "def calculate_h(model: LanguageModel, dataset: ICLDataset, layer: int = -1) -> tuple[list[str], Tensor]:",
+    "model: LanguageModel,"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "nnsight.LanguageModel.dispatch",
+   "kind": "method",
+   "library": "nnsight",
+   "forms": [
+    "nnsight.LanguageModel.dispatch"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.2",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / Bonus"
+   ],
+   "arena_examples": [
+    "model.dispatch()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "numba.config.THREADING_LAYER",
+   "kind": "class",
+   "library": "numba",
+   "forms": [
+    "numba.config.THREADING_LAYER"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "numba.config.THREADING_LAYER = \"workqueue\""
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "openai.OpenAI.chat",
+   "kind": "attribute",
+   "library": "openai",
+   "forms": [
+    "openai.OpenAI.chat"
+   ],
+   "doc": "",
+   "uses": 14,
+   "written_by_learner": 2,
+   "first_section": "1.3.2",
+   "where": [
+    "3.1 Intro to Evals / 1 Intro to API Calls",
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "response = client.chat.completions.create(",
+    "result = client.chat.completions.create(",
+    "response = openrouter_client.chat.completions.create("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "openai.OpenAI",
+   "kind": "class",
+   "library": "openai",
+   "forms": [
+    "openai.OpenAI"
+   ],
+   "doc": "",
+   "uses": 13,
+   "written_by_learner": 1,
+   "first_section": "1.3.2",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / 0 Setup",
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "OpenAI(api_key=\"not-used\")",
+    "client = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"])",
+    "client = OpenAI(api_key=API_KEY)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "openai.BadRequestError",
+   "kind": "class",
+   "library": "openai",
+   "forms": [
+    "openai.BadRequestError"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.5",
+   "where": [
+    "4.5 Investigator Agents / 1 AI Psychosis - Multi-Turn Red-Teaming"
+   ],
+   "arena_examples": [
+    "except (BadRequestError, NotFoundError) as e:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "openai.NotFoundError",
+   "kind": "class",
+   "library": "openai",
+   "forms": [
+    "openai.NotFoundError"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.5",
+   "where": [
+    "4.5 Investigator Agents / 1 AI Psychosis - Multi-Turn Red-Teaming"
+   ],
+   "arena_examples": [
+    "except (BadRequestError, NotFoundError) as e:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "peft.LoraConfig",
+   "kind": "class",
+   "library": "peft",
+   "forms": [
+    "peft.LoraConfig"
+   ],
+   "doc": "This is the configuration class to store the configuration of a [`LoraModel`].",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "1.3.4",
+   "where": [
+    "2.4.1 RLHF / Bonus",
+    "1.3.4 Activation Oracles / 1 Introduction & using Activation Oracles",
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications",
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "dummy_config = LoraConfig()",
+    "LoraConfig(r=cfg.lora_rank,",
+    "lora_config = LoraConfig("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  }
+ ]
+}

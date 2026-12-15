@@ -1,0 +1,362 @@
+[
+ {
+  "shard": "gymnasium-01",
+  "entries": 13,
+  "tier1": 0,
+  "tier2": 0,
+  "tier3": 13,
+  "with_doc": 10,
+  "max_hooks": 65,
+  "chars": 8523
+ },
+ {
+  "shard": "inspect-ai-01",
+  "entries": 28,
+  "tier1": 0,
+  "tier2": 21,
+  "tier3": 7,
+  "with_doc": 25,
+  "max_hooks": 203,
+  "chars": 20289
+ },
+ {
+  "shard": "inspect-ai-02",
+  "entries": 27,
+  "tier1": 0,
+  "tier2": 12,
+  "tier3": 15,
+  "with_doc": 15,
+  "max_hooks": 171,
+  "chars": 14618
+ },
+ {
+  "shard": "matplotlib-01",
+  "entries": 20,
+  "tier1": 0,
+  "tier2": 3,
+  "tier3": 17,
+  "with_doc": 20,
+  "max_hooks": 109,
+  "chars": 12853
+ },
+ {
+  "shard": "numpy-01",
+  "entries": 29,
+  "tier1": 20,
+  "tier2": 9,
+  "tier3": 0,
+  "with_doc": 28,
+  "max_hooks": 312,
+  "chars": 21877
+ },
+ {
+  "shard": "numpy-02",
+  "entries": 29,
+  "tier1": 13,
+  "tier2": 16,
+  "tier3": 0,
+  "with_doc": 29,
+  "max_hooks": 284,
+  "chars": 19446
+ },
+ {
+  "shard": "numpy-03",
+  "entries": 29,
+  "tier1": 14,
+  "tier2": 15,
+  "tier3": 0,
+  "with_doc": 28,
+  "max_hooks": 288,
+  "chars": 20075
+ },
+ {
+  "shard": "other-libraries-01",
+  "entries": 33,
+  "tier1": 5,
+  "tier2": 10,
+  "tier3": 18,
+  "with_doc": 12,
+  "max_hooks": 230,
+  "chars": 31956
+ },
+ {
+  "shard": "other-libraries-02",
+  "entries": 33,
+  "tier1": 3,
+  "tier2": 13,
+  "tier3": 17,
+  "with_doc": 5,
+  "max_hooks": 225,
+  "chars": 22324
+ },
+ {
+  "shard": "other-libraries-03",
+  "entries": 33,
+  "tier1": 0,
+  "tier2": 12,
+  "tier3": 21,
+  "with_doc": 20,
+  "max_hooks": 201,
+  "chars": 23515
+ },
+ {
+  "shard": "other-libraries-04",
+  "entries": 32,
+  "tier1": 0,
+  "tier2": 10,
+  "tier3": 22,
+  "with_doc": 14,
+  "max_hooks": 190,
+  "chars": 20457
+ },
+ {
+  "shard": "pandas-01",
+  "entries": 21,
+  "tier1": 0,
+  "tier2": 7,
+  "tier3": 14,
+  "with_doc": 20,
+  "max_hooks": 126,
+  "chars": 13767
+ },
+ {
+  "shard": "plotly-01",
+  "entries": 25,
+  "tier1": 0,
+  "tier2": 6,
+  "tier3": 19,
+  "with_doc": 17,
+  "max_hooks": 143,
+  "chars": 15908
+ },
+ {
+  "shard": "python-builtins-01",
+  "entries": 32,
+  "tier1": 0,
+  "tier2": 0,
+  "tier3": 32,
+  "with_doc": 32,
+  "max_hooks": 160,
+  "chars": 28784
+ },
+ {
+  "shard": "python-builtins-02",
+  "entries": 32,
+  "tier1": 0,
+  "tier2": 0,
+  "tier3": 32,
+  "with_doc": 32,
+  "max_hooks": 160,
+  "chars": 28613
+ },
+ {
+  "shard": "python-builtins-03",
+  "entries": 30,
+  "tier1": 0,
+  "tier2": 0,
+  "tier3": 30,
+  "with_doc": 30,
+  "max_hooks": 150,
+  "chars": 20936
+ },
+ {
+  "shard": "python-stdlib-01",
+  "entries": 28,
+  "tier1": 0,
+  "tier2": 0,
+  "tier3": 28,
+  "with_doc": 26,
+  "max_hooks": 140,
+  "chars": 23114
+ },
+ {
+  "shard": "python-stdlib-02",
+  "entries": 28,
+  "tier1": 0,
+  "tier2": 0,
+  "tier3": 28,
+  "with_doc": 25,
+  "max_hooks": 140,
+  "chars": 20904
+ },
+ {
+  "shard": "python-stdlib-03",
+  "entries": 28,
+  "tier1": 0,
+  "tier2": 0,
+  "tier3": 28,
+  "with_doc": 20,
+  "max_hooks": 140,
+  "chars": 19029
+ },
+ {
+  "shard": "sae-lens-01",
+  "entries": 25,
+  "tier1": 0,
+  "tier2": 23,
+  "tier3": 2,
+  "with_doc": 18,
+  "max_hooks": 194,
+  "chars": 20042
+ },
+ {
+  "shard": "sae-lens-02",
+  "entries": 25,
+  "tier1": 0,
+  "tier2": 8,
+  "tier3": 17,
+  "with_doc": 16,
+  "max_hooks": 149,
+  "chars": 15670
+ },
+ {
+  "shard": "sklearn-01",
+  "entries": 14,
+  "tier1": 0,
+  "tier2": 12,
+  "tier3": 2,
+  "with_doc": 10,
+  "max_hooks": 106,
+  "chars": 8756
+ },
+ {
+  "shard": "torch-core-01",
+  "entries": 36,
+  "tier1": 36,
+  "tier2": 0,
+  "tier3": 0,
+  "with_doc": 32,
+  "max_hooks": 432,
+  "chars": 32258
+ },
+ {
+  "shard": "torch-core-02",
+  "entries": 36,
+  "tier1": 27,
+  "tier2": 9,
+  "tier3": 0,
+  "with_doc": 31,
+  "max_hooks": 396,
+  "chars": 30121
+ },
+ {
+  "shard": "torch-core-03",
+  "entries": 36,
+  "tier1": 32,
+  "tier2": 4,
+  "tier3": 0,
+  "with_doc": 34,
+  "max_hooks": 416,
+  "chars": 33265
+ },
+ {
+  "shard": "torch-core-04",
+  "entries": 36,
+  "tier1": 26,
+  "tier2": 10,
+  "tier3": 0,
+  "with_doc": 28,
+  "max_hooks": 392,
+  "chars": 33758
+ },
+ {
+  "shard": "torch-core-05",
+  "entries": 32,
+  "tier1": 17,
+  "tier2": 15,
+  "tier3": 0,
+  "with_doc": 26,
+  "max_hooks": 324,
+  "chars": 25756
+ },
+ {
+  "shard": "torch-nn-01",
+  "entries": 32,
+  "tier1": 26,
+  "tier2": 6,
+  "tier3": 0,
+  "with_doc": 29,
+  "max_hooks": 360,
+  "chars": 24998
+ },
+ {
+  "shard": "torch-nn-02",
+  "entries": 32,
+  "tier1": 16,
+  "tier2": 16,
+  "tier3": 0,
+  "with_doc": 22,
+  "max_hooks": 320,
+  "chars": 18771
+ },
+ {
+  "shard": "torch-other-01",
+  "entries": 28,
+  "tier1": 21,
+  "tier2": 7,
+  "tier3": 0,
+  "with_doc": 26,
+  "max_hooks": 308,
+  "chars": 18588
+ },
+ {
+  "shard": "torch-other-02",
+  "entries": 27,
+  "tier1": 11,
+  "tier2": 16,
+  "tier3": 0,
+  "with_doc": 23,
+  "max_hooks": 260,
+  "chars": 16930
+ },
+ {
+  "shard": "transformer-lens-01",
+  "entries": 38,
+  "tier1": 29,
+  "tier2": 9,
+  "tier3": 0,
+  "with_doc": 23,
+  "max_hooks": 420,
+  "chars": 35232
+ },
+ {
+  "shard": "transformer-lens-02",
+  "entries": 37,
+  "tier1": 13,
+  "tier2": 24,
+  "tier3": 0,
+  "with_doc": 19,
+  "max_hooks": 348,
+  "chars": 27168
+ },
+ {
+  "shard": "transformer-lens-hook-names-01",
+  "entries": 24,
+  "tier1": 0,
+  "tier2": 24,
+  "tier3": 0,
+  "with_doc": 0,
+  "max_hooks": 192,
+  "chars": 7677
+ },
+ {
+  "shard": "transformers-01",
+  "entries": 33,
+  "tier1": 0,
+  "tier2": 16,
+  "tier3": 17,
+  "with_doc": 11,
+  "max_hooks": 213,
+  "chars": 25759
+ },
+ {
+  "shard": "transformers-02",
+  "entries": 33,
+  "tier1": 0,
+  "tier2": 5,
+  "tier3": 28,
+  "with_doc": 14,
+  "max_hooks": 180,
+  "chars": 21435
+ }
+]

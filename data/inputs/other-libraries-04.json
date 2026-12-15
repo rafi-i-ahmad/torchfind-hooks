@@ -1,0 +1,878 @@
+{
+ "shard": "other-libraries-04",
+ "bucket": "other-libraries",
+ "neighbours": [
+  "IPython.display.display",
+  "IPython.core.display.HTML",
+  "IPython.display.IFrame",
+  "IPython.display.HTML",
+  "PIL.Image.open",
+  "PIL.Image.NEAREST",
+  "PIL.Image.fromarray",
+  "ale_py",
+  "circuit_tracer.ReplacementModel.tokenizer",
+  "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.feature_intervention",
+  "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.feature_intervention_generate",
+  "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.get_activations",
+  "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.tokenizer",
+  "circuit_tracer.ReplacementModel.feature_intervention",
+  "circuit_tracer.ReplacementModel.from_pretrained",
+  "circuit_tracer.ReplacementModel.get_activations",
+  "circuit_tracer.attribute",
+  "circuitsvis.attention.attention_patterns",
+  "circuitsvis.attention.attention_heads",
+  "datasets.load_dataset",
+  "datasets.Dataset.from_dict",
+  "eindex.eindex",
+  "einops.einsum",
+  "einops.rearrange",
+  "einops.reduce",
+  "einops.repeat",
+  "einops.layers.torch.Rearrange",
+  "hdbscan.HDBSCAN",
+  "hdbscan.HDBSCAN.fit",
+  "hdbscan.HDBSCAN.labels_",
+  "httpx.get",
+  "huggingface_hub.hf_hub_download",
+  "huggingface_hub.snapshot_download",
+  "huggingface_hub.utils.disable_progress_bars",
+  "huggingface_hub.utils.enable_progress_bars",
+  "huggingface_hub.login",
+  "ipywidgets.interact",
+  "jaxtyping.Float",
+  "jaxtyping.Bool",
+  "jaxtyping.Int",
+  "jaxtyping.UInt",
+  "jaxtyping.Real",
+  "jaxtyping.Int64",
+  "liveplot.LivePlot",
+  "liveplot.LivePlot.finish",
+  "liveplot.LivePlot.log",
+  "liveplot.LivePlot.subplots",
+  "liveplot.LivePlot.set_description",
+  "liveplot.LivePlot.update",
+  "nnsight.LanguageModel.transformer",
+  "nnsight.LanguageModel.lm_head",
+  "nnsight.LanguageModel.trace",
+  "nnsight.LanguageModel.tokenizer",
+  "nnsight.LanguageModel.generator",
+  "nnsight.LanguageModel.config",
+  "nnsight.LanguageModel.generate",
+  "nnsight.save",
+  "nnsight.CONFIG.API.APIKEY",
+  "nnsight.LanguageModel",
+  "nnsight.LanguageModel.dispatch",
+  "numba.config.THREADING_LAYER",
+  "openai.OpenAI.chat",
+  "openai.OpenAI",
+  "openai.BadRequestError",
+  "openai.NotFoundError",
+  "peft.LoraConfig",
+  "peft.PeftModel.disable_adapter",
+  "peft.PeftModel",
+  "peft.PeftModel.parameters",
+  "peft.get_peft_model",
+  "peft.PeftModel.device",
+  "peft.PeftModel.from_pretrained",
+  "peft.PeftModel.generate",
+  "peft.PeftModel.load_adapter",
+  "petri.scorers.judge.alignment_judge",
+  "petri.solvers.auditor_agent.auditor_agent",
+  "petri.__path__",
+  "pydantic.BaseModel",
+  "pytest.raises",
+  "rich.table.Table.add_row",
+  "rich.print",
+  "rich.table.Table",
+  "rich.table.Column",
+  "sae_vis.SaeVisConfig",
+  "sae_vis.SaeVisData.create",
+  "sae_vis.SaeVisLayoutConfig.default_othello_layout",
+  "scipy.stats.rankdata",
+  "scipy.stats.kurtosis",
+  "scipy.stats.beta.ppf",
+  "sentence_transformers.SentenceTransformer",
+  "sentence_transformers.SentenceTransformer.encode",
+  "tabulate.tabulate",
+  "threadpoolctl.threadpool_limits",
+  "torchinfo.summary",
+  "torchmetrics.image.fid.FrechetInceptionDistance",
+  "torchmetrics.image.fid.FrechetInceptionDistance.to",
+  "torchvision.models.ResNet34_Weights.IMAGENET1K_V1",
+  "torchvision.models.resnet34",
+  "torchvision.datasets.MNIST"
+ ],
+ "entries": [
+  {
+   "id": "torchvision.models.resnet.ResNet",
+   "kind": "class",
+   "library": "torchvision",
+   "forms": [
+    "torchvision.models.resnet.ResNet"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 4 ResNets"
+   ],
+   "arena_examples": [
+    "def copy_weights(my_resnet: ResNet34, pretrained_resnet: models.resnet.ResNet) -> ResNet34:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "torchvision.models.resnet.ResNet.state_dict",
+   "kind": "method",
+   "library": "torchvision",
+   "forms": [
+    "torchvision.models.resnet.ResNet.state_dict"
+   ],
+   "doc": "Return a dictionary containing references to the whole state of the module. Both parameters and persistent buffers (e.g. running averages) are included. Keys are corresponding parameter and buffer names. Parameters and buffers set to ``None`` are not included.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 4 ResNets"
+   ],
+   "arena_examples": [
+    "pretraineddict = pretrained_resnet.state_dict()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "torchvision.transforms.v2.Compose",
+   "kind": "class",
+   "library": "torchvision",
+   "forms": [
+    "torchvision.transforms.v2.Compose"
+   ],
+   "doc": "Composes several transforms together. This transform does not support torchscript. Please, see the note below.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 2 Training Neural Networks",
+    "0.2 CNNs & ResNets / 4 ResNets"
+   ],
+   "arena_examples": [
+    "MNIST_TRANSFORM = transforms.Compose(",
+    "IMAGENET_TRANSFORM = transforms.Compose("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "torchvision.transforms.v2.Normalize",
+   "kind": "class",
+   "library": "torchvision",
+   "forms": [
+    "torchvision.transforms.v2.Normalize"
+   ],
+   "doc": "Normalize a tensor image or video with mean and standard deviation. This transform does not support PIL Image. Given mean: ``(mean[1],...,mean[n])`` and std: ``(std[1],..,std[n])`` for ``n`` channels, this transform will normalize each channel of the input ``torch.*Tensor`` i.e., ``output[channel] = (input[channel] - mean[channel]) / std[channel]``",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 2 Training Neural Networks",
+    "0.2 CNNs & ResNets / 4 ResNets"
+   ],
+   "arena_examples": [
+    "transforms.Normalize([0.1307], [0.3081]),",
+    "transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "torchvision.transforms.v2.Resize",
+   "kind": "class",
+   "library": "torchvision",
+   "forms": [
+    "torchvision.transforms.v2.Resize"
+   ],
+   "doc": "Resize the input to the given size. If the input is a torch.Tensor or a ``TVTensor`` (e.g. torchvision.tv_tensors.Image, torchvision.tv_tensors.Video, torchvision.tv_tensors.BoundingBoxes etc.) it can have arbitrary number of leading batch dimensions. For example, the image can have ``[..., C, H, W]`` shape. A bounding box can have ``[..., 4]`` shape.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 4 ResNets"
+   ],
+   "arena_examples": [
+    "transforms.Resize((IMAGE_SIZE, IMAGE_SIZE)),"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "torchvision.transforms.v2.ToDtype",
+   "kind": "class",
+   "library": "torchvision",
+   "forms": [
+    "torchvision.transforms.v2.ToDtype"
+   ],
+   "doc": "Converts the input to a specific dtype, optionally scaling the values for images or videos.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 2 Training Neural Networks",
+    "0.2 CNNs & ResNets / 4 ResNets"
+   ],
+   "arena_examples": [
+    "transforms.ToDtype(t.float32, scale=True),"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "torchvision.transforms.v2.ToImage",
+   "kind": "class",
+   "library": "torchvision",
+   "forms": [
+    "torchvision.transforms.v2.ToImage"
+   ],
+   "doc": "Convert a tensor, ndarray, or PIL Image to torchvision.tv_tensors.Image ; this does not scale values. This transform does not support torchscript.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 2 Training Neural Networks",
+    "0.2 CNNs & ResNets / 4 ResNets"
+   ],
+   "arena_examples": [
+    "transforms.ToImage(),"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "tqdm.auto.tqdm",
+   "kind": "function",
+   "library": "tqdm",
+   "forms": [
+    "tqdm.auto.tqdm"
+   ],
+   "doc": "Asynchronous-friendly version of tqdm.",
+   "uses": 80,
+   "written_by_learner": 36,
+   "first_section": "0.1",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "4.1 Emergent Misalignment / 3 Activation Steering",
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer",
+    "1.4.1 Indirect Object Identification / 3 Activation Patching"
+   ],
+   "arena_examples": [
+    "for _ in tqdm(range(num_frames)):",
+    "for imgs, labels in tqdm(self.test_loader, desc=\"Evaluating\"):",
+    "pbar = tqdm(self.train_loader, desc=\"Training\")"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "tqdm.tqdm",
+   "kind": "function",
+   "library": "tqdm",
+   "forms": [
+    "tqdm.tqdm"
+   ],
+   "doc": "Decorate an iterable object, returning an iterator which acts exactly like the original iterable, but prints a dynamically updating progress bar every time a value is requested.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "4.2",
+   "where": [
+    "4.2 Science of Misalignment / 1 Shutdown Resistance",
+    "4.2 Science of Misalignment / 2 Alignment Faking"
+   ],
+   "arena_examples": [
+    "for future in tqdm.tqdm(as_completed(futures), total=n_samples, desc=f\"Running {variant_name}\"):",
+    "for i in tqdm.tqdm(range(n_samples), desc=f\"Running {variant_name}\"):",
+    "pbar = tqdm.tqdm(total=len(messages_list), desc=\"API calls\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "trl.GRPOConfig",
+   "kind": "class",
+   "library": "trl",
+   "forms": [
+    "trl.GRPOConfig"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.4.1",
+   "where": [
+    "2.4.1 RLHF / Bonus"
+   ],
+   "arena_examples": [
+    "grpo_config = GRPOConfig("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "trl.GRPOTrainer",
+   "kind": "class",
+   "library": "trl",
+   "forms": [
+    "trl.GRPOTrainer"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.4.1",
+   "where": [
+    "2.4.1 RLHF / Bonus"
+   ],
+   "arena_examples": [
+    "trl_trainer = GRPOTrainer("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "trl.GRPOTrainer.train",
+   "kind": "method",
+   "library": "trl",
+   "forms": [
+    "trl.GRPOTrainer.train"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.4.1",
+   "where": [
+    "2.4.1 RLHF / Bonus"
+   ],
+   "arena_examples": [
+    "trl_trainer.train()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "trl.generation.vllm_generation.LLM",
+   "kind": "class",
+   "library": "trl",
+   "forms": [
+    "trl.generation.vllm_generation.LLM"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.4.1",
+   "where": [
+    "2.4.1 RLHF / Bonus"
+   ],
+   "arena_examples": [
+    "trl.generation.vllm_generation.LLM = partial(",
+    "trl.generation.vllm_generation.LLM, kernel_config={\"enable_jit_warmup\": False}"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "umap.UMAP",
+   "kind": "class",
+   "library": "umap",
+   "forms": [
+    "umap.UMAP"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "visual_umap = UMAP(",
+    "clustering_umap = UMAP("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "umap.UMAP.fit_transform",
+   "kind": "method",
+   "library": "umap",
+   "forms": [
+    "umap.UMAP.fit_transform"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "visual_umap_embedding = visual_umap.fit_transform(W_dec.detach().cpu().numpy())",
+    "clustering_umap_embedding = clustering_umap.fit_transform(W_dec.detach().cpu().numpy())"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "wandb.log",
+   "kind": "function",
+   "library": "wandb",
+   "forms": [
+    "wandb.log"
+   ],
+   "doc": "",
+   "uses": 7,
+   "written_by_learner": 5,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 3 Distributed Training",
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases",
+    "1.5.3 OthelloGPT / 4 Training a Probe"
+   ],
+   "arena_examples": [
+    "wandb.log({\"loss\": loss.item()}, step=self.examples_seen)",
+    "wandb.log({\"accuracy\": accuracy}, step=self.examples_seen)",
+    "wandb.log("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "wandb.finish",
+   "kind": "function",
+   "library": "wandb",
+   "forms": [
+    "wandb.finish"
+   ],
+   "doc": "Finish a run and upload any remaining data. Marks the completion of a W&B run and ensures all data is synced to the server. The run's final state is determined by its exit conditions and sync status. Run States: - Running: Active run that is logging data and/or sending heartbeats. - Crashed: Run that stopped sending heartbeats unexpectedly. - Finished: Run completed successfully (`exit_code=0`) with all data synced. - Failed: Run completed with errors (`exit_code!=0`).",
+   "uses": 4,
+   "written_by_learner": 2,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases",
+    "0.3 Optimization & Hyperparameters / 3 Distributed Training",
+    "1.5.3 OthelloGPT / 4 Training a Probe"
+   ],
+   "arena_examples": [
+    "wandb.finish()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "wandb.init",
+   "kind": "function",
+   "library": "wandb",
+   "forms": [
+    "wandb.init"
+   ],
+   "doc": "Start a new run to track and log to W&B. In an ML training pipeline, you could add `wandb.init()` to the beginning of your training script as well as your evaluation script, and each piece would be tracked as a run in W&B. `wandb.init()` spawns a new background process to log data to a run, and it also syncs data to https://forge.coreweave.com/wandb by default, so you can see your results in real-time. When you're done logging data, call `run.finish()` to end the run, or use the run as a context manager to call it ",
+   "uses": 4,
+   "written_by_learner": 2,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases",
+    "0.3 Optimization & Hyperparameters / 3 Distributed Training",
+    "1.5.3 OthelloGPT / 4 Training a Probe"
+   ],
+   "arena_examples": [
+    "wandb.init(",
+    "wandb.init(project=args.wandb_project, name=args.wandb_name)",
+    "wandb.init(project=self.args.wandb_project, name=self.args.wandb_name, config=self.args)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "wandb.watch",
+   "kind": "function",
+   "library": "wandb",
+   "forms": [
+    "wandb.watch"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases"
+   ],
+   "arena_examples": [
+    "wandb.watch(self.model.out_layers[-1], log=\"all\", log_freq=50)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "wandb.Settings",
+   "kind": "class",
+   "library": "wandb",
+   "forms": [
+    "wandb.Settings"
+   ],
+   "doc": "Settings for the W&B SDK. This class manages configuration settings for the W&B SDK, ensuring type safety and validation of all settings. Settings are accessible as attributes and can be initialized programmatically, through environment variables (`WANDB_ prefix`), and with configuration files. The settings are organized into three categories: 1. Public settings: Core configuration options that users can safely modify to customize W&B's behavior for their specific needs. 2. Internal settings: Settings prefixed with",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases"
+   ],
+   "arena_examples": [
+    "wandb.setup(wandb.Settings(reinit=\"return_previous\"))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "wandb.agent",
+   "kind": "function",
+   "library": "wandb",
+   "forms": [
+    "wandb.agent"
+   ],
+   "doc": "Start one or more sweep agents. The sweep agent uses the `sweep_id` to know which sweep it is a part of, what function to execute, and (optionally) how many agents to run.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases"
+   ],
+   "arena_examples": [
+    "wandb.agent(sweep_id=sweep_id, function=train, count=3)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "wandb.config",
+   "kind": "constant or module",
+   "library": "wandb",
+   "forms": [
+    "wandb.config"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases"
+   ],
+   "arena_examples": [
+    "args = update_args(args, dict(wandb.config))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "wandb.setup",
+   "kind": "function",
+   "library": "wandb",
+   "forms": [
+    "wandb.setup"
+   ],
+   "doc": "Prepares W&B for use in the current process and its children. You can usually ignore this as it is implicitly called by `wandb.init()`. When using wandb in multiple processes, calling `wandb.setup()` in the parent process before starting child processes may improve performance and resource utilization. Note that `wandb.setup()` modifies `os.environ`, and it is important that child processes inherit the modified environment variables. See also `wandb.teardown()`.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases"
+   ],
+   "arena_examples": [
+    "wandb.setup(wandb.Settings(reinit=\"return_previous\"))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "wandb.sweep",
+   "kind": "function",
+   "library": "wandb",
+   "forms": [
+    "wandb.sweep"
+   ],
+   "doc": "Initialize a hyperparameter sweep. Search for hyperparameters that optimizes a cost function of a machine learning model by testing various combinations. Make note the unique identifier, `sweep_id`, that is returned. At a later step provide the `sweep_id` to a sweep agent. See [Sweep configuration structure](https://docs.wandb.ai/models/sweeps/define-sweep-configuration) for information on how to define your sweep.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases"
+   ],
+   "arena_examples": [
+    "sweep_id = wandb.sweep(sweep=sweep_config, project=\"day3-resnet-sweep\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "wikipedia.WikipediaPage.title",
+   "kind": "attribute",
+   "library": "wikipedia",
+   "forms": [
+    "wikipedia.WikipediaPage.title"
+   ],
+   "doc": "",
+   "uses": 4,
+   "written_by_learner": 2,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "if current_page.title in permitted_links:",
+    "permitted_links.remove(current_page.title)",
+    "if self.current_page.title in permitted_links:"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "wikipedia.WikipediaPage.content",
+   "kind": "attribute",
+   "library": "wikipedia",
+   "forms": [
+    "wikipedia.WikipediaPage.content"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "content_lower = current_page.content.lower()",
+    "content_lower = self.current_page.content.lower()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "wikipedia.WikipediaPage.links",
+   "kind": "attribute",
+   "library": "wikipedia",
+   "forms": [
+    "wikipedia.WikipediaPage.links"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "all_links = current_page.links",
+    "all_links = self.current_page.links"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "wikipedia.DisambiguationError",
+   "kind": "class",
+   "library": "wikipedia",
+   "forms": [
+    "wikipedia.DisambiguationError"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "except DisambiguationError as e:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "wikipedia.PageError",
+   "kind": "class",
+   "library": "wikipedia",
+   "forms": [
+    "wikipedia.PageError"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "except PageError:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "wikipedia.WikipediaPage",
+   "kind": "class",
+   "library": "wikipedia",
+   "forms": [
+    "wikipedia.WikipediaPage"
+   ],
+   "doc": "",
+   "uses": 7,
+   "written_by_learner": 0,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "def get_page(title: str) -> WikipediaPage:",
+    "def get_permitted_links(current_page: WikipediaPage) -> list[str]:",
+    "self.starting_page: WikipediaPage = self.get_page(starting_page)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "wikipedia.page",
+   "kind": "function",
+   "library": "wikipedia",
+   "forms": [
+    "wikipedia.page"
+   ],
+   "doc": "",
+   "uses": 6,
+   "written_by_learner": 0,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "return wikipedia.page(title, auto_suggest=False, redirect=True)",
+    "return wikipedia.page(e.options[0], auto_suggest=False, redirect=True)",
+    "return wikipedia.page(title, auto_suggest=True, redirect=True)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "wikipedia.set_user_agent",
+   "kind": "function",
+   "library": "wikipedia",
+   "forms": [
+    "wikipedia.set_user_agent"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 0 Setup"
+   ],
+   "arena_examples": [
+    "wikipedia.set_user_agent(\"ARENA-AI-safety-course/3.4 (https://learn.arena.education)\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  }
+ ]
+}

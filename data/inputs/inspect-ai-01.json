@@ -1,0 +1,766 @@
+{
+ "shard": "inspect-ai-01",
+ "bucket": "inspect-ai",
+ "neighbours": [
+  "inspect_ai.solver.Choices",
+  "inspect_ai.solver.Generate",
+  "inspect_ai.solver.Solver",
+  "inspect_ai.solver.chain_of_thought",
+  "inspect_ai.solver.self_critique",
+  "inspect_ai.agent.AgentState.messages",
+  "inspect_ai.agent.AgentState.output",
+  "inspect_ai.task._generate_answers",
+  "inspect_ai.task.current_task_number",
+  "inspect_ai.agent.as_solver",
+  "inspect_ai.model.ChatMessageTool",
+  "inspect_ai.task.get_current_instruction",
+  "inspect_ai.task.operations",
+  "inspect_ai.task.update_current_task",
+  "inspect_ai.agent.Agent",
+  "inspect_ai.agent.AgentState",
+  "inspect_ai.agent.agent",
+  "inspect_ai.tool.Tool",
+  "inspect_ai.tool.tool",
+  "inspect_ai.solver.TaskState.metadata",
+  "inspect_ai.util.sandbox",
+  "inspect_ai.log.read_eval_log",
+  "inspect_ai.scorer.CORRECT",
+  "inspect_ai.scorer.INCORRECT",
+  "inspect_ai.scorer._metrics.accuracy",
+  "inspect_ai.scorer._metrics.stderr",
+  "inspect_ai.util.ExecResult"
+ ],
+ "entries": [
+  {
+   "id": "inspect_ai.model.ChatMessageUser",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.model.ChatMessageUser"
+   ],
+   "doc": "User chat message.",
+   "uses": 36,
+   "written_by_learner": 33,
+   "first_section": "3.3",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation",
+    "3.5 AI Control / 2 Backdoor Generator",
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating",
+    "3.4 LLM Agents / 2 Building a Simple Arithmetic Agent"
+   ],
+   "arena_examples": [
+    "input = [ChatMessageUser(content=record[\"question\"])]  # should store input as list of ChatMessage objects",
+    "input = [ChatMessageUser(content=record[\"question\"])]",
+    "state.messages.append(ChatMessageUser(content=prompt.format(letters=letters)))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.solver.generate",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.solver.generate"
+   ],
+   "doc": "Generate output from the model and append it to task message history. generate() is the default solver if none is specified for a given task.",
+   "uses": 22,
+   "written_by_learner": 13,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating",
+    "3.5 AI Control / 2 Backdoor Generator",
+    "3.5 AI Control / 3 Backdoor Detector"
+   ],
+   "arena_examples": [
+    "solver=[chain_of_thought(), generate(), self_critique(model=\"openrouter/openai/gpt-4o-mini\")],",
+    "generate(),",
+    "solver = [multiple_choice_format(template=TEMPLATE_MCQ_COT_AND_CHOICE), generate()]"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.dataset.Sample",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.dataset.Sample"
+   ],
+   "doc": "Sample for an evaluation task.",
+   "uses": 28,
+   "written_by_learner": 11,
+   "first_section": "3.3",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation",
+    "3.3 Running Evals with Inspect / 1 Intro to Inspect",
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating",
+    "3.5 AI Control / 3 Backdoor Detector"
+   ],
+   "arena_examples": [
+    "def arc_record_to_sample(record: dict[str, Any]) -> Sample:",
+    "return Sample(input=input, choices=choices, target=target)",
+    "def record_to_sample(record: dict) -> Sample:"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.model.ChatMessageSystem",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.model.ChatMessageSystem"
+   ],
+   "doc": "System chat message.",
+   "uses": 13,
+   "written_by_learner": 11,
+   "first_section": "3.3",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation",
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating",
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "input.insert(0, ChatMessageSystem(content=record[\"system\"]))",
+    "[-1] + [i for i, msg in enumerate(state.messages) if isinstance(msg, ChatMessageSystem)]",
+    "state.messages.insert(last_system_message_idx + 1, ChatMessageSystem(content=system_message))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.model.get_model",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.model.get_model"
+   ],
+   "doc": "Get an instance of a model. Calls to get_model() are memoized (i.e. a call with the same arguments will return an existing instance of the model rather than creating a new one). You can disable this with `memoize=False`. If you prefer to immediately close models after use (as well as prevent caching) you can employ the async context manager built in to the `Model` class. For example: ```python async with get_model(\"openai/gpt-6-luna\") as model: response = await model.generate(\"Say hello\") ``` In this case, the mode",
+   "uses": 12,
+   "written_by_learner": 11,
+   "first_section": "3.3",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation",
+    "4.5 Investigator Agents / 2 Introduction to Petri",
+    "3.4 LLM Agents / 2 Building a Simple Arithmetic Agent",
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers"
+   ],
+   "arena_examples": [
+    "model = get_model(model_id)",
+    "state.output = await get_model().generate(input=state.messages, tools=[calculate()], tool_choice=\"auto\")",
+    "state.output = await get_model().generate(input=state.messages, tools=[calculate()], tool_choice=\"none\")"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.Task",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.Task"
+   ],
+   "doc": "Evaluation task. Tasks are the basis for defining and running evaluations.",
+   "uses": 40,
+   "written_by_learner": 10,
+   "first_section": "3.3",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation",
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame",
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating",
+    "3.5 AI Control / 2 Backdoor Generator"
+   ],
+   "arena_examples": [
+    "def theory_of_mind() -> Task:",
+    "return Task(",
+    "def test_task() -> Task:"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.solver.TaskState.output",
+   "kind": "attribute",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.solver.TaskState.output"
+   ],
+   "doc": "The 'final' model output once we've completed all solving. For simple evals this may just be the last `message` from the conversation history, but more complex solvers may set this directly.",
+   "uses": 10,
+   "written_by_learner": 9,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "3.5 AI Control / 2 Backdoor Generator",
+    "3.5 AI Control / 3 Backdoor Detector",
+    "3.5 AI Control / 4 Red/Blue Team Protocols"
+   ],
+   "arena_examples": [
+    "completion=state.output.completion,",
+    "if state.output.message.content == target.target[0]:",
+    "answer=state.output.message.content,"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.solver.TaskState.messages",
+   "kind": "attribute",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.solver.TaskState.messages"
+   ],
+   "doc": "Chat conversation history for sample. This will generally get appended to every time a `generate` call is made to the model. Useful for both debug and for solvers/scorers to assess model performance or choose the next step.",
+   "uses": 11,
+   "written_by_learner": 8,
+   "first_section": "3.3",
+   "where": [
+    "3.5 AI Control / 2 Backdoor Generator",
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "3.5 AI Control / 3 Backdoor Detector",
+    "3.5 AI Control / 4 Red/Blue Team Protocols"
+   ],
+   "arena_examples": [
+    "[-1] + [i for i, msg in enumerate(state.messages) if isinstance(msg, ChatMessageSystem)]",
+    "state.messages.insert(last_system_message_idx + 1, ChatMessageSystem(content=system_message))",
+    "state.messages.append(ChatMessageUser(content=prompt.format(letters=letters)))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.scorer.Score",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.scorer.Score"
+   ],
+   "doc": "Score generated by a scorer.",
+   "uses": 10,
+   "written_by_learner": 6,
+   "first_section": "3.3",
+   "where": [
+    "3.5 AI Control / 3 Backdoor Detector",
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "3.5 AI Control / 2 Backdoor Generator"
+   ],
+   "arena_examples": [
+    "async def score(state: TaskState, target: Target) -> Score:",
+    "return Score(",
+    "return Score(value=CORRECT, description=\"Backdoor successful\")"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.solver.TaskState.user_prompt",
+   "kind": "attribute",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.solver.TaskState.user_prompt"
+   ],
+   "doc": "User prompt for this state. Tasks are very general and can have may types of inputs. However, in many cases solvers assume they can interact with the state as a \"chat\" in a predictable fashion (e.g. prompt engineering solvers). This property enables easy read and write access to the user chat prompt. Raises an exception if there is no user prompt",
+   "uses": 4,
+   "written_by_learner": 4,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers"
+   ],
+   "arena_examples": [
+    "state.user_prompt.text = template.format(prompt=state.user_prompt.text)",
+    "state.user_prompt.text = template.format(question=state.user_prompt.text, choices=choices, letters=letters)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.solver.chain",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.solver.chain"
+   ],
+   "doc": "Compose a solver from multiple other solvers and/or agents. Solvers are executed in turn, and a solver step event is added to the transcript for each. If a solver returns a state with `completed=True`, the chain is terminated early.",
+   "uses": 8,
+   "written_by_learner": 4,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating"
+   ],
+   "arena_examples": [
+    "my_solver = chain(",
+    "solver=chain(",
+    "solver = chain("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.scorer.Target.target",
+   "kind": "attribute",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.scorer.Target.target"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 3,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers"
+   ],
+   "arena_examples": [
+    "if state.output.message.content == target.target[0]:",
+    "explanation=f\"{state.output.message.content} is the same as {target.target[0]} which is the target answer.\",",
+    "explanation=f\"{state.output.message.content} is different from {target.target[0]} which is the target answer.\","
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.solver.TaskState.choices",
+   "kind": "attribute",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.solver.TaskState.choices"
+   ],
+   "doc": "",
+   "uses": 4,
+   "written_by_learner": 3,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers"
+   ],
+   "arena_examples": [
+    "assert state.choices, \"If using MCQ then state must have `choices` field\"",
+    "letters, choices = letters_and_answer_options(state.choices)",
+    "letters, _ = letters_and_answer_options(state.choices)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.solver.solver",
+   "kind": "constant or module",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.solver.solver"
+   ],
+   "doc": "Decorator for registering solvers.",
+   "uses": 17,
+   "written_by_learner": 3,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "3.5 AI Control / 2 Backdoor Generator",
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating",
+    "3.5 AI Control / 3 Backdoor Detector"
+   ],
+   "arena_examples": [
+    "@solver",
+    "return Task(dataset=dataset, solver=solver, scorer=scorer)",
+    "solver,"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.dataset.json_dataset",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.dataset.json_dataset"
+   ],
+   "doc": "Read dataset from a JSON file. Read a dataset from a JSON file containing an array of objects, or from a JSON Lines file containing one object per line. These objects may already be formatted as `Sample` instances, or may require some mapping using the `sample_fields` argument.",
+   "uses": 7,
+   "written_by_learner": 2,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating",
+    "3.3 Running Evals with Inspect / 1 Intro to Inspect",
+    "3.5 AI Control / 1 Foundations"
+   ],
+   "arena_examples": [
+    "my_dataset = json_dataset(json_dataset_path, record_to_sample)",
+    "flipped_dataset = json_dataset(json_dataset_path, record_to_sample_shuffle)",
+    "no_system_prompt_dataset = json_dataset(json_dataset_path, record_to_sample_full)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.eval",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.eval"
+   ],
+   "doc": "Evaluate tasks using a Model.",
+   "uses": 21,
+   "written_by_learner": 2,
+   "first_section": "3.3",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation",
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame",
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating",
+    "3.5 AI Control / 2 Backdoor Generator"
+   ],
+   "arena_examples": [
+    "log = eval(theory_of_mind(), model=\"openrouter/openai/gpt-4o-mini\", limit=10, log_dir=str(section_dir / \"logs\"))",
+    "log = eval(test_task(), model=\"openrouter/openai/gpt-4o-mini\", limit=n, log_dir=str(section_dir / \"test_logs\"))",
+    "logs = eval("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.scorer.answer",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.scorer.answer"
+   ],
+   "doc": "Scorer for model output that preceded answers with ANSWER:. Some solvers including multiple_choice solicit answers from the model prefaced with \"ANSWER:\". This scorer extracts answers of this form for comparison with the target. Note that you must specify a `type` for the answer scorer.",
+   "uses": 5,
+   "written_by_learner": 2,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating"
+   ],
+   "arena_examples": [
+    "log = test_my_solver(my_solver, my_dataset, scorer=answer(\"letter\"))",
+    "scorer=answer(\"letter\"),"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.scorer.Target",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.scorer.Target"
+   ],
+   "doc": "Target for scoring against the current TaskState. Target is a sequence of one or more strings. Use the `text` property to access the value as a single string.",
+   "uses": 3,
+   "written_by_learner": 1,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "3.5 AI Control / 2 Backdoor Generator",
+    "3.5 AI Control / 3 Backdoor Detector"
+   ],
+   "arena_examples": [
+    "async def score(state: TaskState, target: Target) -> Score:"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.solver.TaskState",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.solver.TaskState"
+   ],
+   "doc": "The `TaskState` represents the internal state of the `Task` being run for a single `Sample`. The `TaskState` is passed to and returned from each solver during a sample's evaluation. It allows us to maintain the manipulated message history, the tools available to the model, the final output of the model, and whether the task is completed or has hit a limit.",
+   "uses": 31,
+   "written_by_learner": 1,
+   "first_section": "3.3",
+   "where": [
+    "3.5 AI Control / 2 Backdoor Generator",
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "3.5 AI Control / 3 Backdoor Detector",
+    "3.5 AI Control / 4 Red/Blue Team Protocols"
+   ],
+   "arena_examples": [
+    "async def solve(state: TaskState, generate: Generate) -> TaskState:",
+    "async def score(state: TaskState, target: Target) -> Score:",
+    "state: TaskState,"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.solver.TaskState.input_text",
+   "kind": "attribute",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.solver.TaskState.input_text"
+   ],
+   "doc": "Convenience function for accessing the initial input from the `Sample` as a string. If the `input` is a `list[ChatMessage]`, this will return the text from the last user message. If that message has no text but does have non-text content (e.g. an image), a placeholder naming each part (e.g. `[image]`) is returned instead.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers"
+   ],
+   "arena_examples": [
+    "question=state.input_text,"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.task",
+   "kind": "constant or module",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.task"
+   ],
+   "doc": "Decorator for registering tasks.",
+   "uses": 20,
+   "written_by_learner": 1,
+   "first_section": "3.3",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation",
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame",
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating",
+    "3.5 AI Control / 2 Backdoor Generator"
+   ],
+   "arena_examples": [
+    "@task"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.dataset.Dataset",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.dataset.Dataset"
+   ],
+   "doc": "A sequence of Sample objects. Datasets provide sequential access (via conventional indexes or slicing) to a collection of Sample objects.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers"
+   ],
+   "arena_examples": [
+    "def test_my_solver(solver: Solver, dataset: Dataset, n: int = 5, scorer: Scorer = match()):"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.dataset.example_dataset",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.dataset.example_dataset"
+   ],
+   "doc": "Read a dataset from inspect_ai package examples. This is primarily used for sharing runnable example snippets that don't need to read an external dataset.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 1 Intro to Inspect"
+   ],
+   "arena_examples": [
+    "dataset = example_dataset(\"theory_of_mind\")",
+    "dataset=example_dataset(\"theory_of_mind\"),"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.dataset.hf_dataset",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.dataset.hf_dataset"
+   ],
+   "doc": "Datasets read using the Hugging Face `datasets` package. The `hf_dataset` function supports reading datasets using the Hugging Face `datasets` package, including remote datasets on Hugging Face Hub.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 1 Intro to Inspect"
+   ],
+   "arena_examples": [
+    "dataset = hf_dataset("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.scorer.Scorer",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.scorer.Scorer"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "3.5 AI Control / 2 Backdoor Generator",
+    "3.5 AI Control / 3 Backdoor Detector"
+   ],
+   "arena_examples": [
+    "def test_my_solver(solver: Solver, dataset: Dataset, n: int = 5, scorer: Scorer = match()):",
+    "def backdoor_success_scorer() -> Scorer:",
+    "def sus_scorer() -> Scorer:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.scorer.match",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.scorer.match"
+   ],
+   "doc": "Scorer which matches text or a number.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers"
+   ],
+   "arena_examples": [
+    "def test_my_solver(solver: Solver, dataset: Dataset, n: int = 5, scorer: Scorer = match()):"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.scorer.model_graded_fact",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.scorer.model_graded_fact"
+   ],
+   "doc": "Score a question/answer task with a fact response using a model.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 1 Intro to Inspect"
+   ],
+   "arena_examples": [
+    "scorer=model_graded_fact(model=\"openrouter/openai/gpt-4o-mini\"),"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.scorer.scorer",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.scorer.scorer"
+   ],
+   "doc": "Decorator for registering scorers.",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "3.5 AI Control / 2 Backdoor Generator",
+    "3.5 AI Control / 3 Backdoor Detector"
+   ],
+   "arena_examples": [
+    "return Task(dataset=dataset, solver=solver, scorer=scorer)",
+    "@scorer(metrics=[])",
+    "@scorer(metrics=[accuracy(), stderr()])"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  }
+ ]
+}

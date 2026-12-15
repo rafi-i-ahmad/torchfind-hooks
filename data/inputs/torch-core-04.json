@@ -1,0 +1,1114 @@
+{
+ "shard": "torch-core-04",
+ "bucket": "torch-core",
+ "neighbours": [
+  "torch.Tensor.shape",
+  "torch.Tensor",
+  "torch.mean",
+  "torch.sum",
+  "torch.Tensor.item",
+  "torch.norm",
+  "torch.Tensor.float",
+  "torch.Tensor.T",
+  "torch.arange",
+  "torch.argmax",
+  "torch.rand",
+  "torch.max",
+  "torch.exp",
+  "torch.all",
+  "torch.std",
+  "torch.cumsum",
+  "torch.gather",
+  "torch.log",
+  "torch.return_types.values",
+  "torch.Tensor.ndim",
+  "torch.Tensor.to",
+  "torch.zeros",
+  "torch.Tensor.cpu",
+  "torch.tensor",
+  "torch.stack",
+  "torch.where",
+  "torch.Tensor.size",
+  "torch.abs",
+  "torch.any",
+  "torch.float32",
+  "torch.reshape",
+  "torch.inf",
+  "torch.unbind",
+  "torch.linalg.solve",
+  "torch.linspace",
+  "torch.eye",
+  "torch.linalg.det",
+  "torch.min",
+  "torch.Tensor.int",
+  "torch.cos",
+  "torch.sin",
+  "torch.Tensor.view",
+  "torch.pi",
+  "torch.cross",
+  "torch.isfinite",
+  "torch.quantile",
+  "torch.Tensor.layout",
+  "torch.device",
+  "torch.load",
+  "torch.manual_seed",
+  "torch.Tensor.backward",
+  "torch.no_grad",
+  "torch.inference_mode",
+  "torch.softmax",
+  "torch.sqrt",
+  "torch.Tensor.stride",
+  "torch.as_strided",
+  "torch.randn",
+  "torch.ones",
+  "torch.Tensor.requires_grad_",
+  "torch.var",
+  "torch.Tensor.new_full",
+  "torch.amax",
+  "torch.float",
+  "torch.maximum",
+  "torch.full_like",
+  "torch.get_num_threads",
+  "torch.isnan",
+  "torch.prod",
+  "torch.set_num_threads",
+  "torch.Tensor.device",
+  "torch.Tensor.data",
+  "torch.Tensor.tolist",
+  "torch.unsqueeze",
+  "torch.pow",
+  "torch.Tensor.detach",
+  "torch.flatten",
+  "torch.Tensor.grad",
+  "torch.clone",
+  "torch.Tensor.copy_",
+  "torch.zeros_like",
+  "torch.numel",
+  "torch.Tensor.requires_grad",
+  "torch.Tensor.contiguous",
+  "torch.Tensor.is_contiguous",
+  "torch.sigmoid",
+  "torch.Tensor.view_as",
+  "torch.empty_like",
+  "torch.save",
+  "torch.tensor_split",
+  "torch.tanh",
+  "torch.Tensor.numpy",
+  "torch.Tensor.dtype",
+  "torch.add",
+  "torch.Tensor.is_leaf",
+  "torch.Tensor.add_",
+  "torch.squeeze",
+  "torch.concat",
+  "torch.flip",
+  "torch.randn_like",
+  "torch.clamp",
+  "torch.Tensor.type",
+  "torch.Tensor.expand",
+  "torch.compile",
+  "torch.topk",
+  "torch.cat",
+  "torch.empty",
+  "torch.Tensor.log_softmax",
+  "torch.repeat_interleave",
+  "torch.argwhere",
+  "torch.Tensor.dim",
+  "torch.enable_grad",
+  "torch.from_numpy",
+  "torch.cosine_similarity",
+  "torch.svd",
+  "torch.Tensor.new_ones",
+  "torch.concatenate",
+  "torch.nan_to_num",
+  "torch.full",
+  "torch.linalg.svd",
+  "torch.int32",
+  "torch.clip",
+  "torch.argmin",
+  "torch.broadcast_to",
+  "torch.Generator",
+  "torch.multinomial",
+  "torch.Tensor.nelement",
+  "torch.minimum",
+  "torch.Tensor.mode",
+  "torch.as_tensor",
+  "torch.autocast",
+  "torch.Tensor.resize",
+  "torch.Tensor.is_cuda",
+  "torch.set_float32_matmul_precision",
+  "torch.Tensor.clamp_min",
+  "torch.scatter",
+  "torch.cuda",
+  "torch.finfo",
+  "torch.matmul",
+  "torch.LongTensor"
+ ],
+ "entries": [
+  {
+   "id": "torch.long",
+   "kind": "constant or module",
+   "library": "torch",
+   "forms": [
+    "torch.long"
+   ],
+   "doc": "",
+   "uses": 27,
+   "written_by_learner": 10,
+   "first_section": "1.1",
+   "where": [
+    "2.3.2 Goal Misgeneralisation / 4 Generalisation",
+    "2.3.2 Goal Misgeneralisation / 5 Goal Misgeneralisation",
+    "2.5 MCTS & AlphaZero / Bonus - Vectorized AlphaZero MCTS",
+    "2.3.2 Goal Misgeneralisation / 1 Environments"
+   ],
+   "arena_examples": [
+    ").with_format(\"torch\", dtype=t.long)",
+    "positions_tensor = torch.tensor(positions, dtype=torch.long, device=device)",
+    "input_ids = torch.tensor([datapoint.input_ids], dtype=torch.long, device=device)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.nonzero",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.nonzero",
+    "torch.nonzero"
+   ],
+   "doc": "nonzero(input, *, out=None, as_tuple=False) -> LongTensor or tuple of LongTensors",
+   "uses": 12,
+   "written_by_learner": 9,
+   "first_section": "1.1",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs",
+    "4.1 Emergent Misalignment / 3 Activation Steering"
+   ],
+   "arena_examples": [
+    "title=f\"Activations at the final token position ({sae_acts_post.nonzero().numel()} alive)\",",
+    "title=f\"Attributions for (sad - happy) at the final token position ({sae_attribution.nonzero().numel()} non-zero attribution)\",",
+    "alive_latents = (acts[:, s2_pos] > 0.0).any(dim=0).nonzero().squeeze().tolist()"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.return_types.indices",
+   "kind": "constant or module",
+   "library": "torch",
+   "forms": [
+    "torch.return_types.indices"
+   ],
+   "doc": "",
+   "uses": 38,
+   "written_by_learner": 9,
+   "first_section": "1.1",
+   "where": [
+    "1.4.2 SAE Circuits / latents alive in one but not both: 8</pre>",
+    "1.4.2 SAE Circuits / latents alive in one but not both: 150</pre>",
+    "1.4.2 SAE Circuits / 1 Latent Gradients",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "top_beam_indices = self.logprob_sums.topk(k=k, dim=0).indices.tolist()",
+    "max_logits = logits.topk(20).indices",
+    "indices = x.flatten().topk(k=k).indices"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.bool",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.bool"
+   ],
+   "doc": "bool(memory_format=torch.preserve_format) -> Tensor ``self.bool()`` is equivalent to ``self.to(torch.bool)``. See to.",
+   "uses": 7,
+   "written_by_learner": 4,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits",
+    "1.4.1 Indirect Object Identification / 5 Full Replication: Minimal Circuits and more"
+   ],
+   "arena_examples": [
+    "mask = t.triu(all_ones, diagonal=1).bool()",
+    "mask = t.tril(t.ones_like(pos_by_pos_scores)).bool()",
+    "return hidden.cpu().float(), inputs[\"attention_mask\"].bool().cpu()"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.masked_fill_",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.masked_fill_"
+   ],
+   "doc": "masked_fill_(mask, value) Fills elements of self tensor with value where mask is True. The shape of mask must be broadcastable with the shape of the underlying tensor.",
+   "uses": 3,
+   "written_by_learner": 3,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 1 TransformerLens: Introduction"
+   ],
+   "arena_examples": [
+    "attn_scores.masked_fill_(mask, self.IGNORE)",
+    "layer0_attn_scores.masked_fill_(mask, -1e9)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.sort",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.sort",
+    "torch.sort"
+   ],
+   "doc": "sort(input, dim=-1, descending=False, *, stable=False, out=None) -> (Tensor, LongTensor) Sorts the elements of the input tensor along a given dimension in ascending order by value. If dim is not given, the last dimension of the `input` is chosen. If descending is ``True`` then the elements are sorted in descending order by value. If stable is ``True`` then the sorting routine becomes stable, preserving the order of equivalent elements. A namedtuple of (values, indices) is returned, where the `values` are the sorted",
+   "uses": 5,
+   "written_by_learner": 3,
+   "first_section": "1.1",
+   "where": [
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer",
+    "1.4.2 SAE Circuits / 1 Latent Gradients"
+   ],
+   "arena_examples": [
+    "logits_sorted, indices = logits.sort(descending=True, stable=True)",
+    "nonzero_indices = t.randint(0, 10_000, (10,)).sort().values",
+    "sorted_influence, _ = influence.sort(descending=True)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.triu",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.triu"
+   ],
+   "doc": "triu(input, diagonal=0, *, out=None) -> Tensor Returns the upper triangular part of a matrix (2-D tensor) or batch of matrices input, the other elements of the result tensor out are set to 0. The upper triangular part of the matrix is defined as the elements on and above the diagonal. The argument diagonal controls which diagonal to consider. If diagonal = 0, all elements on and above the main diagonal are retained. A positive value excludes just as many diagonals above the main diagonal, and similarly a negative v",
+   "uses": 4,
+   "written_by_learner": 3,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 1 TransformerLens: Introduction",
+    "1.4.2 SAE Circuits / 3 Attribution graphs"
+   ],
+   "arena_examples": [
+    "mask = t.triu(all_ones, diagonal=1).bool()",
+    "mask = t.triu(t.ones((seq, seq), dtype=t.bool), diagonal=1).to(device)",
+    "upper_tri_norm = t.triu(adjacency_matrix, diagonal=1).abs().sum().item()"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.bincount",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.bincount"
+   ],
+   "doc": "bincount(input, weights=None, minlength=0) -> Tensor Count the frequency of each value in an array of non-negative ints. The number of bins (size 1) is one larger than the largest value in input unless input is empty, in which case the result is a tensor of size 0. If minlength is specified, the number of bins is at least minlength and if input is empty, then the result is tensor of size minlength filled with zeros. If ``n`` is the value at position ``i``, ``out[n] += weights[i]`` if weights is specified else ``out",
+   "uses": 5,
+   "written_by_learner": 1,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 3 Training a Transformer",
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer"
+   ],
+   "arena_examples": [
+    "unigram_probs = t.bincount(tokens.flatten(), minlength=d_vocab) / tokens.numel()",
+    "prev_counts = t.bincount(prev_toks, minlength=d_vocab)",
+    "freqs = t.bincount(toks, minlength=d_vocab)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.searchsorted",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.searchsorted"
+   ],
+   "doc": "searchsorted(sorted_sequence, values, *, out_int32=False, right=False, side=None, out=None, sorter=None) -> Tensor Find the indices from the *innermost* dimension of sorted_sequence such that, if the corresponding values in values were inserted before the indices, when sorted, the order of the corresponding *innermost* dimension within sorted_sequence would be preserved. Return a new tensor with the same size as values. More formally, the returned index satisfies the following rules: .. list-table:: :widths: 12 10 ",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer"
+   ],
+   "arena_examples": [
+    "n_keep = t.searchsorted(cumul_probs, top_p, side=\"left\").item() + 1"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.repeat",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.repeat"
+   ],
+   "doc": "repeat(*repeats) -> Tensor Repeats this tensor along the specified dimensions. Unlike Tensor.expand, this function copies the tensor's data.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer",
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "2.4.1 RLHF / 1 RLHF via GRPO"
+   ],
+   "arena_examples": [
+    "new_tokens = t.concat([tokens.repeat(3, 1), top_tokens.unsqueeze(-1)], dim=-1)",
+    "frozen = frozen.repeat(ratio, *([1] * (frozen.dim() - 1)))",
+    "prompt_ids = tokenizer(tokenizer.eos_token + prompt, return_tensors=\"pt\").input_ids.to(device).repeat(batch_size, 1)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.select",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.select",
+    "torch.select"
+   ],
+   "doc": "select(input, dim, index) -> Tensor Slices the input tensor along the selected dimension at the given index. This function returns a view of the original tensor with the given dimension removed.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 3 Training a Transformer"
+   ],
+   "arena_examples": [
+    "dataset = dataset.select(range(200_000))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.unique",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.unique",
+    "torch.unique"
+   ],
+   "doc": "return_inverseunique",
+   "uses": 6,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 3 Training a Transformer",
+    "4.3 Interpreting Reasoning: Thought Anchors / 4 Thought Branches: Safety Applications",
+    "1.5.2 Grokking and Modular Arithmetic / 2 Circuits & Feature Analysis",
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis"
+   ],
+   "arena_examples": [
+    "bigram_ids, bigram_counts = t.unique(prev_toks * d_vocab + next_toks, return_counts=True)",
+    "key_freqs, neuron_freq_counts = t.unique(neuron_freqs, return_counts=True)",
+    "for label in df[\"Label\"].unique():"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.split",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.split",
+    "torch.split"
+   ],
+   "doc": "Splits the tensor into chunks. Each chunk is a view of the original tensor. If split_size_or_sections is an integer type, then tensor will be split into equally sized chunks (if possible). Last chunk will be smaller if the tensor size along the given dimension dim is not divisible by split_size. If split_size_or_sections is a list, then tensor will be split into ``len(split_size_or_sections)`` chunks with sizes in dim according to split_size_or_sections.",
+   "uses": 17,
+   "written_by_learner": 10,
+   "first_section": "1.2",
+   "where": [
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "2.2.2 VPG / 2 Rollouts",
+    "2.4.2 RLVR / Bonus",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits"
+   ],
+   "arena_examples": [
+    "for indices in t.split(t.arange(full_OV_circuit.shape[0], device=device), batch_size):",
+    "for idx in t.split(order, chunk_size):  # this chunk's indices into `texts`",
+    "obs = t.split(tau.obs, batch_size, dim=0)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.transpose",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.transpose",
+    "torch.transpose"
+   ],
+   "doc": "transpose(input, dim0, dim1) -> Tensor Returns a tensor that is a transposed version of input. The given dimensions dim0 and dim1 are swapped. If input is a strided tensor then the resulting out tensor shares its underlying storage with the input tensor, so changing the content of one would change the content of the other. If input is a sparse tensor then the resulting out tensor *does not* share the underlying storage with the input tensor. If input is a sparse tensor with compressed layout (SparseCSR, SparseBSR, ",
+   "uses": 16,
+   "written_by_learner": 7,
+   "first_section": "1.2",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits",
+    "1.5.2 Grokking and Modular Arithmetic / 1 Periodicity & Fourier basis"
+   ],
+   "arena_examples": [
+    "y_rest = cache[\"result\", 0].transpose(0, 1)  # shape (12, seq, d_model)",
+    "W_QK = model.W_Q @ model.W_K.transpose(-1, -2)",
+    "W_QK = FactoredMatrix(model.W_Q, model.W_K.transpose(-1, -2))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.randint",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.randint"
+   ],
+   "doc": "randint(low=0, high, size, \\*, generator=None, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False) -> Tensor Returns a tensor filled with random integers generated uniformly between low (inclusive) and high (exclusive). The shape of the tensor is defined by the variable argument size.",
+   "uses": 12,
+   "written_by_learner": 5,
+   "first_section": "1.2",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "2.2.1 DQN / 1 Q-Network & Replay Buffer",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 2 Finding induction heads",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits"
+   ],
+   "arena_examples": [
+    "rep_tokens_half = t.randint(0, model.cfg.d_vocab, (batch_size, seq_len), dtype=t.int64)",
+    "indices = t.randint(0, model.cfg.d_vocab, (200,))",
+    "t.randint(0, total_batches, all_rand_indices_shape),  # which batch"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.long",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.long"
+   ],
+   "doc": "long(memory_format=torch.preserve_format) -> Tensor ``self.long()`` is equivalent to ``self.to(torch.int64)``. See to.",
+   "uses": 14,
+   "written_by_learner": 4,
+   "first_section": "1.2",
+   "where": [
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards",
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "1.5.3 OthelloGPT / 1 Model Setup & Linear Probes",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 2 Finding induction heads"
+   ],
+   "arena_examples": [
+    "prefix = (t.ones(batch_size, 1) * model.tokenizer.bos_token_id).long()",
+    "last_idx = masks.long().sum(dim=1) - 1  # index of final real token",
+    "unique_indices = t.empty((0, 2), device=x.device).long()"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.diagonal",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.diagonal",
+    "torch.diagonal"
+   ],
+   "doc": "diagonal(input, offset=0, dim1=0, dim2=1) -> Tensor Returns a partial view of input with the its diagonal elements with respect to dim1 and dim2 appended as a dimension at the end of the shape. The argument offset controls which diagonal to consider: - If offset = 0, it is the main diagonal. - If offset > 0, it is above the main diagonal. - If offset < 0, it is below the main diagonal. Applying torch.diag_embed to the output of this function with the same arguments yields a diagonal matrix with the diagonal entries",
+   "uses": 4,
+   "written_by_learner": 4,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 2 Finding induction heads",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 3 TransformerLens: Hooks"
+   ],
+   "arena_examples": [
+    "score = attention_pattern.diagonal().mean()",
+    "score = attention_pattern.diagonal(-1).mean()",
+    "score = attention_pattern.diagonal(-seq_len + 1).mean()"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.ones_like",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.ones_like"
+   ],
+   "doc": "ones_like(input, *, dtype=None, layout=None, device=None, requires_grad=False, memory_format=torch.preserve_format) -> Tensor Returns a tensor filled with the scalar value `1`, with the same size as input. ``torch.ones_like(input)`` is equivalent to ``torch.ones(input.size(), dtype=input.dtype, layout=input.layout, device=input.device)``.",
+   "uses": 14,
+   "written_by_learner": 4,
+   "first_section": "1.2",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "2.5 MCTS & AlphaZero / Bonus",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits",
+    "1.3.4 Activation Oracles / 2 Implementing oracle components"
+   ],
+   "arena_examples": [
+    "mask = t.tril(t.ones_like(pos_by_pos_scores)).bool()",
+    "attention_mask = torch.ones_like(input_ids, dtype=torch.bool)",
+    "edge_mask = t.ones_like(adjacency_matrix, dtype=t.bool)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.bool",
+   "kind": "constant or module",
+   "library": "torch",
+   "forms": [
+    "torch.bool"
+   ],
+   "doc": "",
+   "uses": 18,
+   "written_by_learner": 3,
+   "first_section": "1.2",
+   "where": [
+    "2.3 PPO / 1 Setting up our agent",
+    "2.5 MCTS & AlphaZero / Bonus - Vectorized AlphaZero MCTS",
+    "2.2.1 DQN / 1 Q-Network & Replay Buffer",
+    "2.5 MCTS & AlphaZero / 4 Self-Play & Training"
+   ],
+   "arena_examples": [
+    "mask = t.triu(t.ones((seq, seq), dtype=t.bool), diagonal=1).to(device)",
+    "masks = t.zeros(len(texts), max_length, dtype=t.bool)",
+    "attention_mask = torch.ones_like(input_ids, dtype=torch.bool)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.index",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.index"
+   ],
+   "doc": "Index a regular tensor by binding specified positions to dims. This converts a regular tensor to a first-class tensor by binding the specified positional dimensions to Dim objects.",
+   "uses": 10,
+   "written_by_learner": 2,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits",
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis",
+    "1.3.4 Activation Oracles / 1 Introduction & using Activation Oracles",
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications"
+   ],
+   "arena_examples": [
+    "decomposed_scores_from_pair = decomposed_scores[component_labels.index(q_label), component_labels.index(k_label)]",
+    "segment_start_idx = tokens.index(tokenizer.encode(\" France\")[0]) + 1",
+    "return str_tokens.index(\"<|im_end|>\")"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.int64",
+   "kind": "constant or module",
+   "library": "torch",
+   "forms": [
+    "torch.int64"
+   ],
+   "doc": "",
+   "uses": 6,
+   "written_by_learner": 2,
+   "first_section": "1.2",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "2.2.1 DQN / 1 Q-Network & Replay Buffer",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 2 Finding induction heads",
+    "1.4.1 Indirect Object Identification / 5 Full Replication: Minimal Circuits and more"
+   ],
+   "arena_examples": [
+    "rep_tokens_half = t.randint(0, model.cfg.d_vocab, (batch_size, seq_len), dtype=t.int64)",
+    "\"rand_toks\": t.empty(0, 1 + 2 * self.cfg.buffer, dtype=t.int64, device=device),",
+    "\"top_toks\": t.empty(0, 1 + 2 * self.cfg.buffer, dtype=t.int64, device=device),"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.set_grad_enabled",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.set_grad_enabled"
+   ],
+   "doc": "Context-manager that sets gradient calculation on or off. ``set_grad_enabled`` will enable or disable grads based on its argument mode. It can be used as a context-manager or as a function. This context manager is thread local; it will not affect computation in other threads.",
+   "uses": 17,
+   "written_by_learner": 2,
+   "first_section": "1.2",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "1.5.3 OthelloGPT / 4 Training a Probe",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 0 Setup"
+   ],
+   "arena_examples": [
+    "t.set_grad_enabled(False)",
+    "t.set_grad_enabled(True)",
+    "torch.set_grad_enabled(False)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.diag",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.diag",
+    "torch.diag"
+   ],
+   "doc": "diag(input, diagonal=0, *, out=None) -> Tensor - If input is a vector (1-D tensor), then returns a 2-D square tensor with the elements of input as the diagonal. - If input is a matrix (2-D tensor), then returns a 1-D tensor with the diagonal elements of input. The argument diagonal controls which diagonal to consider: - If diagonal = 0, it is the main diagonal. - If diagonal > 0, it is above the main diagonal. - If diagonal < 0, it is below the main diagonal.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits",
+    "1.3.1 Linear Probes / 2 Training & comparing probes"
+   ],
+   "arena_examples": [
+    "print(f\"Avg lower-diagonal value: {pos_by_pos_pattern.diag(-1).mean():.4f}\")",
+    "hook.ctx[prev_head_index] = attn[0, ind_head_index].diag(-(seq_len - 1)).mean()",
+    "assert (mm_matrix.diag() > 0.6).all(), \"In-distribution accuracy should be at least 60%\""
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.tril",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.tril"
+   ],
+   "doc": "tril(input, diagonal=0, *, out=None) -> Tensor Returns the lower triangular part of the matrix (2-D tensor) or batch of matrices input, the other elements of the result tensor out are set to 0. The lower triangular part of the matrix is defined as the elements on and below the diagonal. The argument diagonal controls which diagonal to consider. If diagonal = 0, all elements on and below the main diagonal are retained. A positive value includes just as many diagonals above the main diagonal, and similarly a negative",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits"
+   ],
+   "arena_examples": [
+    "mask = t.tril(t.ones_like(pos_by_pos_scores)).bool()",
+    "utils.to_numpy(t.tril(decomposed_scores_from_pair)),",
+    "decomposed_scores_centered = t.tril(decomposed_scores - decomposed_scores.mean(dim=-1, keepdim=True))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.argsort",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.argsort",
+    "torch.argsort"
+   ],
+   "doc": "argsort(input, dim=-1, descending=False, *, stable=False) -> Tensor Returns the indices that sort a tensor along a given dimension in ascending order by value. This is the second value returned by torch.sort. See its documentation for the exact semantics of this method. If stable is ``True`` then the sorting routine becomes stable, preserving the order of equivalent elements. If ``False``, the relative order of values which compare equal is not guaranteed. ``True`` is slower.",
+   "uses": 13,
+   "written_by_learner": 4,
+   "first_section": "1.3.1",
+   "where": [
+    "1.5.3 OthelloGPT / 2 Looking for modular circuits",
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.4.2 SAE Circuits / latents alive in one but not both: 8</pre>"
+   ],
+   "arena_examples": [
+    "indices = x.flatten().argsort(-1, descending=True)",
+    "sorted_indices = latent_logit_grads[0].argsort(descending=True)",
+    "top_influence = influence.argsort(descending=True)[:10]"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.randperm",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.randperm"
+   ],
+   "doc": "randperm(n, *, generator=None, out=None, dtype=torch.int64,layout=torch.strided, device=None, requires_grad=False, pin_memory=False) -> Tensor Returns a random permutation of integers from ``0`` to ``n - 1``.",
+   "uses": 7,
+   "written_by_learner": 2,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 1 Setup & visualizing truth representations",
+    "1.3.1 Linear Probes / 2 Training & comparing probes",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "perm = t.randperm(len(statements))",
+    "perm = t.randperm(n)",
+    "perm = t.randperm(len(all_facts))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.t",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.t",
+    "torch.t"
+   ],
+   "doc": "t(input) -> Tensor Expects input to be <= 2-D tensor and transposes dimensions 0 and 1. 0-D and 1-D tensors are returned as is. When input is a 2-D tensor this is equivalent to ``transpose(input, 0, 1)``.",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 1 Setup & visualizing truth representations",
+    "1.3.1 Linear Probes / 2 Training & comparing probes"
+   ],
+   "arena_examples": [
+    "cov = X.t() @ X / (X.shape[0] - 1)",
+    "covariance = centered.t() @ centered / acts.shape[0]"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.masked_fill",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.masked_fill"
+   ],
+   "doc": "masked_fill(mask, value) -> Tensor Out-of-place version of torch.Tensor.masked_fill_",
+   "uses": 4,
+   "written_by_learner": 1,
+   "first_section": "1.3.1",
+   "where": [
+    "2.5 MCTS & AlphaZero / Bonus - Gumbel AlphaZero",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "1.5.1 Balanced Bracket Classifier / 1 Bracket classifier"
+   ],
+   "arena_examples": [
+    "attn_logits = attn_logits.masked_fill(~mask.unsqueeze(-1), float(\"-inf\"))",
+    "pattern = pattern.masked_fill(model.hook_dict[\"embed.hook_in\"].ctx[\"padding_tokens_mask\"], 0.0)",
+    "lo = q_hat.masked_fill(~legal, t.inf).min(-1, keepdim=True).values"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.linalg.eigh",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.linalg.eigh"
+   ],
+   "doc": "linalg.eigh(A, UPLO='L', *, out=None) -> (Tensor, Tensor) Computes the eigenvalue decomposition of a complex Hermitian or real symmetric matrix. Letting \\mathbb{K} be \\mathbb{R} or \\mathbb{C}, the **eigenvalue decomposition** of a complex Hermitian or real symmetric matrix A \\in \\mathbb{K}^{n \\times n} is defined as",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 1 Setup & visualizing truth representations"
+   ],
+   "arena_examples": [
+    "eigenvalues, eigenvectors = t.linalg.eigh(cov)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.linalg.pinv",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.linalg.pinv"
+   ],
+   "doc": "linalg.pinv(A, *, atol=None, rtol=None, hermitian=False, out=None) -> Tensor Computes the pseudoinverse (Moore-Penrose inverse) of a matrix. The pseudoinverse may be `defined algebraically`_ but it is more computationally convenient to understand it `through the SVD`_ Supports input of float, double, cfloat and cdouble dtypes. Also supports batches of matrices, and if A is a batch of matrices then the output has the same batch dimensions. If hermitian\\ `= True`, A is assumed to be Hermitian if complex or symmetric ",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 2 Training & comparing probes"
+   ],
+   "arena_examples": [
+    "self.inv = t.nn.Parameter(t.linalg.pinv(covariance, hermitian=True, atol=atol), requires_grad=False)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.float16",
+   "kind": "constant or module",
+   "library": "torch",
+   "forms": [
+    "torch.float16"
+   ],
+   "doc": "",
+   "uses": 7,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "2.4.1 RLHF / 1 RLHF via GRPO",
+    "4.1 Emergent Misalignment / 1 Load & Test Model Organisms",
+    "4.4 LLM Psychology & Persona Vectors / 1 Mapping Persona Space"
+   ],
+   "arena_examples": [
+    "quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type=\"nf4\", bnb_4bit_compute_dtype=t.float16)",
+    "dtype=t.float16,",
+    "\"lvwerra/distilbert-imdb\", dtype=t.float16 if t.cuda.is_available() else t.float32"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.round",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.round",
+    "torch.round"
+   ],
+   "doc": "round(input, *, decimals=0, out=None) -> Tensor Rounds elements of input to the nearest integer. For integer inputs, follows the array-api convention of returning a copy of the input tensor. The return type of output is same as that of input's dtype.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 2 Training & comparing probes"
+   ],
+   "arena_examples": [
+    "return self(x, iid=iid).round()",
+    "return self(x).round()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.bfloat16",
+   "kind": "constant or module",
+   "library": "torch",
+   "forms": [
+    "torch.bfloat16"
+   ],
+   "doc": "",
+   "uses": 13,
+   "written_by_learner": 0,
+   "first_section": "1.3.2",
+   "where": [
+    "2.5 MCTS & AlphaZero / 4 Self-Play & Training",
+    "1.3.2 Function Vectors & Model Steering / 1 Introduction to `nnsight`",
+    "1.3.2 Function Vectors & Model Steering / 4 Steering Vectors in GPT2-XL",
+    "1.3.2 Function Vectors & Model Steering / Bonus"
+   ],
+   "arena_examples": [
+    "model = LanguageModel(\"EleutherAI/gpt-j-6b\", device_map=\"auto\", dtype=t.bfloat16)",
+    "gpt2_xl = LanguageModel(\"openai-community/gpt2-xl\", device_map=\"auto\", dtype=t.bfloat16)",
+    "\"google/gemma-2-2b\", device=device, dtype=t.bfloat16, n_ctx=1024"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.allclose",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.allclose"
+   ],
+   "doc": "allclose(input: Tensor, other: Tensor, rtol: float = 1e-05, atol: float = 1e-08, equal_nan: bool = False) -> bool This function checks if input and other satisfy the condition:",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.4",
+   "where": [
+    "1.3.4 Activation Oracles / 2 Implementing oracle components"
+   ],
+   "arena_examples": [
+    "assert not torch.allclose(orig_values, new_values), \"Hook should modify activations\""
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.dtype",
+   "kind": "constant or module",
+   "library": "torch",
+   "forms": [
+    "torch.dtype"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.3.4",
+   "where": [
+    "1.3.4 Activation Oracles / 2 Implementing oracle components",
+    "2.4.1 RLHF / 2 LoRA"
+   ],
+   "arena_examples": [
+    "dtype: torch.dtype,",
+    "dtype: t.dtype = LORA_DTYPE  # dtype of the frozen base model (the adapters are always float32)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.func.jacrev",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.func.jacrev"
+   ],
+   "doc": "",
+   "uses": 4,
+   "written_by_learner": 4,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / latents alive in one but not both: 8</pre>",
+    "1.4.2 SAE Circuits / 1 Latent Gradients"
+   ],
+   "arena_examples": [
+    "latent_latent_gradients, (latent_acts_next_recon_dense,) = t.func.jacrev(",
+    "token_latent_grads, (latent_acts_dense,) = t.func.jacrev(tokens_to_latent_acts, has_aux=True)(",
+    "latent_logit_gradients, (logits_recon,) = t.func.jacrev(latent_acts_to_logits, has_aux=True)("
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  }
+ ]
+}

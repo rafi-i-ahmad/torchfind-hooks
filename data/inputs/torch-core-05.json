@@ -1,0 +1,955 @@
+{
+ "shard": "torch-core-05",
+ "bucket": "torch-core",
+ "neighbours": [
+  "torch.Tensor.shape",
+  "torch.Tensor",
+  "torch.mean",
+  "torch.sum",
+  "torch.Tensor.item",
+  "torch.norm",
+  "torch.Tensor.float",
+  "torch.Tensor.T",
+  "torch.arange",
+  "torch.argmax",
+  "torch.rand",
+  "torch.max",
+  "torch.exp",
+  "torch.all",
+  "torch.std",
+  "torch.cumsum",
+  "torch.gather",
+  "torch.log",
+  "torch.return_types.values",
+  "torch.Tensor.ndim",
+  "torch.Tensor.to",
+  "torch.zeros",
+  "torch.Tensor.cpu",
+  "torch.tensor",
+  "torch.stack",
+  "torch.where",
+  "torch.Tensor.size",
+  "torch.abs",
+  "torch.any",
+  "torch.float32",
+  "torch.reshape",
+  "torch.inf",
+  "torch.unbind",
+  "torch.linalg.solve",
+  "torch.linspace",
+  "torch.eye",
+  "torch.linalg.det",
+  "torch.min",
+  "torch.Tensor.int",
+  "torch.cos",
+  "torch.sin",
+  "torch.Tensor.view",
+  "torch.pi",
+  "torch.cross",
+  "torch.isfinite",
+  "torch.quantile",
+  "torch.Tensor.layout",
+  "torch.device",
+  "torch.load",
+  "torch.manual_seed",
+  "torch.Tensor.backward",
+  "torch.no_grad",
+  "torch.inference_mode",
+  "torch.softmax",
+  "torch.sqrt",
+  "torch.Tensor.stride",
+  "torch.as_strided",
+  "torch.randn",
+  "torch.ones",
+  "torch.Tensor.requires_grad_",
+  "torch.var",
+  "torch.Tensor.new_full",
+  "torch.amax",
+  "torch.float",
+  "torch.maximum",
+  "torch.full_like",
+  "torch.get_num_threads",
+  "torch.isnan",
+  "torch.prod",
+  "torch.set_num_threads",
+  "torch.Tensor.device",
+  "torch.Tensor.data",
+  "torch.Tensor.tolist",
+  "torch.unsqueeze",
+  "torch.pow",
+  "torch.Tensor.detach",
+  "torch.flatten",
+  "torch.Tensor.grad",
+  "torch.clone",
+  "torch.Tensor.copy_",
+  "torch.zeros_like",
+  "torch.numel",
+  "torch.Tensor.requires_grad",
+  "torch.Tensor.contiguous",
+  "torch.Tensor.is_contiguous",
+  "torch.sigmoid",
+  "torch.Tensor.view_as",
+  "torch.empty_like",
+  "torch.save",
+  "torch.tensor_split",
+  "torch.tanh",
+  "torch.Tensor.numpy",
+  "torch.Tensor.dtype",
+  "torch.add",
+  "torch.Tensor.is_leaf",
+  "torch.Tensor.add_",
+  "torch.squeeze",
+  "torch.concat",
+  "torch.flip",
+  "torch.randn_like",
+  "torch.clamp",
+  "torch.Tensor.type",
+  "torch.Tensor.expand",
+  "torch.compile",
+  "torch.topk",
+  "torch.cat",
+  "torch.empty",
+  "torch.Tensor.log_softmax",
+  "torch.long",
+  "torch.nonzero",
+  "torch.return_types.indices",
+  "torch.Tensor.bool",
+  "torch.Tensor.masked_fill_",
+  "torch.sort",
+  "torch.triu",
+  "torch.bincount",
+  "torch.searchsorted",
+  "torch.Tensor.repeat",
+  "torch.select",
+  "torch.unique",
+  "torch.split",
+  "torch.transpose",
+  "torch.randint",
+  "torch.Tensor.long",
+  "torch.diagonal",
+  "torch.ones_like",
+  "torch.bool",
+  "torch.Tensor.index",
+  "torch.int64",
+  "torch.set_grad_enabled",
+  "torch.diag",
+  "torch.tril",
+  "torch.argsort",
+  "torch.randperm",
+  "torch.t",
+  "torch.Tensor.masked_fill",
+  "torch.linalg.eigh",
+  "torch.linalg.pinv",
+  "torch.float16",
+  "torch.round",
+  "torch.bfloat16",
+  "torch.allclose",
+  "torch.dtype",
+  "torch.func.jacrev"
+ ],
+ "entries": [
+  {
+   "id": "torch.repeat_interleave",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.repeat_interleave",
+    "torch.repeat_interleave"
+   ],
+   "doc": "repeat_interleave(input, repeats, dim=None, *, output_size=None) -> Tensor Repeat elements of a tensor.",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / Bonus",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 4 Superposition & Deep Double Descent"
+   ],
+   "arena_examples": [
+    "W_V = W_V.repeat_interleave(model.cfg.n_heads // W_V.shape[0], dim=0)  # (n_heads, d_model, d_head)",
+    "self.inst_data_size = t.tensor(data_sizes, device=device).repeat_interleave(self.n_inst_per_data_size)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.argwhere",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.argwhere"
+   ],
+   "doc": "argwhere(input) -> Tensor Returns a tensor containing the indices of all non-zero elements of input. Each row in the result contains the indices of a non-zero element in input. The result is sorted lexicographically, with the last index changing the fastest (C-style). If input has n dimensions, then the resulting indices tensor out is of size (z \\times n), where z is the total number of non-zero elements in the input tensor.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 1 Latent Gradients"
+   ],
+   "arena_examples": [
+    "sparse = (dense[dense > 0], t.argwhere(dense > 0), tuple(dense.shape))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.dim",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.dim"
+   ],
+   "doc": "dim() -> int Returns the number of dimensions of self tensor.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis"
+   ],
+   "arena_examples": [
+    "frozen = frozen.repeat(ratio, *([1] * (frozen.dim() - 1)))",
+    "assert all(v.dim() == 1 for v in vectors), \"Each vector must be 1-D (d_model,)\""
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.enable_grad",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.enable_grad"
+   ],
+   "doc": "Context-manager that enables gradient calculation. Enables gradient calculation, if it has been disabled via no_grad or set_grad_enabled. This context manager is thread local; it will not affect computation in other threads. Also functions as a decorator.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 1 Latent Gradients",
+    "1.4.2 SAE Circuits / latents alive in one but not both: 8</pre>"
+   ],
+   "arena_examples": [
+    "with t.enable_grad():"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.from_numpy",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.from_numpy"
+   ],
+   "doc": "from_numpy(ndarray) -> Tensor Creates a Tensor from a numpy.ndarray. The returned tensor and ndarray share the same memory. Modifications to the tensor will be reflected in the ndarray and vice versa. The returned tensor is not resizable. It currently accepts ndarray with dtypes of ``numpy.float64``, ``numpy.float32``, ``numpy.float16``, ``numpy.complex64``, ``numpy.complex128``, ``numpy.int64``, ``numpy.int32``, ``numpy.int16``, ``numpy.int8``, ``numpy.uint8``, and ``bool``.",
+   "uses": 8,
+   "written_by_learner": 3,
+   "first_section": "1.5.1",
+   "where": [
+    "1.5.3 OthelloGPT / 1 Model Setup & Linear Probes",
+    "1.5.1 Balanced Bracket Classifier / 3 Understanding the total elevation circuit",
+    "1.5.1 Balanced Bracket Classifier / 2 Moving backwards",
+    "1.5.3 OthelloGPT / 4 Training a Probe"
+   ],
+   "arena_examples": [
+    "final_ln_coefs = t.from_numpy(final_ln_fit.coef_).to(device)",
+    "layer2_ln_coefs = t.from_numpy(layer2_ln_fit.coef_).to(device)",
+    "layer0_ln_coefs = t.from_numpy(layer0_ln_fit.coef_).to(device)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.cosine_similarity",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.cosine_similarity"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.5.1",
+   "where": [
+    "1.5.1 Balanced Bracket Classifier / 3 Understanding the total elevation circuit"
+   ],
+   "arena_examples": [
+    "print(f\"Cosine similarity: {t.cosine_similarity(v_L, v_R, dim=0).item():.4f}\")"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.svd",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.svd"
+   ],
+   "doc": "svd(input, some=True, compute_uv=True, *, out=None) -> (Tensor, Tensor, Tensor) Computes the singular value decomposition of either a matrix or batch of matrices input. The singular value decomposition is represented as a namedtuple `(U, S, V)`, such that input = U \\text(S) V^{\\text{H}}. where V^{\\text{H}} is the transpose of `V` for real inputs, and the conjugate transpose of `V` for complex inputs. If input is a batch of matrices, then `U`, `S`, and `V` are also batched with the same batch dimensions as input. If",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.5.2",
+   "where": [
+    "1.5.2 Grokking and Modular Arithmetic / 3 Analysis During Training"
+   ],
+   "arena_examples": [
+    "U, S, V = t.svd(model.W_E[:-1])"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.new_ones",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.new_ones"
+   ],
+   "doc": "new_ones(size, *, dtype=None, device=None, requires_grad=False, layout=torch.strided, pin_memory=False) -> Tensor Returns a Tensor of size size filled with ``1``. By default, the returned Tensor has the same torch.dtype and torch.device as this tensor.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.5.2",
+   "where": [
+    "1.5.2 Grokking and Modular Arithmetic / 2 Circuits & Feature Analysis"
+   ],
+   "arena_examples": [
+    "key_freqs_plus = t.concatenate([key_freqs, -key_freqs.new_ones((1,))])"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.concatenate",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.concatenate"
+   ],
+   "doc": "concatenate(tensors, axis=0, out=None) -> Tensor Alias of torch.cat.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.5.2",
+   "where": [
+    "1.5.2 Grokking and Modular Arithmetic / 2 Circuits & Feature Analysis"
+   ],
+   "arena_examples": [
+    "key_freqs_plus = t.concatenate([key_freqs, -key_freqs.new_ones((1,))])",
+    "US_sorted = t.concatenate([US[neuron_freqs == freq] for freq in key_freqs_plus])"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.nan_to_num",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.nan_to_num"
+   ],
+   "doc": "nan_to_num(input, nan=0.0, posinf=None, neginf=None, *, out=None) -> Tensor Replaces :literal:`NaN`, positive infinity, and negative infinity values in input with the values specified by nan, posinf, and neginf, respectively. By default, :literal:`NaN`\\ s are replaced with zero, positive infinity is replaced with the greatest finite value representable by input's dtype, and negative infinity is replaced with the least finite value representable by input's dtype.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.5.2",
+   "where": [
+    "1.5.2 Grokking and Modular Arithmetic / 3 Analysis During Training"
+   ],
+   "arena_examples": [
+    "return t.nan_to_num(t.stack(returns + [neuron_freqs, frac_active], axis=0))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.full",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.full"
+   ],
+   "doc": "full(size, fill_value, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False) -> Tensor Creates a tensor of size size filled with fill_value. The tensor's dtype is inferred from fill_value.",
+   "uses": 8,
+   "written_by_learner": 1,
+   "first_section": "1.5.3",
+   "where": [
+    "1.5.3 OthelloGPT / 1 Model Setup & Linear Probes",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "2.2.1 DQN / 3 Main DQN Algorithm",
+    "2.5 MCTS & AlphaZero / 2 Single-Game AlphaZero MCTS (PUCT)"
+   ],
+   "arena_examples": [
+    "logprobs_board = t.full(size=(8, 8), fill_value=-13.0, device=device)",
+    "logprobs_multi_board = t.full(size=(10, 8, 8), fill_value=-13.0, device=device)",
+    "logprobs = t.full(size=(8, 8), fill_value=-13.0, device=device)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.linalg.svd",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.linalg.svd"
+   ],
+   "doc": "linalg.svd(A, full_matrices=True, *, driver=None, out=None) -> (Tensor, Tensor, Tensor) Computes the singular value decomposition (SVD) of a matrix. Letting \\mathbb{K} be \\mathbb{R} or \\mathbb{C}, the **full SVD** of a matrix A \\in \\mathbb{K}^{m \\times n}, if `k = min(m,n)`, is defined as",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "1.5.3",
+   "where": [
+    "1.5.3 OthelloGPT / 2 Looking for modular circuits",
+    "1.5.3 OthelloGPT / 3 Neuron Interpretability: A Deep Dive"
+   ],
+   "arena_examples": [
+    "U, S, Vh = t.linalg.svd(t.cat([my_probe.reshape(cfg.d_model, 64), blank_probe_flat], dim=1), full_matrices=False)",
+    "U, S, Vh = t.linalg.svd(model.W_U[:, 1:], full_matrices=False)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.int32",
+   "kind": "constant or module",
+   "library": "torch",
+   "forms": [
+    "torch.int32"
+   ],
+   "doc": "",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "1.5.3",
+   "where": [
+    "1.5.3 OthelloGPT / 1 Model Setup & Linear Probes"
+   ],
+   "arena_examples": [
+    "board_states = t.zeros((10, 8, 8), dtype=t.int32)",
+    "legal_moves = t.zeros((10, 8, 8), dtype=t.int32)",
+    "states = t.zeros((n_games, n_moves, 8, 8), dtype=t.int32)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.clip",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.clip",
+    "torch.clip"
+   ],
+   "doc": "clip(input, min=None, max=None, *, out=None) -> Tensor Alias for torch.clamp.",
+   "uses": 4,
+   "written_by_learner": 4,
+   "first_section": "1.5.4",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "2.3 PPO / 2 Learning Phase",
+    "2.3 PPO / 5 MuJoCo",
+    "2.4.1 RLHF / 1 RLHF via GRPO"
+   ],
+   "arena_examples": [
+    "else t.clip(0.5 + 0.2 * t.randn(batch_shape, device=self.W.device), min=0.0, max=1.0)",
+    "clipped = t.clip(prob_ratio, 1 - clip_coef, 1 + clip_coef) * mb_advantages",
+    "clipped = t.clip(r_theta, 1 - clip_coef, 1 + clip_coef) * mb_advantages"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.argmin",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.argmin",
+    "torch.argmin"
+   ],
+   "doc": "argmin(input, dim=None, keepdim=False) -> LongTensor Returns the indices of the minimum value(s) of the flattened tensor or along a dimension This is the second value returned by torch.min. See its documentation for the exact semantics of this method.",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "1.5.4",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 4 Superposition & Deep Double Descent",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models"
+   ],
+   "arena_examples": [
+    "best_insts = loss_per_inst.view(len(self.data_sizes), -1).argmin(-1)",
+    "best_inst = t.concat([d[\"loss\"] for d in data_log[-n_batches_for_eval:]]).mean(0).argmin().item()"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.broadcast_to",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.broadcast_to",
+    "torch.broadcast_to"
+   ],
+   "doc": "broadcast_to(input, shape) -> Tensor Broadcasts input to the shape \\shape. Equivalent to calling ``input.expand(shape)``. See Tensor.expand for details.",
+   "uses": 5,
+   "written_by_learner": 1,
+   "first_section": "1.5.4",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 1 TMS: Superposition in a Nonprivileged Basis",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 2 TMS: Superposition in a Privileged Basis",
+    "2.3 PPO / 5 MuJoCo"
+   ],
+   "arena_examples": [
+    "self.feature_probability = feature_probability.to(device).broadcast_to((cfg.n_inst, cfg.n_features))",
+    "self.importance = importance.to(device).broadcast_to((cfg.n_inst, cfg.n_features))",
+    "sigma = t.exp(self.actor_log_sigma).broadcast_to(mu.shape)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Generator",
+   "kind": "class",
+   "library": "torch",
+   "forms": [
+    "torch.Generator"
+   ],
+   "doc": "Generator(device='cpu') -> Generator Creates and returns a generator object that manages the state of the algorithm which produces pseudo random numbers. Used as a keyword argument in many inplace-random-sampling functions.",
+   "uses": 21,
+   "written_by_learner": 1,
+   "first_section": "2.2.1",
+   "where": [
+    "2.3.2 Goal Misgeneralisation / 4 Generalisation",
+    "2.3.2 Goal Misgeneralisation / 5 Goal Misgeneralisation",
+    "2.3.2 Goal Misgeneralisation / 3 Specification Gaming",
+    "2.2.1 DQN / 1 Q-Network & Replay Buffer"
+   ],
+   "arena_examples": [
+    "rng: t.Generator",
+    "self.rng = t.Generator(device=self.device).manual_seed(seed)",
+    "rng: t.Generator,"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.multinomial",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.multinomial"
+   ],
+   "doc": "multinomial(input, num_samples, replacement=False, *, generator=None, out=None) -> LongTensor Returns a tensor where each row contains num_samples indices sampled from the multinomial (a stricter definition would be multivariate, refer to torch.distributions.multinomial.Multinomial for more details) probability distribution located in the corresponding row of tensor input.",
+   "uses": 3,
+   "written_by_learner": 3,
+   "first_section": "2.2.2",
+   "where": [
+    "2.2.2 VPG / 2 Rollouts",
+    "2.5 MCTS & AlphaZero / 2 Single-Game AlphaZero MCTS (PUCT)",
+    "2.5 MCTS & AlphaZero / 4 Self-Play & Training"
+   ],
+   "arena_examples": [
+    "actions = t.multinomial(log_probs.exp(), num_samples=1).squeeze(-1)",
+    "return int(t.multinomial(probs, 1))",
+    "action = t.multinomial(pi, num_samples=1).squeeze(-1)    # (B, 1) -> (B,)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.nelement",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.nelement"
+   ],
+   "doc": "nelement() -> int Alias for Tensor.numel",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.2.2",
+   "where": [
+    "2.2.2 VPG / 1 Policy Gradient Theorem"
+   ],
+   "arena_examples": [
+    "n_params = sum((p.nelement() for p in net.parameters()))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.minimum",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.minimum"
+   ],
+   "doc": "minimum(input, other, *, out=None) -> Tensor Computes the element-wise minimum of input and other.",
+   "uses": 4,
+   "written_by_learner": 4,
+   "first_section": "2.3",
+   "where": [
+    "2.3 PPO / 2 Learning Phase",
+    "2.3 PPO / 5 MuJoCo",
+    "2.4.1 RLHF / 1 RLHF via GRPO",
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "return t.minimum(non_clipped, clipped).mean()",
+    "surrogate = t.minimum(ratio * adv,  clipped_ratio * adv)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.mode",
+   "kind": "attribute",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.mode"
+   ],
+   "doc": "mode(dim=None, keepdim=False) -> (Tensor, LongTensor) See torch.mode || mode(input, dim=-1, keepdim=False, *, out=None) -> (Tensor, LongTensor) Returns a namedtuple ``(values, indices)`` where ``values`` is the mode value of each row of the input tensor in the given dimension dim, i.e. a value which appears most often in that row, and ``indices`` is the index location of each mode value found. By default, dim is the last dimension of the input tensor. If keepdim is ``True``, the output t",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.3",
+   "where": [
+    "2.3 PPO / 3 Training Loop"
+   ],
+   "arena_examples": [
+    "self.envs = ENV_DICT[args.mode](args.env_id, args.num_envs, seed=args.seed, device=args.device)",
+    "use_bf16 = (self.args.bf16 and self.args.mode == \"atari\" and self.args.device.type == \"cuda\""
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.as_tensor",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.as_tensor"
+   ],
+   "doc": "as_tensor(data: Any, *, dtype: Optional[dtype] = None, device: Optional[DeviceLikeType]) -> Tensor Converts data into a tensor, sharing data and preserving autograd history if possible. If data is already a tensor with the requested dtype and device then data itself is returned, but if data is a tensor with a different dtype or device then it's copied as if using `data.to(dtype=dtype, device=device)`. If data is a NumPy array (an ndarray) with the same dtype and device then a tensor is constructed using torch.from_",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "2.3",
+   "where": [
+    "2.3 PPO / 1 Setting up our agent",
+    "2.5 MCTS & AlphaZero / Bonus"
+   ],
+   "arena_examples": [
+    "idx = t.as_tensor(indices, dtype=t.long, device=obs.device)",
+    "self.next_obs = t.as_tensor(envs.reset()[0], dtype=t.float)  # need starting obs (already on the env's device)",
+    "P = (t.as_tensor(score_matrix, dtype=t.float32) * n_games + 0.5) / (n_games + 1)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.autocast",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.autocast"
+   ],
+   "doc": "Instances of autocast serve as context managers or decorators that allow regions of your script to run in mixed precision. In these regions, ops run in an op-specific dtype chosen by autocast to improve performance while maintaining accuracy. See the Autocast Op Reference for details. When entering an autocast-enabled region, Tensors may be any type. You should not call ``half()`` or ``bfloat16()`` on your model(s) or inputs when using autocasting. autocast should wrap only the forward pass(es) of your network, inc",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "2.3",
+   "where": [
+    "2.5 MCTS & AlphaZero / 4 Self-Play & Training",
+    "2.3 PPO / 3 Training Loop"
+   ],
+   "arena_examples": [
+    "with t.autocast(\"cuda\", dtype=t.bfloat16, enabled=use_bf16, cache_enabled=False):",
+    "with t.autocast(self.device.type, dtype=t.bfloat16, enabled=self.cfg.use_bf16):"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.Tensor.resize",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.resize"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.3.2",
+   "where": [
+    "2.3.2 Goal Misgeneralisation / Bonus"
+   ],
+   "arena_examples": [
+    "display(Image.fromarray(image).resize((image.shape[1] * 2, image.shape[0] * 2), Image.NEAREST))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.Tensor.is_cuda",
+   "kind": "attribute",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.is_cuda"
+   ],
+   "doc": "Is ``True`` if the Tensor is stored on the GPU, ``False`` otherwise.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.4.1",
+   "where": [
+    "2.4.1 RLHF / 1 RLHF via GRPO"
+   ],
+   "arena_examples": [
+    "fused = all(p.is_cuda for p in params)  # the whole update step runs as one GPU kernel"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.set_float32_matmul_precision",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.set_float32_matmul_precision"
+   ],
+   "doc": "Sets the internal precision of float32 matrix multiplications. Running float32 matrix multiplications in lower precision may significantly increase performance, and in some programs the loss of precision has a negligible impact. Supports three settings: * \"highest\", float32 matrix multiplications use the float32 datatype (24 mantissa bits with 23 bits explicitly stored) for internal computations. * \"high\", float32 matrix multiplications either use the TensorFloat32 datatype (10 mantissa bits explicitly stored) or t",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.4.1",
+   "where": [
+    "2.4.1 RLHF / 0 Setup",
+    "2.5 MCTS & AlphaZero / 0 Setup"
+   ],
+   "arena_examples": [
+    "t.set_float32_matmul_precision(\"high\")",
+    "t.set_float32_matmul_precision('high')   # allow TF32 matmuls on Ampere+ GPUs: faster training, ~1e-3 relative precision"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.Tensor.clamp_min",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.clamp_min"
+   ],
+   "doc": "",
+   "uses": 6,
+   "written_by_learner": 2,
+   "first_section": "2.5",
+   "where": [
+    "2.5 MCTS & AlphaZero / Bonus - Gumbel AlphaZero",
+    "2.5 MCTS & AlphaZero / 2 Single-Game AlphaZero MCTS (PUCT)",
+    "2.5 MCTS & AlphaZero / Bonus - Vectorized AlphaZero MCTS"
+   ],
+   "arena_examples": [
+    "noise = noise / noise.sum(-1, keepdim=True).clamp_min(1e-8)",
+    "Q = node_W / node_N.clamp_min(1.0)",
+    "weighted_q = (prior * Q * visited).sum(-1) / p_visited.clamp_min(1e-12)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.scatter",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.scatter",
+    "torch.scatter"
+   ],
+   "doc": "scatter(input, dim, index, src) -> Tensor Out-of-place version of torch.Tensor.scatter_",
+   "uses": 3,
+   "written_by_learner": 1,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions",
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis"
+   ],
+   "arena_examples": [
+    "scatter1 = ax1.scatter(pca_A[:, 0], pca_A[:, 1], c=steps_A, cmap=\"viridis\", s=50)",
+    "scatter2 = ax2.scatter(pca_B[:, 0], pca_B[:, 1], c=steps_B, cmap=\"viridis\", s=50)",
+    "ax.scatter("
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.cuda",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.cuda",
+    "torch.cuda"
+   ],
+   "doc": "This package adds support for CUDA tensor types. It implements the same function as CPU tensors, but they utilize GPUs for computation. It is lazily initialized, so you can always import it, and use is_available() to determine if your system supports CUDA. cuda-semantics has more details about working with CUDA.",
+   "uses": 3,
+   "written_by_learner": 1,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "inputs = {k: v.cuda() for k, v in inputs.items()}"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.finfo",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.finfo"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "mask_value = t.finfo(attn_weights.dtype).min"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.matmul",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.matmul"
+   ],
+   "doc": "matmul(input, other, *, out=None) -> Tensor Matrix product of two tensors. The behavior depends on the dimensionality of the tensors as follows: - If both tensors are 1-dimensional, the dot product (scalar) is returned. - If both arguments are 2-dimensional, the matrix-matrix product is returned. - If the first argument is 1-dimensional and the second argument is 2-dimensional, a 1 is prepended to its dimension for the purpose of the matrix multiply. After the matrix multiply, the prepended dimension is removed. - ",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "attn_weights = t.matmul(query_states, key_states.transpose(2, 3)) / math.sqrt(head_dim)",
+    "attn_output = t.matmul(attn_weights, value_states)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.LongTensor",
+   "kind": "class",
+   "library": "torch",
+   "forms": [
+    "torch.LongTensor"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "position_ids: t.LongTensor | None = None,",
+    "cache_position: t.LongTensor | None = None,"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  }
+ ]
+}

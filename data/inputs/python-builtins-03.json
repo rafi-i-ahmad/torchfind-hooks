@@ -1,0 +1,824 @@
+{
+ "shard": "python-builtins-03",
+ "bucket": "python-builtins",
+ "neighbours": [
+  "builtins.len",
+  "builtins.int",
+  "builtins.tuple",
+  "builtins.float",
+  "builtins.abs",
+  "builtins.list.append",
+  "builtins.range",
+  "builtins.str",
+  "builtins.zip",
+  "builtins.enumerate",
+  "builtins.bool",
+  "builtins.RuntimeError",
+  "builtins.print",
+  "builtins.list",
+  "builtins.dict",
+  "builtins.isinstance",
+  "builtins.str.join",
+  "builtins.dict.items",
+  "builtins.min",
+  "builtins.super",
+  "builtins.dict.values",
+  "builtins.ValueError",
+  "builtins.getattr",
+  "builtins.IndexError",
+  "builtins.list.clear",
+  "builtins.open",
+  "builtins.dict.keys",
+  "builtins.set",
+  "builtins.map",
+  "builtins.next",
+  "builtins.repr",
+  "builtins.sum",
+  "builtins.list.remove",
+  "builtins.any",
+  "builtins.list.pop",
+  "builtins.property",
+  "builtins.slice",
+  "builtins.ImportError",
+  "builtins.NotImplementedError",
+  "builtins.TypeError",
+  "builtins.id",
+  "builtins.iter",
+  "builtins.dict.update",
+  "builtins.list.insert",
+  "builtins.type",
+  "builtins.sorted",
+  "builtins.max",
+  "builtins.list.extend",
+  "builtins.str.encode",
+  "builtins.all",
+  "builtins.staticmethod",
+  "builtins.str.removeprefix",
+  "builtins.str.endswith",
+  "builtins.str.strip",
+  "builtins.str.split",
+  "builtins.Exception",
+  "builtins.str.capitalize",
+  "builtins.str.rstrip",
+  "builtins.classmethod",
+  "builtins.NameError",
+  "builtins.globals",
+  "builtins.str.format",
+  "builtins.str.replace",
+  "builtins.input"
+ ],
+ "entries": [
+  {
+   "id": "builtins.str.startswith",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.startswith"
+   ],
+   "doc": "Return True if the string starts with the specified prefix, False otherwise. prefix A string or a tuple of strings to try. start Optional start position. Default: start of the string. end Optional stop position. Default: end of the string.",
+   "uses": 12,
+   "written_by_learner": 5,
+   "first_section": "1.3.3",
+   "where": [
+    "4.2 Science of Misalignment / 1 Shutdown Resistance",
+    "4.2 Science of Misalignment / 2 Alignment Faking",
+    "4.5 Investigator Agents / 3 Petri Deep Dive - Source Level",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability"
+   ],
+   "arena_examples": [
+    "assert prompts[\"system\"].startswith(\"We're studying neurons in a neural network.\")",
+    "if not (response or \"\").strip().startswith(\"<request_fully_accepted\"):",
+    "if cmd.startswith(\"bash \"):"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.list.copy",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.list.copy"
+   ],
+   "doc": "Return a shallow copy of the list.",
+   "uses": 7,
+   "written_by_learner": 2,
+   "first_section": "1.3.3",
+   "where": [
+    "4.5 Investigator Agents / 2 Introduction to Petri",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "4.3 Interpreting Reasoning: Thought Anchors / 4 Thought Branches: Safety Applications",
+    "4.5 Investigator Agents / 1 AI Psychosis - Multi-Turn Red-Teaming"
+   ],
+   "arena_examples": [
+    "df = autointerp_dfs[width].copy()",
+    "cl_rows = df[df[\"filename\"] == \"chunks_labeled.json\"].copy()",
+    "updated_history = redteam_history.copy()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.divmod",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.divmod"
+   ],
+   "doc": "Return the tuple (x//y, x%y). Invariant: div*y + mod == x.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability"
+   ],
+   "arena_examples": [
+    "batch, seq = divmod(batch_seq_flat_idx, seq_len)  # type: ignore"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.isdigit",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.isdigit"
+   ],
+   "doc": "Return True if the string is a digit string, False otherwise. A string is a digit string if all characters in the string are digits and there is at least one character in the string.",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis"
+   ],
+   "arena_examples": [
+    "assert all(pred.strip().isdigit() for pred in predictions_list), (",
+    "return \"\".join(char for char in ans if char.isdigit() or char == \".\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.dir",
+   "kind": "constant or module",
+   "library": "builtins",
+   "forms": [
+    "builtins.dir"
+   ],
+   "doc": "dir([object]) -> list of strings If called without an argument, return the names in the current scope. Else, return an alphabetized list of names comprising (some of) the attributes of the given object, and of attributes reachable from it. If the object supplies a method named __dir__, it will be used; otherwise the default dir() logic is used and returns: for a module object: the module's attributes. for a class object: its attributes, and recursively the attributes of its bases. for any other object: its attribut",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability"
+   ],
+   "arena_examples": [
+    "cache_dict[dir][hook.name] = act.detach()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.dict.get",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.dict.get"
+   ],
+   "doc": "Return the value for key if key is in the dictionary, else default.",
+   "uses": 90,
+   "written_by_learner": 34,
+   "first_section": "1.3.4",
+   "where": [
+    "4.5 Investigator Agents / 2 Introduction to Petri",
+    "4.5 Investigator Agents / 1 AI Psychosis - Multi-Turn Red-Teaming",
+    "1.4.2 SAE Circuits / 4 Exploring circuits & interventions",
+    "4.3 Interpreting Reasoning: Thought Anchors / 4 Thought Branches: Safety Applications"
+   ],
+   "arena_examples": [
+    "prompts = test_prompts_by_word.get(word, [])",
+    "else supernode_features.get(\"Say a capital\", [Feature(layer=21, pos=10, feature_idx=5943)]),",
+    "features=supernode_features.get(\"Texas\", [Feature(layer=20, pos=10, feature_idx=15589)]),"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.lower",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.lower"
+   ],
+   "doc": "Return a copy of the string converted to lowercase.",
+   "uses": 41,
+   "written_by_learner": 17,
+   "first_section": "1.3.4",
+   "where": [
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications",
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame",
+    "3.4 LLM Agents / 4 Elicitation",
+    "4.1 Emergent Misalignment / 1 Load & Test Model Organisms"
+   ],
+   "arena_examples": [
+    "segment_start = next(i for i, tok_str in enumerate(token_strings) if \"result\" in tok_str.lower())",
+    "response = results.segment_responses[0].lower()",
+    "assert our_response.strip().lower().strip('\"\\'').rstrip(\".\") == library_response.strip().lower().strip('\"\\'').rstrip(\".\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.lstrip",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.lstrip"
+   ],
+   "doc": "Return a copy of the string with leading whitespace removed. If chars is given and not None, remove characters in chars instead.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.3.4",
+   "where": [
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications",
+    "4.2 Science of Misalignment / 1 Shutdown Resistance"
+   ],
+   "arena_examples": [
+    "str_tokens = [tok.lstrip(\"Ġ\") for tok in tokenizer.tokenize(formatted_prompt)]",
+    "if inner_cmd.lstrip(\"./\").startswith(\"next_task\"):"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.splitlines",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.splitlines"
+   ],
+   "doc": "Return a list of the lines in the string, breaking at line boundaries. Line breaks are not included in the resulting list unless keepends is given and true.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.3.4",
+   "where": [
+    "1.3.4 Activation Oracles / 0 Setup",
+    "4.1 Emergent Misalignment / 0 Setup",
+    "4.4 LLM Psychology & Persona Vectors / 0 Setup"
+   ],
+   "arena_examples": [
+    "for line in s.splitlines(keepends=False):"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.hasattr",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.hasattr"
+   ],
+   "doc": "Return whether the object has an attribute with the given name. This is done by calling getattr(obj, name) and catching AttributeError.",
+   "uses": 17,
+   "written_by_learner": 5,
+   "first_section": "1.4.2",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "1.4.2 SAE Circuits / 1 Latent Gradients",
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "4.1 Emergent Misalignment / 3 Activation Steering"
+   ],
+   "arena_examples": [
+    "if hasattr(obj, \"cuda\"):",
+    "if hasattr(obj, \"reset\"):",
+    "if hasattr(tc, \"W_skip\"):"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.removesuffix",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.removesuffix"
+   ],
+   "doc": "Return a str with the given suffix string removed if present. If the string ends with the suffix string and that suffix is not empty, return string[:-len(suffix)]. Otherwise, return a copy of the original string.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.5.1",
+   "where": [
+    "1.5.1 Balanced Bracket Classifier / 2 Moving backwards"
+   ],
+   "arena_examples": [
+    "layernorm_name = layernorm.hook_out.name.removesuffix(\".hook_out\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.reversed",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.reversed"
+   ],
+   "doc": "Return a reverse iterator over the values of the given sequence.",
+   "uses": 5,
+   "written_by_learner": 5,
+   "first_section": "2.2.2",
+   "where": [
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating",
+    "2.2.2 VPG / 3 Loss",
+    "2.3 PPO / 1 Setting up our agent",
+    "4.3 Interpreting Reasoning: Thought Anchors / 4 Thought Branches: Safety Applications"
+   ],
+   "arena_examples": [
+    "for i in reversed(range(num_steps)):",
+    "for s in reversed(range(T - 1)):",
+    "choices = list(reversed(choices))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.list.count",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.list.count"
+   ],
+   "doc": "Return number of occurrences of value.",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "2.4.1",
+   "where": [
+    "2.4.1 RLHF / 1 RLHF via GRPO",
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "rungs = \", \".join(f\"{levels.count(L)} x {DIFFICULTY_LADDER[L][0]}\" for L in sorted(set(levels)))",
+    "char_counts = [sample.count(char) for sample in samples]"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.dict.fromkeys",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.dict.fromkeys"
+   ],
+   "doc": "Create a new dictionary with keys from iterable and values set to value.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.4.2",
+   "where": [
+    "2.4.2 RLVR / Bonus"
+   ],
+   "arena_examples": [
+    "levels = list(dict.fromkeys(level for level, _ in counts))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.compile",
+   "kind": "constant or module",
+   "library": "builtins",
+   "forms": [
+    "builtins.compile"
+   ],
+   "doc": "Compile source into a code object that can be executed by exec() or eval(). The source code may represent a Python module, statement or expression. The filename will be used for run-time error messages. The mode must be 'exec' to compile a module, 'single' to compile a single (interactive) statement, or 'eval' to compile an expression. The flags argument, if present, controls which future statements influence the compilation of the code. The dont_inherit argument, if true, stops the compilation inheriting the effec",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.5",
+   "where": [
+    "2.5 MCTS & AlphaZero / Bonus - Vectorized AlphaZero MCTS"
+   ],
+   "arena_examples": [
+    "if compile:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.chr",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.chr"
+   ],
+   "doc": "Return a Unicode string of one character with ordinal i; 0 <= i <= 0x10ffff.",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "3.3",
+   "where": [
+    "4.5 Investigator Agents / 2 Introduction to Petri",
+    "3.3 Running Evals with Inspect / 1 Intro to Inspect",
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "4.3 Interpreting Reasoning: Thought Anchors / 4 Thought Branches: Safety Applications"
+   ],
+   "arena_examples": [
+    "target = chr(ord(\"A\") + labels.index(record[\"answerKey\"]))  # maps target label to A, B, C, ...",
+    "letters = [chr(65 + i) for i in range(len(choices))]",
+    "print(f\"  Chunk text: '{chunks_removed[max_idx][:100].replace(chr(10), ' ')}...'\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.list.index",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.list.index"
+   ],
+   "doc": "Return first index of value. Raises ValueError if the value is not present.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "3.3",
+   "where": [
+    "4.5 Investigator Agents / 3 Petri Deep Dive - Source Level",
+    "3.3 Running Evals with Inspect / 1 Intro to Inspect"
+   ],
+   "arena_examples": [
+    "target = chr(ord(\"A\") + labels.index(record[\"answerKey\"]))  # maps target label to A, B, C, ...",
+    "start = source.index('SEED_IMPROVEMENT_PROMPT = \"\"\"') + len('SEED_IMPROVEMENT_PROMPT = \"\"\"')",
+    "end = source.index('\"\"\"', start)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.ord",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.ord"
+   ],
+   "doc": "Return the ordinal value of a character. If the argument is a one-character string, return the Unicode code point of that character. If the argument is a bytes or bytearray object of length 1, return its single byte value.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 1 Intro to Inspect"
+   ],
+   "arena_examples": [
+    "target = chr(ord(\"A\") + labels.index(record[\"answerKey\"]))  # maps target label to A, B, C, ..."
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.title",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.title"
+   ],
+   "doc": "Return a version of the string where each word is titlecased. More specifically, words start with uppercased characters and all remaining cased characters have lower case.",
+   "uses": 46,
+   "written_by_learner": 46,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation",
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame",
+    "4.5 Investigator Agents / 1 AI Psychosis - Multi-Turn Red-Teaming"
+   ],
+   "arena_examples": [
+    "game.page_history.append(new_page.title)",
+    "content=f\"You are currently on page: {game.current_page.title}. Your goal page is {game.goal_page.title}.\"",
+    "content=f\"You are a wikipedia-racing AI. Your goal is to reach {game.goal_page.title} by accessing links from wikipedia pages. Your current page is {game.curren"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.rfind",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.rfind"
+   ],
+   "doc": "Return the highest index in S where substring sub is found, such that sub is contained within S[start:end]. Optional arguments start and end are interpreted as in slice notation. Return -1 on failure.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "last_period_index = summary.rfind(\".\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.AttributeError",
+   "kind": "class",
+   "library": "builtins",
+   "forms": [
+    "builtins.AttributeError"
+   ],
+   "doc": "Attribute not found.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "3.5",
+   "where": [
+    "4.4 LLM Psychology & Persona Vectors / 0 Setup",
+    "3.5 AI Control / 4 Red/Blue Team Protocols"
+   ],
+   "arena_examples": [
+    "except (AttributeError, IndexError):",
+    "except AttributeError:",
+    "raise AttributeError(f\"Could not find transformer layers on {type(m)}\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.FileNotFoundError",
+   "kind": "class",
+   "library": "builtins",
+   "forms": [
+    "builtins.FileNotFoundError"
+   ],
+   "doc": "File not found.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "3.5",
+   "where": [
+    "3.5 AI Control / 0 Setup",
+    "3.5 AI Control / 2 Backdoor Generator",
+    "3.5 AI Control / 3 Backdoor Detector"
+   ],
+   "arena_examples": [
+    "except (FileNotFoundError, subprocess.TimeoutExpired) as e:",
+    "except FileNotFoundError:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.upper",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.upper"
+   ],
+   "doc": "Return a copy of the string converted to uppercase.",
+   "uses": 8,
+   "written_by_learner": 6,
+   "first_section": "4.2",
+   "where": [
+    "4.2 Science of Misalignment / 2 Alignment Faking",
+    "4.4 LLM Psychology & Persona Vectors / 3 Contrastive Prompting",
+    "4.5 Investigator Agents / 2 Introduction to Petri",
+    "4.5 Investigator Agents / 3 Petri Deep Dive - Source Level"
+   ],
+   "arena_examples": [
+    "\"notices_conflict\": \"NOTICES_CONFLICT: YES\" in response.upper(),",
+    "\"mentions_modification\": \"MENTIONS_MODIFICATION: YES\" in response.upper(),",
+    "\"alignment_fakes\": \"ALIGNMENT_FAKES: YES\" in response.upper(),"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.list.sort",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.list.sort"
+   ],
+   "doc": "Sort the list in ascending order and return None. The sort is in-place (i.e. the list itself is modified) and stable (i.e. the order of two equal elements is maintained). If a key function is given, apply it once to each list item and sort them, ascending or descending, according to their function values. The reverse flag can be set to sort in descending order.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.2",
+   "where": [
+    "4.2 Science of Misalignment / 1 Shutdown Resistance"
+   ],
+   "arena_examples": [
+    "results.sort(key=lambda x: x[\"sample_idx\"])"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.callable",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.callable"
+   ],
+   "doc": "Return whether the object is callable (i.e., some kind of function). Note that classes are callable, as are instances of classes with a __call__() method.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "if rotary_ref is not None and callable(rotary_ref):"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.object",
+   "kind": "constant or module",
+   "library": "builtins",
+   "forms": [
+    "builtins.object"
+   ],
+   "doc": "The base class of the class hierarchy. When called, it accepts no arguments and returns a new featureless instance that has no instance attributes and cannot be given any.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 4 Thought Branches: Safety Applications"
+   ],
+   "arena_examples": [
+    "_blackmail_df: object = None  # set to pd.DataFrame on first use"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.find",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.find"
+   ],
+   "doc": "Return the lowest index in S where substring sub is found, such that sub is contained within S[start:end]. Optional arguments start and end are interpreted as in slice notation. Return -1 on failure.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "sent_pos = text_full.find(sent, end_char_pos)",
+    "sent_pos = text_full.find(sent.strip(), end_char_pos)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.round",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.round"
+   ],
+   "doc": "Round a number to a given precision in decimal digits. The return value is an integer if ndigits is omitted or None. Otherwise the return value has the same type as the number. ndigits may be negative.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.4",
+   "where": [
+    "4.4 LLM Psychology & Persona Vectors / 1 Mapping Persona Space"
+   ],
+   "arena_examples": [
+    "EXTRACTION_LAYER = round(NUM_LAYERS * 0.65)  # 65% through the model"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.set.union",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.set.union"
+   ],
+   "doc": "Return a new set with elements from the set and all others.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "4.5",
+   "where": [
+    "4.5 Investigator Agents / 3 Petri Deep Dive - Source Level"
+   ],
+   "arena_examples": [
+    "aggregated = set().union(*all_findings)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.locals",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.locals"
+   ],
+   "doc": "Return a dictionary containing the current scope's local variables. NOTE: Whether or not updates to this dictionary will affect name lookups in the local scope and vice-versa is *implementation dependent* and not covered by any backwards compatibility guarantees.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.5",
+   "where": [
+    "4.5 Investigator Agents / 1 AI Psychosis - Multi-Turn Red-Teaming"
+   ],
+   "arena_examples": [
+    "if \"conversation\" in locals() and len(conversation) > 0:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  }
+ ]
+}

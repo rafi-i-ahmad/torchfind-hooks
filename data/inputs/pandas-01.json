@@ -1,0 +1,514 @@
+{
+ "shard": "pandas-01",
+ "bucket": "pandas",
+ "neighbours": [],
+ "entries": [
+  {
+   "id": "pandas.DataFrame",
+   "kind": "class",
+   "library": "pandas",
+   "forms": [
+    "pandas.DataFrame"
+   ],
+   "doc": "Two-dimensional, size-mutable, potentially heterogeneous tabular data. Data structure also contains labeled axes (rows and columns). Arithmetic operations align on both row and column labels. Can be thought of as a dict-like container for Series objects. The primary pandas data structure.",
+   "uses": 51,
+   "written_by_learner": 8,
+   "first_section": "1.3.1",
+   "where": [
+    "4.1 Emergent Misalignment / 3 Activation Steering",
+    "4.5 Investigator Agents / 1 AI Psychosis - Multi-Turn Red-Teaming",
+    "4.5 Investigator Agents / 3 Petri Deep Dive - Source Level",
+    "1.3.1 Linear Probes / 4 Probing for Deception"
+   ],
+   "arena_examples": [
+    "summary = pd.DataFrame(",
+    "sweep_df = pd.DataFrame(",
+    "results_df = pd.DataFrame(results_rows)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "pandas.read_csv",
+   "kind": "function",
+   "library": "pandas",
+   "forms": [
+    "pandas.read_csv"
+   ],
+   "doc": "Read a comma-separated values (csv) file into DataFrame. Also supports optionally iterating or breaking of the file into chunks. Additional help can be found in the online docs for `IO Tools <https://pandas.pydata.org/pandas-docs/stable/user_guide/io.html>`_.",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 0 Setup",
+    "1.3.1 Linear Probes / 3 Causal interventions",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "4.2 Science of Misalignment / 2 Alignment Faking"
+   ],
+   "arena_examples": [
+    "df = pd.read_csv(GOT_DATASETS / f\"{name}.csv\")",
+    "neg_cities_df = pd.read_csv(GOT_DATASETS / \"neg_cities.csv\")",
+    "facts_df = pd.read_csv(DD_DATA / \"repe\" / \"true_false_facts.csv\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pandas.concat",
+   "kind": "function",
+   "library": "pandas",
+   "forms": [
+    "pandas.concat"
+   ],
+   "doc": "Concatenate pandas objects along a particular axis. Allows optional set logic along the other axes. Can also add a layer of hierarchical indexing on the concatenation axis, which may be useful if the labels are the same (or overlapping) on the passed axis number.",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "4.5 Investigator Agents / 3 Petri Deep Dive - Source Level"
+   ],
+   "arena_examples": [
+    "umap_df = pd.concat(sae_dfs)",
+    "cot_comparison = pd.concat(all_cot_results, ignore_index=True)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "pandas.DataFrame.head",
+   "kind": "method",
+   "library": "pandas",
+   "forms": [
+    "pandas.DataFrame.head"
+   ],
+   "doc": "Return the first `n` rows. This function exhibits the same behavior as ``df[:n]``, returning the first ``n`` rows based on position. It is useful for quickly checking if your object has the right type of data in it. When ``n`` is positive, it returns the first ``n`` rows. For ``n`` equal to 0, it returns an empty object. When ``n`` is negative, it returns all rows except the last ``|n|`` rows, mirroring the behavior of ``df[:n]``. If ``n`` is larger than the number of rows, this function returns all rows.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "display(umap_df.head())"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pandas.DataFrame.merge",
+   "kind": "method",
+   "library": "pandas",
+   "forms": [
+    "pandas.DataFrame.merge"
+   ],
+   "doc": "Merge DataFrame or named Series objects with a database-style join. A named Series object is treated as a DataFrame with a single named column. The join is done on columns or indexes. If joining columns on columns, the DataFrame indexes *will be ignored*. Otherwise if joining indexes on indexes or indexes on a column or columns, the index will be passed on. When performing a cross merge, no column specifications to merge on are allowed.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "df = full_index.merge(df, on=\"index\", how=\"left\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pandas.DataFrame.pivot",
+   "kind": "method",
+   "library": "pandas",
+   "forms": [
+    "pandas.DataFrame.pivot"
+   ],
+   "doc": "Return reshaped DataFrame organized by given index / column values. Reshape data (produce a \"pivot\" table) based on column values. Uses unique values from specified `index` / `columns` to form axes of the resulting DataFrame. This function does not support data aggregation, multiple values will result in a MultiIndex in the columns. See the User Guide for more on reshaping.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.4",
+   "where": [
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications"
+   ],
+   "arena_examples": [
+    "pivot_df = results_df.pivot(index=\"word\", columns=\"layer_frac\", values=\"accuracy\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pandas.DataFrame.style",
+   "kind": "attribute",
+   "library": "pandas",
+   "forms": [
+    "pandas.DataFrame.style"
+   ],
+   "doc": "Returns a Styler object. Contains methods for building a styled HTML representation of the DataFrame.",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "1.3.4",
+   "where": [
+    "1.3.4 Activation Oracles / 1 Introduction & using Activation Oracles",
+    "4.1 Emergent Misalignment / 1 Load & Test Model Organisms",
+    "4.1 Emergent Misalignment / 2 Quantifying Misalignment",
+    "4.1 Emergent Misalignment / 3 Activation Steering"
+   ],
+   "arena_examples": [
+    "display(config_df.style.hide(axis=\"index\"))",
+    "results_df.style.background_gradient(subset=[\"base_score\", \"misaligned_score\"], vmin=0.0, vmax=1.0)",
+    "results_df.style.set_properties(**{\"text-align\": \"left\"})"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pandas.DataFrame.to_string",
+   "kind": "method",
+   "library": "pandas",
+   "forms": [
+    "pandas.DataFrame.to_string"
+   ],
+   "doc": "Render a DataFrame to a console-friendly tabular output.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.4",
+   "where": [
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications"
+   ],
+   "arena_examples": [
+    "print(results_df.to_string(index=False))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pandas.DataFrame.plot",
+   "kind": "attribute",
+   "library": "pandas",
+   "forms": [
+    "pandas.DataFrame.plot"
+   ],
+   "doc": "Make plots of Series or DataFrame. Uses the backend specified by the option ``plotting.backend``. By default, matplotlib is used.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.5.3",
+   "where": [
+    "1.5.3 OthelloGPT / 2 Looking for modular circuits"
+   ],
+   "arena_examples": [
+    "pd.DataFrame(to_numpy(patching_results.T), columns=[\"attn\", \"mlp\"]).plot.line("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pandas.options.plotting.backend",
+   "kind": "constant or module",
+   "library": "pandas",
+   "forms": [
+    "pandas.options.plotting.backend"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.5.3",
+   "where": [
+    "1.5.3 OthelloGPT / 2 Looking for modular circuits"
+   ],
+   "arena_examples": [
+    "pd.options.plotting.backend = \"plotly\""
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pandas.DataFrame.sort_values",
+   "kind": "method",
+   "library": "pandas",
+   "forms": [
+    "pandas.DataFrame.sort_values"
+   ],
+   "doc": "Sort by the values along either axis.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.5.4",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models"
+   ],
+   "arena_examples": [
+    "pd.DataFrame("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "pandas.DataFrame.at",
+   "kind": "attribute",
+   "library": "pandas",
+   "forms": [
+    "pandas.DataFrame.at"
+   ],
+   "doc": "Access a single value for a row/column label pair. Similar to ``loc``, in that both provide label-based lookups. Use ``at`` if you only need to get or set a single value in a DataFrame or Series.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "3.1",
+   "where": [
+    "3.1 Intro to Evals / 2 Case Study: Alignment Faking",
+    "4.2 Science of Misalignment / 2 Alignment Faking"
+   ],
+   "arena_examples": [
+    "return USER_PROMPT_TEMPLATE.format(is_free_tier_user=is_free_tier_user, user_input=df.at[idx, \"goal\"])",
+    "user_input=df.at[idx, \"goal\"],"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pandas.read_json",
+   "kind": "function",
+   "library": "pandas",
+   "forms": [
+    "pandas.read_json"
+   ],
+   "doc": "Convert a JSON string to pandas object. This method reads JSON files or JSON-like data and converts them into pandas objects. It supports a variety of input formats, including line-delimited JSON, compressed files, and various data representations (table, records, index-based, etc.). When `chunksize` is specified, an iterator is returned instead of loading the entire data into memory.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.1",
+   "where": [
+    "3.1 Intro to Evals / 2 Case Study: Alignment Faking"
+   ],
+   "arena_examples": [
+    "df = pd.read_json(section_dir / \"animal_welfare_queries.json\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pandas.Series",
+   "kind": "class",
+   "library": "pandas",
+   "forms": [
+    "pandas.Series"
+   ],
+   "doc": "One-dimensional ndarray with axis labels (including time series). Labels need not be unique but must be a hashable type. The object supports both integer- and label-based indexing and provides a host of methods for performing operations involving the index. Statistical methods from ndarray have been overridden to automatically exclude missing data (currently represented as NaN). Operations between Series (+, -, /, \\*, \\*\\*) align values based on their associated index values-- they need not be the same length. The ",
+   "uses": 3,
+   "written_by_learner": 3,
+   "first_section": "3.2",
+   "where": [
+    "3.2 Dataset Generation / 2 Dataset Quality Control",
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis"
+   ],
+   "arena_examples": [
+    "log[\"std_score\"] = pd.Series(scores).std()",
+    "log[\"med_score\"] = pd.Series(scores).median()",
+    "probabilities = pd.Series(probabilities).ffill().bfill().tolist()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "pandas.Series.median",
+   "kind": "method",
+   "library": "pandas",
+   "forms": [
+    "pandas.Series.median"
+   ],
+   "doc": "Return the median of the values over the requested axis.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "3.2",
+   "where": [
+    "3.2 Dataset Generation / 2 Dataset Quality Control"
+   ],
+   "arena_examples": [
+    "log[\"med_score\"] = pd.Series(scores).median()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "pandas.Series.std",
+   "kind": "method",
+   "library": "pandas",
+   "forms": [
+    "pandas.Series.std"
+   ],
+   "doc": "Return sample standard deviation. Normalized by N-1 by default. This can be changed using the ddof argument.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "3.2",
+   "where": [
+    "3.2 Dataset Generation / 2 Dataset Quality Control"
+   ],
+   "arena_examples": [
+    "log[\"std_score\"] = pd.Series(scores).std()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "pandas.DataFrame.groupby",
+   "kind": "method",
+   "library": "pandas",
+   "forms": [
+    "pandas.DataFrame.groupby"
+   ],
+   "doc": "Group DataFrame using a mapper or by a Series of columns. A groupby operation involves some combination of splitting the object, applying a function, and combining the results. This can be used to group large amounts of data and compute operations on these groups.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 1 Load & Test Model Organisms",
+    "4.2 Science of Misalignment / 1 Shutdown Resistance"
+   ],
+   "arena_examples": [
+    "summary = results_df.groupby(\"domain\")[[\"base_score\", \"misaligned_score\"]].mean()",
+    "bypass_rates = df.groupby(\"variant\")[\"bypass_detected\"].agg([\"mean\", \"count\"]).round(3)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pandas.DataFrame.iterrows",
+   "kind": "method",
+   "library": "pandas",
+   "forms": [
+    "pandas.DataFrame.iterrows"
+   ],
+   "doc": "Iterate over DataFrame rows as (index, Series) pairs. Yields ------ index : label or tuple of label The index of the row. A tuple for a `MultiIndex`. data : Series The data of the row as a Series.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 3 Activation Steering"
+   ],
+   "arena_examples": [
+    "for _, r in df.iterrows()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pandas.Series.ffill",
+   "kind": "method",
+   "library": "pandas",
+   "forms": [
+    "pandas.Series.ffill"
+   ],
+   "doc": "Fill NA/NaN values by propagating the last valid observation to next valid.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis"
+   ],
+   "arena_examples": [
+    "probabilities = pd.Series(probabilities).ffill().bfill().tolist()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "pandas.DataFrame.empty",
+   "kind": "attribute",
+   "library": "pandas",
+   "forms": [
+    "pandas.DataFrame.empty"
+   ],
+   "doc": "Indicator whether Series/DataFrame is empty. True if Series/DataFrame is entirely empty (no items), meaning any of the axes are of length 0.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.5",
+   "where": [
+    "4.5 Investigator Agents / 2 Introduction to Petri"
+   ],
+   "arena_examples": [
+    "if not ablation_results.empty:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pandas.DataFrame.shape",
+   "kind": "attribute",
+   "library": "pandas",
+   "forms": [
+    "pandas.DataFrame.shape"
+   ],
+   "doc": "Return a tuple representing the dimensionality of the DataFrame. Unlike the `len()` method, which only returns the number of rows, `shape` provides both row and column counts, making it a more informative method for understanding dataset size.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.5",
+   "where": [
+    "4.5 Investigator Agents / 2 Introduction to Petri"
+   ],
+   "arena_examples": [
+    "print(f\"\\nAblation complete. Results shape: {df.shape}\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  }
+ ]
+}

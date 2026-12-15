@@ -1,0 +1,651 @@
+{
+ "shard": "sae-lens-02",
+ "bucket": "sae-lens",
+ "neighbours": [
+  "sae_lens.SAETransformerBridge.get_sae_hook_name",
+  "sae_lens.SAETransformerBridge.run_with_cache_with_saes",
+  "sae_lens.SAETransformerBridge.tokenizer",
+  "sae_lens.SAETransformerBridge.to_str_tokens",
+  "sae_lens.SAETransformerBridge.cfg",
+  "sae_lens.SAETransformerBridge.W_U",
+  "sae_lens.SAE.W_dec",
+  "sae_lens.ActivationsStore.get_batch_tokens",
+  "sae_lens.SAE.W_enc",
+  "sae_lens.SAETransformerBridge.to_single_token",
+  "sae_lens.SAETransformerBridge.W_O",
+  "sae_lens.SAETransformerBridge.generate",
+  "sae_lens.SAETransformerBridge.hook_dict",
+  "sae_lens.SAETransformerBridge.hooks",
+  "sae_lens.SAETransformerBridge.run_with_hooks",
+  "sae_lens.ActivationsStore.context_size",
+  "sae_lens.ActivationsStore.store_batch_size_prompts",
+  "sae_lens.SAE",
+  "sae_lens.SAE.cfg",
+  "sae_lens.SAETransformerBridge",
+  "sae_lens.SAETransformerBridge.run_with_hooks_with_saes",
+  "sae_lens.SAETransformerBridge.run_with_saes",
+  "sae_lens.SAETransformerBridge.saes",
+  "sae_lens.ActivationsStore",
+  "sae_lens.ActivationsStore.from_sae"
+ ],
+ "entries": [
+  {
+   "id": "sae_lens.GatedTrainingSAEConfig",
+   "kind": "class",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.GatedTrainingSAEConfig"
+   ],
+   "doc": "Configuration class for training a GatedTrainingSAE.",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs"
+   ],
+   "arena_examples": [
+    "sae=GatedTrainingSAEConfig("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.LanguageModelSAERunnerConfig",
+   "kind": "class",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.LanguageModelSAERunnerConfig"
+   ],
+   "doc": "Configuration for training a sparse autoencoder on a language model.",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs"
+   ],
+   "arena_examples": [
+    "cfg = LanguageModelSAERunnerConfig("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.LanguageModelSAERunnerConfig.dataset_path",
+   "kind": "attribute",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.LanguageModelSAERunnerConfig.dataset_path"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs"
+   ],
+   "arena_examples": [
+    "dataset = load_dataset(cfg.dataset_path, streaming=True)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.LanguageModelSAERunnerConfig.hook_name",
+   "kind": "attribute",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.LanguageModelSAERunnerConfig.hook_name"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs"
+   ],
+   "arena_examples": [
+    "sae_id = cfg.hook_name",
+    "sae_id = f\"{cfg.hook_name}-v2\"",
+    "sae_id = f\"{cfg.hook_name}-v1\""
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.LoggingConfig",
+   "kind": "class",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.LoggingConfig"
+   ],
+   "doc": "",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs"
+   ],
+   "arena_examples": [
+    "logger=LoggingConfig("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.SAE.from_pretrained",
+   "kind": "method",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAE.from_pretrained"
+   ],
+   "doc": "Load a pretrained SAE from the Hugging Face model hub.",
+   "uses": 11,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "1.4.2 SAE Circuits / 1 Latent Gradients"
+   ],
+   "arena_examples": [
+    "gpt2_sae = SAE.from_pretrained(",
+    "layer: SAE.from_pretrained(",
+    "gemma_2_2b_sae = SAE.from_pretrained(gemmascope_sae_release, gemmascope_sae_id, device=str(device))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.SAETransformerBridge.boot_tl_legacy",
+   "kind": "method",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAETransformerBridge.boot_tl_legacy"
+   ],
+   "doc": "Like `TransformerBridge.boot_tl_legacy` (a model saved in the old HookedTransformer checkpoint format), but returns an SAETransformerBridge.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs"
+   ],
+   "arena_examples": [
+    "attn_model = SAETransformerBridge.boot_tl_legacy(\"NeelNanda/Attn-Only-2L512W-Shortformer-6B-big-lr\", device=device)",
+    "othellogpt = SAETransformerBridge.boot_tl_legacy(\"Baidicoot/Othello-GPT-Transformer-Lens\", device=device)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.SAETransformerBridge.boot_transformers",
+   "kind": "method",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAETransformerBridge.boot_transformers"
+   ],
+   "doc": "Factory method to boot a model and return SAETransformerBridge instance.",
+   "uses": 10,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs",
+    "1.4.2 SAE Circuits / 1 Latent Gradients"
+   ],
+   "arena_examples": [
+    "gpt2 = SAETransformerBridge.boot_transformers(\"gpt2\", device=device)",
+    "gemma_2_2b = SAETransformerBridge.boot_transformers(",
+    "gemma_2b_it = SAETransformerBridge.boot_transformers(\"google/gemma-2b-it\", device=device, dtype=t.bfloat16)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.SAETransformerBridge.enable_compatibility_mode",
+   "kind": "method",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAETransformerBridge.enable_compatibility_mode"
+   ],
+   "doc": "Apply HookedTransformer-equivalent weight processing and legacy hook compatibility. Defaults match HookedTransformer's load-time processing (fold_ln + weight centering) — required for analyses that reason in HookedTransformer's post-processed coordinate system: logit lens, direct logit attribution, residual-stream norms. Also enables legacy hook/component name aliases. Hook semantic parity (issue #1317): ``hook_q_input``, ``hook_k_input``, ``hook_v_input``, ``hook_attn_in``, and ``hook_mlp_in`` fire on the pre-norm",
+   "uses": 10,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs",
+    "1.4.2 SAE Circuits / 1 Latent Gradients"
+   ],
+   "arena_examples": [
+    "gpt2.enable_compatibility_mode()",
+    "gemma_2_2b.enable_compatibility_mode(no_processing=True)",
+    "gemma_2b_it.enable_compatibility_mode(no_processing=True)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.SAETransformerBridge.to_tokens",
+   "kind": "method",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAETransformerBridge.to_tokens"
+   ],
+   "doc": "Converts a string to a tensor of tokens. See the class-level \"Tokenization notes\" for full ``prepend_bos`` semantics, the ``default_prepend_bos`` / ``tokenizer_prepends_bos`` interaction, and the whitespace- sensitivity gotcha. **Pass ``prepend_bos=False`` whenever you're tokenizing only part of a prompt.**",
+   "uses": 7,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "1.4.2 SAE Circuits / 1 Latent Gradients"
+   ],
+   "arena_examples": [
+    "correct_toks = gpt2.to_tokens(correct_answers, prepend_bos=False)[:, 0].tolist()",
+    "incorrect_toks = gpt2.to_tokens(incorrect_answers, prepend_bos=False)[:, 0].tolist()",
+    "prompt_decoded = gemma_2b_it.tokenizer.decode(gemma_2b_it.to_tokens(prompt)[0], skip_special_tokens=True)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.loading.pretrained_saes_directory.get_pretrained_saes_directory",
+   "kind": "function",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.loading.pretrained_saes_directory.get_pretrained_saes_directory"
+   ],
+   "doc": "",
+   "uses": 10,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "1.4.2 SAE Circuits / 0 Setup"
+   ],
+   "arena_examples": [
+    "print(get_pretrained_saes_directory())",
+    "[data.model, data.release, data.repo_id, len(data.saes_map)] for data in get_pretrained_saes_directory().values()",
+    "release = get_pretrained_saes_directory()[\"gpt2-small-res-jb\"]"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.SAE.use_error_term",
+   "kind": "attribute",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAE.use_error_term"
+   ],
+   "doc": "",
+   "uses": 8,
+   "written_by_learner": 8,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / latents alive in one but not both: 8</pre>",
+    "1.4.2 SAE Circuits / 1 Latent Gradients"
+   ],
+   "arena_examples": [
+    "sae_from.use_error_term = True  # so we can get both true latent acts at once",
+    "sae_from.use_error_term = False",
+    "sae.use_error_term = True"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "sae_lens.SAETransformerBridge.blocks",
+   "kind": "attribute",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAETransformerBridge.blocks"
+   ],
+   "doc": "",
+   "uses": 6,
+   "written_by_learner": 6,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / Bonus"
+   ],
+   "arena_examples": [
+    "weight = get_rmsnorm_weight(model, model.blocks[layer].ln2)",
+    "weight = get_rmsnorm_weight(model, model.blocks[layer].ln1)",
+    "W_V = model.blocks[layer].attn.W_V  # (n_kv_heads, d_model, d_head)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "sae_lens.SAE.decode",
+   "kind": "method",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAE.decode"
+   ],
+   "doc": "Decode feature activations back to input space.",
+   "uses": 3,
+   "written_by_learner": 3,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / latents alive in one but not both: 8</pre>",
+    "1.4.2 SAE Circuits / 1 Latent Gradients"
+   ],
+   "arena_examples": [
+    "resid_stream_from = sae_from.decode(latent_acts)",
+    "resid = sae.decode(latent_acts)",
+    "z_recon = sae_from.decode(latent_acts)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "sae_lens.SAE.encode",
+   "kind": "method",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAE.encode"
+   ],
+   "doc": "Encode input tensor to feature space.",
+   "uses": 3,
+   "written_by_learner": 3,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / latents alive in one but not both: 8</pre>",
+    "1.4.2 SAE Circuits / 1 Latent Gradients"
+   ],
+   "arena_examples": [
+    "latent_acts_next_recon = sae_to.encode(resid_stream_next)",
+    "sae_latents = sae.encode(resid_before_sae)",
+    "latent_acts_next_recon = SparseTensor.from_dense(sae_to.encode(z))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "sae_lens.SAE.d_head",
+   "kind": "attribute",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAE.d_head"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / latents alive in one but not both: 8</pre>"
+   ],
+   "arena_examples": [
+    "sae_from.d_head = model.cfg.d_head"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "sae_lens.SAETransformerBridge.W_E",
+   "kind": "class",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAETransformerBridge.W_E"
+   ],
+   "doc": "Token embedding matrix (d_vocab, d_model).",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 2 Transcoders"
+   ],
+   "arena_examples": [
+    "de_embeddings = model.W_E @ sae.W_enc[:, latent_idx]"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "sae_lens.SAETransformerBridge.forward",
+   "kind": "method",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAETransformerBridge.forward"
+   ],
+   "doc": "Forward pass through the model.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 1 Latent Gradients"
+   ],
+   "arena_examples": [
+    "resid_stream_next = model.forward("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "sae_lens.SAETransformerBridge.ln_final",
+   "kind": "attribute",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAETransformerBridge.ln_final"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "1.4.2 SAE Circuits / Bonus"
+   ],
+   "arena_examples": [
+    "model, model.ln_final",
+    "weight = get_rmsnorm_weight(model, model.ln_final)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "sae_lens.JumpReLUSkipTranscoder",
+   "kind": "class",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.JumpReLUSkipTranscoder"
+   ],
+   "doc": "A transcoder with a learnable skip connection and JumpReLU activation function.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 3 Attribution graphs"
+   ],
+   "arena_examples": [
+    "Transcoder: TypeAlias = JumpReLUTranscoder | JumpReLUSkipTranscoder"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.JumpReLUTranscoder",
+   "kind": "class",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.JumpReLUTranscoder"
+   ],
+   "doc": "A transcoder with JumpReLU activation function. JumpReLU applies a threshold to activations: if pre-activation <= threshold, the unit is zeroed out; otherwise, it follows the base activation function.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 3 Attribution graphs"
+   ],
+   "arena_examples": [
+    "Transcoder: TypeAlias = JumpReLUTranscoder | JumpReLUSkipTranscoder"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.SAETransformerBridge.requires_grad_",
+   "kind": "method",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAETransformerBridge.requires_grad_"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 1 Latent Gradients",
+    "1.4.2 SAE Circuits / 2 Transcoders"
+   ],
+   "arena_examples": [
+    "gpt2.requires_grad_(False)  # we only need gradients w.r.t. activations"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.SAETransformerBridge.set_use_hook_mlp_in",
+   "kind": "method",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAETransformerBridge.set_use_hook_mlp_in"
+   ],
+   "doc": "Toggle the ``hook_mlp_in`` HookPoint (the MLP-branch entry: pre-ln2, or the MLP input on post-norm blocks), matching legacy semantics. Raises ``NotImplementedError`` on parallel blocks with no pre-MLP norm, where ``hook_mlp_in`` has nothing to capture; ``blocks.N.mlp.hook_in`` carries the MLP input there.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "1.4.2 SAE Circuits / Bonus"
+   ],
+   "arena_examples": [
+    "gemma_3_1b.set_use_hook_mlp_in(True)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.SAETransformerBridge.to",
+   "kind": "method",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAETransformerBridge.to"
+   ],
+   "doc": "Move model to device and/or change dtype. ``cfg.device`` and ``cfg.dtype`` follow the parameters, here and through every other cast or move that reaches the bridge (``half()``, a parent module's ``to()``).",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 1 Latent Gradients"
+   ],
+   "arena_examples": [
+    "gpt2.to(device)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sae_lens.SAETransformerBridge.to_single_str_token",
+   "kind": "method",
+   "library": "sae_lens",
+   "forms": [
+    "sae_lens.SAETransformerBridge.to_single_str_token"
+   ],
+   "doc": "Get the single token corresponding to an int in string form.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / latents alive in one but not both: 8</pre>"
+   ],
+   "arena_examples": [
+    "y=[f\"{tok!r} ({gpt2.to_single_str_token(tok)})\" for tok in token_ids],"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  }
+ ]
+}

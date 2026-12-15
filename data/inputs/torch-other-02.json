@@ -1,0 +1,698 @@
+{
+ "shard": "torch-other-02",
+ "bucket": "torch-other",
+ "neighbours": [
+  "torch.cuda.empty_cache",
+  "torch.backends.mps.is_available",
+  "torch.cuda.is_available",
+  "torch.optim.Adam.step",
+  "torch.optim.Adam.zero_grad",
+  "torch.utils.data.DataLoader",
+  "torch.optim.Adam",
+  "torch.testing.assert_close",
+  "torch.utils.data.Subset",
+  "torch.optim.AdamW.step",
+  "torch.optim.AdamW.zero_grad",
+  "torch.distributed.P2POp",
+  "torch.distributed.recv",
+  "torch.distributed.send",
+  "torch.optim.AdamW",
+  "torch.utils.data.DistributedSampler",
+  "torch.utils.data.DistributedSampler.set_epoch",
+  "torch.distributed.batch_isend_irecv",
+  "torch.distributed.irecv",
+  "torch.distributed.isend",
+  "torch.optim.SGD",
+  "torch.optim.SGD.step",
+  "torch.optim.SGD.zero_grad",
+  "torch.backends.cudnn.benchmark",
+  "torch.cuda.device_count",
+  "torch.distributed.destroy_process_group",
+  "torch.distributed.init_process_group",
+  "torch.multiprocessing.spawn"
+ ],
+ "entries": [
+  {
+   "id": "torch.utils.data.DataLoader.dataset",
+   "kind": "attribute",
+   "library": "torch",
+   "forms": [
+    "torch.utils.data.DataLoader.dataset"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch",
+    "1.1 Transformers from scratch / 3 Training a Transformer"
+   ],
+   "arena_examples": [
+    "n_data = len(test_loader.dataset)",
+    "first_batch = train_loader.dataset[: args.batch_size]"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.distributions.categorical.Categorical",
+   "kind": "class",
+   "library": "torch",
+   "forms": [
+    "torch.distributions.categorical.Categorical"
+   ],
+   "doc": "Creates a categorical distribution parameterized by either probs or logits (but not both).",
+   "uses": 12,
+   "written_by_learner": 8,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "1.1 Transformers from scratch / 3 Training a Transformer",
+    "2.3 PPO / 2 Learning Phase"
+   ],
+   "arena_examples": [
+    "unigram_loss = t.distributions.categorical.Categorical(probs=unigram_probs).entropy()",
+    "distn = t.distributions.categorical.Categorical(probs=probs)",
+    "return t.distributions.categorical.Categorical(logits=logits).sample().item()"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.distributions.categorical.Categorical.sample",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.distributions.categorical.Categorical.sample"
+   ],
+   "doc": "Generates a sample_shape shaped sample or sample_shape shaped batch of samples if the distribution parameters are batched.",
+   "uses": 7,
+   "written_by_learner": 7,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "2.3 PPO / 1 Setting up our agent"
+   ],
+   "arena_examples": [
+    "return t.distributions.categorical.Categorical(logits=logits).sample().item()",
+    "sampled_token_idx = t.distributions.categorical.Categorical(logits=top_k_logits).sample()",
+    "sample = t.distributions.categorical.Categorical(logits=keep_logits).sample()"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.distributions.categorical.Categorical.entropy",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.distributions.categorical.Categorical.entropy"
+   ],
+   "doc": "Returns entropy of distribution, batched over batch_shape.",
+   "uses": 3,
+   "written_by_learner": 1,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 3 Training a Transformer",
+    "2.3 PPO / 2 Learning Phase"
+   ],
+   "arena_examples": [
+    "unigram_loss = t.distributions.categorical.Categorical(probs=unigram_probs).entropy()",
+    "entropy = distn.entropy()",
+    "return ent_coef * dist.entropy().mean()"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.cuda.get_device_properties",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.cuda.get_device_properties"
+   ],
+   "doc": "Get the properties of a device.",
+   "uses": 9,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 0 Setup",
+    "1.3.2 Function Vectors & Model Steering / 1 Introduction to `nnsight`",
+    "1.3.3 Interpretability with SAEs / 0 Setup",
+    "1.3.4 Activation Oracles / 0 Setup"
+   ],
+   "arena_examples": [
+    "LOW_GPU_MEM = not t.cuda.is_available() or t.cuda.get_device_properties(0).total_memory / (1024**3) < 30",
+    "LOW_GPU_MEM = not t.cuda.is_available() or t.cuda.get_device_properties(0).total_memory / (1024**3) < 23",
+    "LOW_GPU_MEM = not t.cuda.is_available() or t.cuda.get_device_properties(0).total_memory / (1024**3) < 28"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.autograd.grad",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.autograd.grad"
+   ],
+   "doc": "Compute and return the sum of gradients of outputs with respect to the inputs. ``grad_outputs`` should be a sequence of length matching ``output`` containing the \"vector\" in vector-Jacobian product, usually the pre-computed gradients w.r.t. each of the outputs. If an output doesn't require_grad, then the gradient can be ``None``).",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "first_deriv = t.autograd.grad(self_similarity, scale_tensor, create_graph=True)[0]",
+    "second_deriv = t.autograd.grad(first_deriv, scale_tensor, create_graph=True)[0]"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.optim.AdamW.param_groups",
+   "kind": "attribute",
+   "library": "torch",
+   "forms": [
+    "torch.optim.AdamW.param_groups"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.5.4",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 4 Superposition & Deep Double Descent"
+   ],
+   "arena_examples": [
+    "for group in optimizer.param_groups:"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.autograd.Function",
+   "kind": "class",
+   "library": "torch",
+   "forms": [
+    "torch.autograd.Function"
+   ],
+   "doc": "Base class to create custom `autograd.Function`. To create a custom `autograd.Function`, subclass this class and implement the forward and backward static methods. Then, to use your custom op in the forward pass, call the class method ``apply``. Do not call forward directly. To ensure correctness and best performance, make sure you are calling the correct methods on ``ctx`` and validating your backward function using torch.autograd.gradcheck. See extending-autograd for more details on how to use this class.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.5.4",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models"
+   ],
+   "arena_examples": [
+    "class CustomFunction(t.autograd.Function):",
+    "class Heaviside(t.autograd.Function):",
+    "class JumpReLU(t.autograd.Function):"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.optim.Adam.param_groups",
+   "kind": "attribute",
+   "library": "torch",
+   "forms": [
+    "torch.optim.Adam.param_groups"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.5.4",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 1 TMS: Superposition in a Nonprivileged Basis",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "2.2.2 VPG / 4 Training"
+   ],
+   "arena_examples": [
+    "for group in optimizer.param_groups:",
+    "for pg in self.optimizer.param_groups:"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.Generator.manual_seed",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Generator.manual_seed"
+   ],
+   "doc": "Generator.manual_seed(seed) -> Generator Sets the seed for generating random numbers. Returns a `torch.Generator` object. Any 32-bit integer is a valid seed.",
+   "uses": 16,
+   "written_by_learner": 1,
+   "first_section": "2.2.1",
+   "where": [
+    "2.3.2 Goal Misgeneralisation / 3 Specification Gaming",
+    "2.3.2 Goal Misgeneralisation / 4 Generalisation",
+    "2.3.2 Goal Misgeneralisation / 5 Goal Misgeneralisation",
+    "2.3.2 Goal Misgeneralisation / 2 Reward Functions"
+   ],
+   "arena_examples": [
+    "self.rng = t.Generator(device=self.device).manual_seed(seed)",
+    "self.rng = t.Generator(device=args.device).manual_seed(args.seed)",
+    "generator=t.Generator().manual_seed(42),"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.distributions.categorical.Categorical.log_prob",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.distributions.categorical.Categorical.log_prob"
+   ],
+   "doc": "Returns the log of the probability density/mass function evaluated at `value`.",
+   "uses": 3,
+   "written_by_learner": 3,
+   "first_section": "2.3",
+   "where": [
+    "2.3 PPO / 1 Setting up our agent",
+    "2.3 PPO / 2 Learning Phase",
+    "2.3 PPO / 3 Training Loop"
+   ],
+   "arena_examples": [
+    "logprobs = dist.log_prob(actions)",
+    "logits_diff = dist.log_prob(mb_action) - mb_logprobs",
+    "dist.log_prob(minibatch.actions), minibatch.logprobs, clipped_surrogate_objective, value_loss, entropy_bonus"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.distributions.Normal",
+   "kind": "class",
+   "library": "torch",
+   "forms": [
+    "torch.distributions.Normal"
+   ],
+   "doc": "Creates a normal (also called Gaussian) distribution parameterized by loc and scale.",
+   "uses": 4,
+   "written_by_learner": 1,
+   "first_section": "2.3",
+   "where": [
+    "2.3 PPO / 5 MuJoCo"
+   ],
+   "arena_examples": [
+    "def forward(self, obs) -> tuple[Tensor, Tensor, t.distributions.Normal]:",
+    "dist = t.distributions.Normal(mu, sigma)",
+    "dist: t.distributions.Normal,"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.distributions.Normal.entropy",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.distributions.Normal.entropy"
+   ],
+   "doc": "Method to compute the entropy using Bregman divergence of the log normalizer.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "2.3",
+   "where": [
+    "2.3 PPO / 5 MuJoCo"
+   ],
+   "arena_examples": [
+    "return ent_coef * dist.entropy().sum(-1).mean()"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.distributions.Normal.log_prob",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.distributions.Normal.log_prob"
+   ],
+   "doc": "Returns the log of the probability density/mass function evaluated at `value`.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "2.3",
+   "where": [
+    "2.3 PPO / 5 MuJoCo"
+   ],
+   "arena_examples": [
+    "logits_diff = dist.log_prob(mb_action).sum(-1) - mb_logprobs"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.cuda.is_bf16_supported",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.cuda.is_bf16_supported"
+   ],
+   "doc": "Return a bool indicating if the current CUDA/ROCm device supports dtype bfloat16.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "2.3",
+   "where": [
+    "2.3 PPO / 3 Training Loop",
+    "2.4.1 RLHF / 0 Setup",
+    "2.5 MCTS & AlphaZero / 4 Self-Play & Training"
+   ],
+   "arena_examples": [
+    "and t.cuda.is_bf16_supported(including_emulation=False))",
+    "LORA_DTYPE = t.bfloat16 if t.cuda.is_available() and t.cuda.is_bf16_supported() else t.float32",
+    "use_bf16: bool = device.type == \"cuda\" and t.cuda.is_bf16_supported(including_emulation=False)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.optim.optimizer.Optimizer",
+   "kind": "class",
+   "library": "torch",
+   "forms": [
+    "torch.optim.optimizer.Optimizer"
+   ],
+   "doc": "Base class for all optimizers.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.3",
+   "where": [
+    "2.3 PPO / 2 Learning Phase"
+   ],
+   "arena_examples": [
+    "def __init__(self, optimizer: Optimizer, initial_lr: float, end_lr: float, total_phases: int):"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.cuda.max_memory_allocated",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.cuda.max_memory_allocated"
+   ],
+   "doc": "Return the maximum GPU memory occupied by tensors in bytes for a given device. By default, this returns the peak allocated memory since the beginning of this program. torch.cuda.reset_peak_memory_stats can be used to reset the starting point in tracking this metric. For example, these two functions can measure the peak allocated memory usage of each iteration in a training loop.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.4.1",
+   "where": [
+    "2.4.1 RLHF / 2 LoRA"
+   ],
+   "arena_examples": [
+    "print(f\"Peak GPU memory: {t.cuda.max_memory_allocated() / 1024**3:.1f} GiB\" if t.cuda.is_available() else \"\")"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.cuda.reset_peak_memory_stats",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.cuda.reset_peak_memory_stats"
+   ],
+   "doc": "Reset the \"peak\" stats tracked by the CUDA memory allocator. See torch.cuda.memory_stats for details. Peak stats correspond to the `\"peak\"` key in each individual stat dict.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.4.1",
+   "where": [
+    "2.4.1 RLHF / 2 LoRA"
+   ],
+   "arena_examples": [
+    "t.cuda.reset_peak_memory_stats()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.optim.Optimizer",
+   "kind": "class",
+   "library": "torch",
+   "forms": [
+    "torch.optim.Optimizer"
+   ],
+   "doc": "Base class for all optimizers.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.4.1",
+   "where": [
+    "2.4.1 RLHF / 1 RLHF via GRPO"
+   ],
+   "arena_examples": [
+    ") -> tuple[t.optim.Optimizer, t.optim.lr_scheduler.LambdaLR]:"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.optim.lr_scheduler.LambdaLR",
+   "kind": "class",
+   "library": "torch",
+   "forms": [
+    "torch.optim.lr_scheduler.LambdaLR"
+   ],
+   "doc": "Sets the initial learning rate. The learning rate of each parameter group is set to the initial lr times a given function. When last_epoch=-1, sets initial lr as lr.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.4.1",
+   "where": [
+    "2.4.1 RLHF / 1 RLHF via GRPO"
+   ],
+   "arena_examples": [
+    ") -> tuple[t.optim.Optimizer, t.optim.lr_scheduler.LambdaLR]:",
+    "scheduler = t.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lr_lambda)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.utils.checkpoint.checkpoint",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.utils.checkpoint.checkpoint"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "2.4.2",
+   "where": [
+    "2.4.2 RLVR / Bonus"
+   ],
+   "arena_examples": [
+    "logprobs = [checkpoint(chunk_logprobs, unembed, x, y, use_reentrant=False) for (x,y) in chunk_loader]"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.distributions.Dirichlet",
+   "kind": "class",
+   "library": "torch",
+   "forms": [
+    "torch.distributions.Dirichlet"
+   ],
+   "doc": "Creates a Dirichlet distribution parameterized by concentration concentration.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.5",
+   "where": [
+    "2.5 MCTS & AlphaZero / 2 Single-Game AlphaZero MCTS (PUCT)"
+   ],
+   "arena_examples": [
+    "noise = t.distributions.Dirichlet("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.distributions.Dirichlet.sample",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.distributions.Dirichlet.sample"
+   ],
+   "doc": "Generates a sample_shape shaped sample or sample_shape shaped batch of samples if the distribution parameters are batched.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.5",
+   "where": [
+    "2.5 MCTS & AlphaZero / 2 Single-Game AlphaZero MCTS (PUCT)"
+   ],
+   "arena_examples": [
+    "noise = t.distributions.Dirichlet("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.optim.lr_scheduler.CosineAnnealingLR",
+   "kind": "class",
+   "library": "torch",
+   "forms": [
+    "torch.optim.lr_scheduler.CosineAnnealingLR"
+   ],
+   "doc": "Set the learning rate of each parameter group using a cosine annealing schedule. The learning rate is updated recursively using:",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.5",
+   "where": [
+    "2.5 MCTS & AlphaZero / 4 Self-Play & Training"
+   ],
+   "arena_examples": [
+    "sched = t.optim.lr_scheduler.CosineAnnealingLR(self.opt, T_max=max(num_generations, 10), eta_min=self.cfg.lr_min)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.optim.lr_scheduler.CosineAnnealingLR.get_last_lr",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.optim.lr_scheduler.CosineAnnealingLR.get_last_lr"
+   ],
+   "doc": "Get the most recent learning rates computed by this scheduler.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.5",
+   "where": [
+    "2.5 MCTS & AlphaZero / 4 Self-Play & Training"
+   ],
+   "arena_examples": [
+    "plot.log(loss=total_loss / max(n_batches, 1), lr=sched.get_last_lr()[0])"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.optim.lr_scheduler.CosineAnnealingLR.step",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.optim.lr_scheduler.CosineAnnealingLR.step"
+   ],
+   "doc": "Step the scheduler.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.5",
+   "where": [
+    "2.5 MCTS & AlphaZero / 4 Self-Play & Training"
+   ],
+   "arena_examples": [
+    "sched.step()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.cuda.memory_allocated",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.cuda.memory_allocated"
+   ],
+   "doc": "Return the current GPU memory occupied by tensors in bytes for a given device.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.4",
+   "where": [
+    "4.4 LLM Psychology & Persona Vectors / 3 Contrastive Prompting"
+   ],
+   "arena_examples": [
+    "print(f\"Earlier models unloaded, {t.cuda.memory_allocated() / 2**30:.1f} GiB still allocated\")"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  }
+ ]
+}

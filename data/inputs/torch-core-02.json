@@ -1,0 +1,1114 @@
+{
+ "shard": "torch-core-02",
+ "bucket": "torch-core",
+ "neighbours": [
+  "torch.Tensor.shape",
+  "torch.Tensor",
+  "torch.mean",
+  "torch.sum",
+  "torch.Tensor.item",
+  "torch.norm",
+  "torch.Tensor.float",
+  "torch.Tensor.T",
+  "torch.arange",
+  "torch.argmax",
+  "torch.rand",
+  "torch.max",
+  "torch.exp",
+  "torch.all",
+  "torch.std",
+  "torch.cumsum",
+  "torch.gather",
+  "torch.log",
+  "torch.return_types.values",
+  "torch.Tensor.ndim",
+  "torch.Tensor.to",
+  "torch.zeros",
+  "torch.Tensor.cpu",
+  "torch.tensor",
+  "torch.stack",
+  "torch.where",
+  "torch.Tensor.size",
+  "torch.abs",
+  "torch.any",
+  "torch.float32",
+  "torch.reshape",
+  "torch.inf",
+  "torch.unbind",
+  "torch.linalg.solve",
+  "torch.linspace",
+  "torch.eye",
+  "torch.Tensor.tolist",
+  "torch.unsqueeze",
+  "torch.pow",
+  "torch.Tensor.detach",
+  "torch.flatten",
+  "torch.Tensor.grad",
+  "torch.clone",
+  "torch.Tensor.copy_",
+  "torch.zeros_like",
+  "torch.numel",
+  "torch.Tensor.requires_grad",
+  "torch.Tensor.contiguous",
+  "torch.Tensor.is_contiguous",
+  "torch.sigmoid",
+  "torch.Tensor.view_as",
+  "torch.empty_like",
+  "torch.save",
+  "torch.tensor_split",
+  "torch.tanh",
+  "torch.Tensor.numpy",
+  "torch.Tensor.dtype",
+  "torch.add",
+  "torch.Tensor.is_leaf",
+  "torch.Tensor.add_",
+  "torch.squeeze",
+  "torch.concat",
+  "torch.flip",
+  "torch.randn_like",
+  "torch.clamp",
+  "torch.Tensor.type",
+  "torch.Tensor.expand",
+  "torch.compile",
+  "torch.topk",
+  "torch.cat",
+  "torch.empty",
+  "torch.Tensor.log_softmax",
+  "torch.long",
+  "torch.nonzero",
+  "torch.return_types.indices",
+  "torch.Tensor.bool",
+  "torch.Tensor.masked_fill_",
+  "torch.sort",
+  "torch.triu",
+  "torch.bincount",
+  "torch.searchsorted",
+  "torch.Tensor.repeat",
+  "torch.select",
+  "torch.unique",
+  "torch.split",
+  "torch.transpose",
+  "torch.randint",
+  "torch.Tensor.long",
+  "torch.diagonal",
+  "torch.ones_like",
+  "torch.bool",
+  "torch.Tensor.index",
+  "torch.int64",
+  "torch.set_grad_enabled",
+  "torch.diag",
+  "torch.tril",
+  "torch.argsort",
+  "torch.randperm",
+  "torch.t",
+  "torch.Tensor.masked_fill",
+  "torch.linalg.eigh",
+  "torch.linalg.pinv",
+  "torch.float16",
+  "torch.round",
+  "torch.bfloat16",
+  "torch.allclose",
+  "torch.dtype",
+  "torch.func.jacrev",
+  "torch.repeat_interleave",
+  "torch.argwhere",
+  "torch.Tensor.dim",
+  "torch.enable_grad",
+  "torch.from_numpy",
+  "torch.cosine_similarity",
+  "torch.svd",
+  "torch.Tensor.new_ones",
+  "torch.concatenate",
+  "torch.nan_to_num",
+  "torch.full",
+  "torch.linalg.svd",
+  "torch.int32",
+  "torch.clip",
+  "torch.argmin",
+  "torch.broadcast_to",
+  "torch.Generator",
+  "torch.multinomial",
+  "torch.Tensor.nelement",
+  "torch.minimum",
+  "torch.Tensor.mode",
+  "torch.as_tensor",
+  "torch.autocast",
+  "torch.Tensor.resize",
+  "torch.Tensor.is_cuda",
+  "torch.set_float32_matmul_precision",
+  "torch.Tensor.clamp_min",
+  "torch.scatter",
+  "torch.cuda",
+  "torch.finfo",
+  "torch.matmul",
+  "torch.LongTensor"
+ ],
+ "entries": [
+  {
+   "id": "torch.linalg.det",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.linalg.det"
+   ],
+   "doc": "linalg.det(A, *, out=None) -> Tensor Computes the determinant of a square matrix. Supports input of float, double, cfloat and cdouble dtypes. Also supports batches of matrices, and if A is a batch of matrices then the output has the same batch dimensions. .. seealso:: torch.linalg.slogdet computes the sign and natural logarithm of the absolute value of the determinant of square matrices.",
+   "uses": 5,
+   "written_by_learner": 5,
+   "first_section": "0.1",
+   "where": [
+    "0.1 Ray Tracing / 3 Triangles",
+    "0.1 Ray Tracing / 4 Video & Lighting",
+    "0.1 Ray Tracing / 2 Batched Operations"
+   ],
+   "arena_examples": [
+    "dets = t.linalg.det(mat)",
+    "dets: Float[Tensor, \"NR\"] = t.linalg.det(mat)",
+    "dets: Float[Tensor, \"NR NT\"] = t.linalg.det(mat)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.min",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.min",
+    "torch.min"
+   ],
+   "doc": "min(input, *, out=None) -> Tensor Returns the minimum value of all elements in the input tensor.",
+   "uses": 10,
+   "written_by_learner": 4,
+   "first_section": "0.1",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.5.3 OthelloGPT / 1 Model Setup & Linear Probes",
+    "0.1 Ray Tracing / 4 Video & Lighting",
+    "1.3.4 Activation Oracles / 2 Implementing oracle components"
+   ],
+   "arena_examples": [
+    "closest_distances, closest_triangles_for_each_ray = s.min(dim=-1)  # both shape [NR]",
+    "x0=attribution_values.min().item(),",
+    "y0=attribution_values.min().item(),"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.int",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.int"
+   ],
+   "doc": "int(memory_format=torch.preserve_format) -> Tensor ``self.int()`` is equivalent to ``self.to(torch.int32)``. See to.",
+   "uses": 16,
+   "written_by_learner": 3,
+   "first_section": "0.1",
+   "where": [
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "0.5.1 VAEs / 1 Autoencoders & VAEs",
+    "2.2.2 VPG / 4 Training"
+   ],
+   "arena_examples": [
+    "img = intersects.reshape(num_pixels_y, num_pixels_z).int()",
+    "labels = t.tensor([label for img, label in small_dataset]).to(device).int()",
+    "f\"Train: {len(hs_train_texts)} prompts  ({hs_train_labels.sum().int():.0f} high, \""
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.cos",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.cos"
+   ],
+   "doc": "cos(input, *, out=None) -> Tensor Returns a new tensor with the cosine of the elements of input given in radians.",
+   "uses": 3,
+   "written_by_learner": 3,
+   "first_section": "0.1",
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting",
+    "1.5.2 Grokking and Modular Arithmetic / 1 Periodicity & Fourier basis"
+   ],
+   "arena_examples": [
+    "[t.cos(theta), 0.0, t.sin(theta)],",
+    "[-t.sin(theta), 0.0, t.cos(theta)],",
+    "fourier_basis[2 * i - 1] = t.cos(2 * t.pi * t.arange(p) * i / p)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.sin",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.sin"
+   ],
+   "doc": "sin(input, *, out=None) -> Tensor Returns a new tensor with the sine of the elements in the input tensor, where each value in this input tensor is in radians.",
+   "uses": 4,
+   "written_by_learner": 3,
+   "first_section": "0.1",
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting",
+    "1.5.2 Grokking and Modular Arithmetic / 1 Periodicity & Fourier basis",
+    "2.3 PPO / 5 MuJoCo"
+   ],
+   "arena_examples": [
+    "[t.cos(theta), 0.0, t.sin(theta)],",
+    "[-t.sin(theta), 0.0, t.cos(theta)],",
+    "fourier_basis[2 * i] = t.sin(2 * t.pi * t.arange(p) * i / p)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.view",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.view"
+   ],
+   "doc": "view(*shape) -> Tensor Returns a new tensor with the same data as the self tensor but of a different shape. The returned tensor shares the same data and must have the same number of elements, but may have a different size. For a tensor to be viewed, the new view size must be compatible with its original size and stride, i.e., each new view dimension must either be a subspace of an original dimension, or only span across original dimensions d, d+1, \\dots, d+k that satisfy the following contiguity-like condition that",
+   "uses": 7,
+   "written_by_learner": 2,
+   "first_section": "0.1",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "0.1 Ray Tracing / 3 Triangles",
+    "0.3 Optimization & Hyperparameters / 3 Distributed Training",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 4 Superposition & Deep Double Descent"
+   ],
+   "arena_examples": [
+    "intersects = t.isfinite(dists).view(num_pixels_y, num_pixels_z)",
+    "dists_square = dists.view(num_pixels_y, num_pixels_z)",
+    "flat = tensor.view(-1) if tensor.is_contiguous() else tensor.flatten()  # flatten() copies a non-contiguous tensor"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.pi",
+   "kind": "constant or module",
+   "library": "torch",
+   "forms": [
+    "torch.pi"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 2,
+   "first_section": "0.1",
+   "where": [
+    "1.5.2 Grokking and Modular Arithmetic / 1 Periodicity & Fourier basis",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "theta = t.tensor(2 * t.pi) / num_frames",
+    "fourier_basis[2 * i - 1] = t.cos(2 * t.pi * t.arange(p) * i / p)",
+    "fourier_basis[2 * i] = t.sin(2 * t.pi * t.arange(p) * i / p)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.cross",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.cross"
+   ],
+   "doc": "cross(input, other, dim=None, *, out=None) -> Tensor Returns the cross product of vectors in dimension dim of input and other. Supports input of float, double, cfloat and cdouble dtypes. Also supports batches of vectors, for which it computes the product along the dimension dim. In this case, the output has the same batch dimensions as the inputs.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "0.1",
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "normals = t.cross(triangles[:, 2] - triangles[:, 0], triangles[:, 1] - triangles[:, 0], dim=1)  # shape [NT dims]"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.isfinite",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.isfinite",
+    "torch.isfinite"
+   ],
+   "doc": "isfinite(input) -> Tensor Returns a new tensor with boolean elements representing if each element is `finite` or not. Real values are finite when they are not NaN, negative infinity, or infinity. Complex values are finite when both their real and imaginary parts are finite.",
+   "uses": 3,
+   "written_by_learner": 1,
+   "first_section": "0.1",
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting",
+    "0.1 Ray Tracing / 3 Triangles"
+   ],
+   "arena_examples": [
+    "zmax=distances[distances.isfinite()].quantile(0.99).item(),",
+    "intensity = t.where(closest_distances.isfinite(), intensity, 0.0)",
+    "intersects = t.isfinite(dists).view(num_pixels_y, num_pixels_z)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.quantile",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.quantile",
+    "torch.quantile"
+   ],
+   "doc": "quantile(input, q, dim=None, keepdim=False, *, interpolation='linear', out=None) -> Tensor Computes the q-th quantiles of each row of the input tensor along the dimension dim. To compute the quantile, we map q in [0, 1] to the range of indices [0, n] to find the location of the quantile in the sorted input. If the quantile lies between two data points ``a < b`` with indices ``i`` and ``j`` in the sorted order, result is computed according to the given interpolation method as follows: - ``linear``: ``a + (b - a) * f",
+   "uses": 5,
+   "written_by_learner": 1,
+   "first_section": "0.1",
+   "where": [
+    "0.5.2 GANs / 1 GANs",
+    "1.5.3 OthelloGPT / 3 Neuron Interpretability: A Deep Dive",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "zmax=distances[distances.isfinite()].quantile(0.99).item(),",
+    "output = output.clamp(output.quantile(0.01), output.quantile(0.99))",
+    "top_moves = neuron_acts > neuron_acts.quantile(0.99)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.layout",
+   "kind": "attribute",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.layout"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.1",
+   "where": [
+    "0.1 Ray Tracing / 3 Triangles"
+   ],
+   "arena_examples": [
+    "fig.layout.annotations[i][\"text\"] = text"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.device",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.device"
+   ],
+   "doc": "",
+   "uses": 46,
+   "written_by_learner": 0,
+   "first_section": "0.1",
+   "where": [
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications",
+    "0.3 Optimization & Hyperparameters / 3 Distributed Training",
+    "1.3.4 Activation Oracles / 2 Implementing oracle components",
+    "2.2.1 DQN / 1 Q-Network & Replay Buffer"
+   ],
+   "arena_examples": [
+    "device = t.device(\"mps\" if t.backends.mps.is_available() else \"cuda\" if t.cuda.is_available() else \"cpu\")",
+    "device = t.device(f\"cuda:{rank}\")",
+    "self.device = t.device(f\"cuda:{rank}\")"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.load",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.load"
+   ],
+   "doc": "load(f, map_location=None, pickle_module=pickle, *, weights_only=True, mmap=None, **pickle_load_args) Loads an object saved with torch.save from a file.",
+   "uses": 11,
+   "written_by_learner": 0,
+   "first_section": "0.1",
+   "where": [
+    "4.4 LLM Psychology & Persona Vectors / 1 Mapping Persona Space",
+    "0.1 Ray Tracing / 3 Triangles",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 2 Finding induction heads",
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs"
+   ],
+   "arena_examples": [
+    "triangles = t.load(section_dir / \"pikachu.pt\", weights_only=True)",
+    "pretrained_weights = t.load(weights_path, map_location=device, weights_only=True)",
+    "return t.load(path, weights_only=True, map_location=device)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.manual_seed",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.manual_seed"
+   ],
+   "doc": "Sets the seed for generating random numbers on all devices. Returns a `torch.Generator` object.",
+   "uses": 10,
+   "written_by_learner": 0,
+   "first_section": "0.1",
+   "where": [
+    "0.1 Ray Tracing / 1 Rays & Segments",
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 2 Finding induction heads",
+    "1.3.1 Linear Probes / 1 Setup & visualizing truth representations"
+   ],
+   "arena_examples": [
+    "t.manual_seed(seed)",
+    "t.manual_seed(0)  # for reproducibility",
+    "t.manual_seed(42)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.Tensor.backward",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.backward"
+   ],
+   "doc": "Computes the gradient of current tensor wrt graph leaves. The graph is differentiated using the chain rule. If the tensor is non-scalar (i.e. its data has more than one element) and requires gradient, the function additionally requires specifying a ``gradient``. It should be a tensor of matching type and shape, that represents the gradient of the differentiated function w.r.t. ``self``. This function accumulates gradients in the leaves - you might need to zero ``.grad`` attributes or set them to ``None`` before cal",
+   "uses": 39,
+   "written_by_learner": 15,
+   "first_section": "0.2",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "0.2 CNNs & ResNets / 2 Training Neural Networks",
+    "0.3 Optimization & Hyperparameters / 3 Distributed Training",
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "loss.backward()",
+    "fn(xy[0], xy[1]).backward()",
+    "loss.backward()  # Each rank has separate gradients at this point"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.no_grad",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.no_grad"
+   ],
+   "doc": "Context-manager that disables gradient calculation. Disabling gradient calculation is useful for inference, when you are sure that you will not call Tensor.backward(). It will reduce memory consumption for computations that would otherwise have `requires_grad=True`. In this mode, the result of every computation will have `requires_grad=False`, even when the inputs have `requires_grad=True`. There is an exception! All factory functions, or functions that create a new Tensor and take a requires_grad kwarg, will NOT b",
+   "uses": 68,
+   "written_by_learner": 15,
+   "first_section": "0.2",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "1.4.2 SAE Circuits / 3 Attribution graphs"
+   ],
+   "arena_examples": [
+    "with t.no_grad():",
+    "@t.no_grad()",
+    "with torch.no_grad():"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.inference_mode",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.inference_mode"
+   ],
+   "doc": "Context manager that enables or disables inference mode. InferenceMode is analogous to no_grad and should be used when you are certain your operations will not interact with autograd (e.g., during data loading or model evaluation). Compared to no_grad, it removes additional overhead by disabling view tracking and version counter bumps. It is also more restrictive, in that tensors created in this mode cannot be used in computations recorded by autograd. This context manager is thread-local; it does not affect comput",
+   "uses": 52,
+   "written_by_learner": 14,
+   "first_section": "0.2",
+   "where": [
+    "4.4 LLM Psychology & Persona Vectors / 4 Steering with Persona Vectors",
+    "0.3 Optimization & Hyperparameters / 1 Optimizers",
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis",
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases"
+   ],
+   "arena_examples": [
+    "with t.inference_mode():",
+    "@t.inference_mode()"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.softmax",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.softmax",
+    "torch.nn.functional.softmax",
+    "torch.softmax"
+   ],
+   "doc": "softmax(input, dim, *, dtype=None) -> Tensor Alias for torch.nn.functional.softmax.",
+   "uses": 20,
+   "written_by_learner": 12,
+   "first_section": "0.2",
+   "where": [
+    "1.3.1 Linear Probes / 3 Causal interventions",
+    "0.2 CNNs & ResNets / 4 ResNets",
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases",
+    "1.1 Transformers from scratch / 1 Understanding Inputs & Outputs of a Transformer"
+   ],
+   "arena_examples": [
+    "probabilities = logits.softmax(dim=-1)",
+    "probs = logits.softmax(-1)",
+    "probs = logits.softmax(dim=-1)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.sqrt",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.sqrt",
+    "torch.sqrt"
+   ],
+   "doc": "sqrt(input, *, out=None) -> Tensor Returns a new tensor with the square-root of the elements of input.",
+   "uses": 12,
+   "written_by_learner": 12,
+   "first_section": "0.2",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 1 Optimizers",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "0.2 CNNs & ResNets / 4 ResNets"
+   ],
+   "arena_examples": [
+    "x_normed = (x - reshape(mean)) / (reshape(var) + self.eps).sqrt()",
+    "g = g / (v.sqrt() + self.eps)  # not inplace operation",
+    "theta -= self.lr * m_hat / (v_hat.sqrt() + self.eps)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.stride",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.stride"
+   ],
+   "doc": "stride(dim) -> tuple or int Returns the stride of self tensor. Stride is the jump necessary to go from one element to the next one in the specified dimension dim. A tuple of all strides is returned when no argument is passed in. Otherwise, an integer value is returned as the stride in the particular dimension dim.",
+   "uses": 10,
+   "written_by_learner": 10,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / Bonus - Convolutions From Scratch"
+   ],
+   "arena_examples": [
+    "stride = mat.stride()",
+    "strideV = vec.stride()",
+    "sA0, sA1 = matA.stride()"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.as_strided",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.as_strided",
+    "torch.as_strided"
+   ],
+   "doc": "as_strided(input, size, stride, storage_offset=None) -> Tensor Create a view of an existing `torch.Tensor` input with specified size, stride and storage_offset.",
+   "uses": 10,
+   "written_by_learner": 10,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / Bonus - Convolutions From Scratch"
+   ],
+   "arena_examples": [
+    "diag = mat.as_strided((mat.size(0),), (stride[0] + stride[1],))",
+    "vec_expanded = vec.as_strided(mat.shape, (0, strideV[0]))",
+    "matA_expanded = matA.as_strided(expanded_size, matA_expanded_stride)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.randn",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.randn"
+   ],
+   "doc": "randn(*size, *, generator=None, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False, pin_memory=False) -> Tensor Returns a tensor filled with random numbers from a normal distribution with mean `0` and variance `1` (also called the standard normal distribution).",
+   "uses": 20,
+   "written_by_learner": 7,
+   "first_section": "0.2",
+   "where": [
+    "0.5.2 GANs / 1 GANs",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "1.3.4 Activation Oracles / 2 Implementing oracle components",
+    "1.5.3 OthelloGPT / 4 Training a Probe"
+   ],
+   "arena_examples": [
+    "input = t.randn(3)",
+    "x = t.randn(3, 100).to(device)",
+    "self.fixed_noise = t.randn(10, args.latent_dim_size, device=device)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.ones",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.ones"
+   ],
+   "doc": "ones(*size, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False) -> Tensor Returns a tensor filled with the scalar value `1`, with the shape defined by the variable argument size.",
+   "uses": 16,
+   "written_by_learner": 5,
+   "first_section": "0.2",
+   "where": [
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "0.2 CNNs & ResNets / 4 ResNets",
+    "0.3 Optimization & Hyperparameters / 3 Distributed Training"
+   ],
+   "arena_examples": [
+    "self.weight = nn.Parameter(t.ones(num_features))",
+    "self.register_buffer(\"running_var\", t.ones(num_features))",
+    "received_tensor = t.ones(1)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.requires_grad_",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.requires_grad_"
+   ],
+   "doc": "requires_grad_(requires_grad=True) -> Tensor Change if autograd should record operations on this tensor: sets this tensor's requires_grad attribute in-place. Returns this tensor. requires_grad_'s main use case is to tell autograd to begin recording operations on a Tensor ``tensor``. If ``tensor`` has ``requires_grad=False`` (because it was obtained through a DataLoader, or required preprocessing or initialization), ``tensor.requires_grad_()`` makes it so that autograd will begin to record operations on ``tensor``.",
+   "uses": 10,
+   "written_by_learner": 4,
+   "first_section": "0.2",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "0.2 CNNs & ResNets / Bonus - Feature Extraction",
+    "1.4.2 SAE Circuits / 1 Latent Gradients",
+    "1.4.2 SAE Circuits / latents alive in one but not both: 8</pre>"
+   ],
+   "arena_examples": [
+    "my_resnet.requires_grad_(False)",
+    "sae.requires_grad_(False)",
+    "transcoder.requires_grad_(False)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.var",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.var",
+    "torch.var"
+   ],
+   "doc": "var(input, dim=None, *, correction=1, keepdim=False, out=None) -> Tensor Calculates the variance over the dimensions specified by dim. dim can be a single dimension, list of dimensions, or ``None`` to reduce over all dimensions. The variance (\\sigma^2) is calculated as",
+   "uses": 5,
+   "written_by_learner": 3,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 4 ResNets",
+    "1.3.1 Linear Probes / 1 Setup & visualizing truth representations",
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation"
+   ],
+   "arena_examples": [
+    "var = x.var(dim=(0, 2, 3), correction=0)",
+    "var_unbiased = x.var(dim=(0, 2, 3), correction=1)",
+    "residual_std = (residual.var(dim=-1, keepdim=True, correction=0) + self.cfg.layer_norm_eps).sqrt()"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.new_full",
+   "kind": "method",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.new_full"
+   ],
+   "doc": "new_full(size, fill_value, *, dtype=None, device=None, requires_grad=False, layout=torch.strided, pin_memory=False) -> Tensor Returns a Tensor of size size filled with fill_value. By default, the returned Tensor has the same torch.dtype and torch.device as this tensor.",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / Bonus - Convolutions From Scratch"
+   ],
+   "arena_examples": [
+    "output = x.new_full(size=(B, C, left + W + right), fill_value=pad_value)",
+    "output = x.new_full(size=(B, C, top + H + bottom, left + W + right), fill_value=pad_value)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.amax",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.amax",
+    "torch.amax"
+   ],
+   "doc": "amax(input, dim=None, keepdim=False, *, out=None) -> Tensor Returns the maximum value of each slice of the input tensor in the given dimension(s) dim.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / Bonus - Convolutions From Scratch"
+   ],
+   "arena_examples": [
+    "return x_strided.amax(dim=(-1, -2))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.float",
+   "kind": "constant or module",
+   "library": "torch",
+   "forms": [
+    "torch.float"
+   ],
+   "doc": "",
+   "uses": 4,
+   "written_by_learner": 1,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / Bonus - Convolutions From Scratch",
+    "2.3 PPO / 1 Setting up our agent",
+    "2.4.1 RLHF / 1 RLHF via GRPO",
+    "4.1 Emergent Misalignment / 3 Activation Steering"
+   ],
+   "arena_examples": [
+    "dtype=t.float,",
+    "self.next_obs = t.as_tensor(envs.reset()[0], dtype=t.float)  # need starting obs (already on the env's device)",
+    "return t.tensor(char_counts, device=device, dtype=t.float)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.maximum",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.maximum"
+   ],
+   "doc": "maximum(input, other, *, out=None) -> Tensor Computes the element-wise maximum of input and other.",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 1 Making your own modules",
+    "2.5 MCTS & AlphaZero / 2 Single-Game AlphaZero MCTS (PUCT)"
+   ],
+   "arena_examples": [
+    "return t.maximum(x, t.tensor(0.0))",
+    "return self.W / t.maximum(self.N, t.ones_like(self.N))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.full_like",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.full_like"
+   ],
+   "doc": "full_like(input, fill_value, \\*, dtype=None, layout=torch.strided, device=None, requires_grad=False, memory_format=torch.preserve_format) -> Tensor Returns a tensor with the same size as input filled with fill_value. ``torch.full_like(input, fill_value)`` is equivalent to ``torch.full(input.size(), fill_value, dtype=input.dtype, layout=input.layout, device=input.device)``.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 4 ResNets"
+   ],
+   "arena_examples": [
+    "return t.full_like(x, float(\"nan\"))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.get_num_threads",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.get_num_threads"
+   ],
+   "doc": "get_num_threads() -> int Returns the number of threads used for parallelizing CPU operations",
+   "uses": 11,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 0 Setup",
+    "0.3 Optimization & Hyperparameters / 0 Setup",
+    "0.5.1 VAEs / 0 Setup",
+    "0.5.2 GANs / 0 Setup"
+   ],
+   "arena_examples": [
+    "t.set_num_threads(min(4, t.get_num_threads()))",
+    "if device.type == \"cpu\" and t.get_num_threads() > 8:",
+    "t.set_num_threads(min(4, t.get_num_threads()))  # tiny nets train faster on few CPU threads (see dropdown later)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.isnan",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.isnan"
+   ],
+   "doc": "isnan(input) -> Tensor Returns a new tensor with boolean elements representing if each element of input is NaN or not. Complex values are considered NaN when either their real and/or imaginary part is NaN.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 4 ResNets"
+   ],
+   "arena_examples": [
+    "if t.isnan(output).any():"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.prod",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.prod",
+    "torch.prod"
+   ],
+   "doc": "prod(input: Tensor, *, dtype: Optional[_dtype]) -> Tensor Returns the product of all elements in the input tensor.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 1 Making your own modules",
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd"
+   ],
+   "arena_examples": [
+    "shape_middle = t.prod(t.tensor(shape[start_dim : end_dim + 1])).item()",
+    "if np.array(self.shape).prod() != 1:"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.set_num_threads",
+   "kind": "function",
+   "library": "torch",
+   "forms": [
+    "torch.set_num_threads"
+   ],
+   "doc": "set_num_threads(int) Sets the number of threads used for intraop parallelism on CPU.",
+   "uses": 11,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 0 Setup",
+    "0.3 Optimization & Hyperparameters / 0 Setup",
+    "0.5.1 VAEs / 0 Setup",
+    "0.5.2 GANs / 0 Setup"
+   ],
+   "arena_examples": [
+    "t.set_num_threads(min(4, t.get_num_threads()))",
+    "t.set_num_threads(8)",
+    "t.set_num_threads(min(4, t.get_num_threads()))  # tiny nets train faster on few CPU threads (see dropdown later)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "torch.Tensor.device",
+   "kind": "attribute",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.device"
+   ],
+   "doc": "Is the torch.device where this Tensor is.",
+   "uses": 104,
+   "written_by_learner": 50,
+   "first_section": "0.3",
+   "where": [
+    "2.2.1 DQN / 3 Main DQN Algorithm",
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 1 TMS: Superposition in a Nonprivileged Basis",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models"
+   ],
+   "arena_examples": [
+    "device = next(model.parameters()).device",
+    "x_new = t.zeros(size=x_new_shape, dtype=x.dtype, device=x.device)",
+    "all_ones = t.ones(attn_scores.size(-2), attn_scores.size(-1), device=attn_scores.device)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "torch.Tensor.data",
+   "kind": "attribute",
+   "library": "torch",
+   "forms": [
+    "torch.Tensor.data"
+   ],
+   "doc": "",
+   "uses": 54,
+   "written_by_learner": 41,
+   "first_section": "0.3",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "0.3 Optimization & Hyperparameters / 3 Distributed Training",
+    "0.5.2 GANs / 1 GANs",
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases"
+   ],
+   "arena_examples": [
+    "cifar_trainset.data[:15],",
+    "imgs = cifar_trainset.data[indices]",
+    "print(f\"Rank {rank}, new param: {model.param.data}\")"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  }
+ ]
+}

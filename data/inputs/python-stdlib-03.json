@@ -1,0 +1,762 @@
+{
+ "shard": "python-stdlib-03",
+ "bucket": "python-stdlib",
+ "neighbours": [
+  "collections.namedtuple",
+  "collections.defaultdict",
+  "collections.abc.Callable",
+  "collections.abc.Mapping",
+  "collections.Counter",
+  "concurrent.futures.ThreadPoolExecutor",
+  "concurrent.futures.as_completed",
+  "contextlib.contextmanager",
+  "contextlib.nullcontext",
+  "copy.deepcopy",
+  "dataclasses.dataclass",
+  "dataclasses.field",
+  "datetime.datetime.now",
+  "enum.Enum",
+  "functools.partial",
+  "gc.collect",
+  "gc.get_objects",
+  "html.escape",
+  "importlib.metadata.version",
+  "io.StringIO",
+  "itertools.product",
+  "json.load",
+  "json.loads",
+  "json.dumps",
+  "json.dump",
+  "json.JSONDecodeError",
+  "logging.disable",
+  "logging.ERROR",
+  "logging.getLogger",
+  "math.log",
+  "math.log10",
+  "math.ceil",
+  "math.log2",
+  "math.sqrt",
+  "os.environ",
+  "os.cpu_count",
+  "os.environ.setdefault",
+  "os.getenv",
+  "os.environ.get",
+  "os.chdir",
+  "pathlib.Path",
+  "pickle.load",
+  "pprint.pprint",
+  "random.sample",
+  "random.randint",
+  "random",
+  "random.Random",
+  "random.choice",
+  "random.seed",
+  "re.sub",
+  "re.findall",
+  "re.search",
+  "re.IGNORECASE",
+  "re.escape",
+  "re.DOTALL",
+  "re.split"
+ ],
+ "entries": [
+  {
+   "id": "re.compile",
+   "kind": "function",
+   "library": "re",
+   "forms": [
+    "re.compile"
+   ],
+   "doc": "Compile a regular expression pattern, returning a Pattern object.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 4 Thought Branches: Safety Applications"
+   ],
+   "arena_examples": [
+    "chunk_pattern = re.compile(r\"chunk_(\\d+)/solutions\\.json\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "subprocess.TimeoutExpired",
+   "kind": "class",
+   "library": "subprocess",
+   "forms": [
+    "subprocess.TimeoutExpired"
+   ],
+   "doc": "This exception is raised when the timeout expires while waiting for a child process. Attributes: cmd, output, stdout, stderr, timeout",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.5",
+   "where": [
+    "3.5 AI Control / 0 Setup"
+   ],
+   "arena_examples": [
+    "except (FileNotFoundError, subprocess.TimeoutExpired) as e:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "subprocess.run",
+   "kind": "function",
+   "library": "subprocess",
+   "forms": [
+    "subprocess.run"
+   ],
+   "doc": "Run command with arguments and return a CompletedProcess instance. The returned instance will have attributes args, returncode, stdout and stderr. By default, stdout and stderr are not captured, and those attributes will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them, or pass capture_output=True to capture both. If check is True and the exit code was non-zero, it raises a CalledProcessError. The CalledProcessError object will have the return code in the returncode attribute, and output & stde",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.5",
+   "where": [
+    "3.5 AI Control / 0 Setup"
+   ],
+   "arena_examples": [
+    "result = subprocess.run("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sys.modules",
+   "kind": "constant or module",
+   "library": "sys",
+   "forms": [
+    "sys.modules"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 3 Distributed Training",
+    "0.5.2 GANs / 0 Setup"
+   ],
+   "arena_examples": [
+    "IN_COLAB = \"google.colab\" in sys.modules",
+    "NUM_WORKERS = 2 if \"google.colab\" in sys.modules else min(8, os.cpu_count())"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sys.maxsize",
+   "kind": "constant or module",
+   "library": "sys",
+   "forms": [
+    "sys.maxsize"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.2",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / 0 Setup"
+   ],
+   "arena_examples": [
+    "logging.disable(sys.maxsize)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sys.path",
+   "kind": "constant or module",
+   "library": "sys",
+   "forms": [
+    "sys.path"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.5",
+   "where": [
+    "2.5 MCTS & AlphaZero / 0 Setup",
+    "4.5 Investigator Agents / 0 Setup"
+   ],
+   "arena_examples": [
+    "if _p not in sys.path:                          # `from part5_mcts_alphazero.solutions import ...` resolves",
+    "if str(exercises_dir) not in sys.path:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sys.path.append",
+   "kind": "function",
+   "library": "sys",
+   "forms": [
+    "sys.path.append"
+   ],
+   "doc": "Append object to the end of the list.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.5",
+   "where": [
+    "2.5 MCTS & AlphaZero / 0 Setup",
+    "4.3 Interpreting Reasoning: Thought Anchors / 0 Setup"
+   ],
+   "arena_examples": [
+    "sys.path.append(_p)",
+    "sys.path.append(str(thought_anchors_path))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sys.last_exc",
+   "kind": "constant or module",
+   "library": "sys",
+   "forms": [
+    "sys.last_exc"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.4",
+   "where": [
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis"
+   ],
+   "arena_examples": [
+    "sys.last_traceback = sys.last_value = sys.last_type = sys.last_exc = None"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sys.last_traceback",
+   "kind": "constant or module",
+   "library": "sys",
+   "forms": [
+    "sys.last_traceback"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.4",
+   "where": [
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis"
+   ],
+   "arena_examples": [
+    "sys.last_traceback = sys.last_value = sys.last_type = sys.last_exc = None"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sys.last_type",
+   "kind": "constant or module",
+   "library": "sys",
+   "forms": [
+    "sys.last_type"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.4",
+   "where": [
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis"
+   ],
+   "arena_examples": [
+    "sys.last_traceback = sys.last_value = sys.last_type = sys.last_exc = None"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sys.last_value",
+   "kind": "constant or module",
+   "library": "sys",
+   "forms": [
+    "sys.last_value"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.4",
+   "where": [
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis"
+   ],
+   "arena_examples": [
+    "sys.last_traceback = sys.last_value = sys.last_type = sys.last_exc = None"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sys.path.insert",
+   "kind": "function",
+   "library": "sys",
+   "forms": [
+    "sys.path.insert"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.5",
+   "where": [
+    "4.5 Investigator Agents / 0 Setup"
+   ],
+   "arena_examples": [
+    "sys.path.insert(0, str(exercises_dir))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "textwrap.fill",
+   "kind": "function",
+   "library": "textwrap",
+   "forms": [
+    "textwrap.fill"
+   ],
+   "doc": "Fill a single paragraph of text, returning a new string. Reformat the single paragraph in 'text' to fit in lines of no more than 'width' columns, and return a new string containing the entire wrapped paragraph. As with wrap(), tabs are expanded and other whitespace characters converted to space. See TextWrapper class for available keyword args to customize wrapping behaviour.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.3.4",
+   "where": [
+    "1.3.4 Activation Oracles / 0 Setup",
+    "4.1 Emergent Misalignment / 0 Setup",
+    "4.4 LLM Psychology & Persona Vectors / 0 Setup"
+   ],
+   "arena_examples": [
+    "out.append(textwrap.fill(line, width=width) if line.strip() else line)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "time.time",
+   "kind": "function",
+   "library": "time",
+   "forms": [
+    "time.time"
+   ],
+   "doc": "time() -> floating-point number Return the current time in seconds since the Epoch. Fractions of a second may be present if the system clock provides them.",
+   "uses": 16,
+   "written_by_learner": 6,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 3 Distributed Training",
+    "3.2 Dataset Generation / 1 Dataset Generation",
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch",
+    "1.3.2 Function Vectors & Model Steering / 3 Function Vectors"
+   ],
+   "arena_examples": [
+    "t0 = time.time()",
+    "t1 = time.time()",
+    "t2 = time.time()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "time.sleep",
+   "kind": "function",
+   "library": "time",
+   "forms": [
+    "time.sleep"
+   ],
+   "doc": "sleep(seconds) Delay execution for a given number of seconds. The argument may be a floating-point number for subsecond precision.",
+   "uses": 18,
+   "written_by_learner": 2,
+   "first_section": "3.1",
+   "where": [
+    "4.2 Science of Misalignment / 1 Shutdown Resistance",
+    "4.4 LLM Psychology & Persona Vectors / 3 Contrastive Prompting",
+    "4.1 Emergent Misalignment / 2 Quantifying Misalignment",
+    "4.2 Science of Misalignment / 2 Alignment Faking"
+   ],
+   "arena_examples": [
+    "time.sleep(sleep_time)",
+    "time.sleep(2)  # Simulate a long computation / time waiting for a result",
+    "time.sleep(wait_time)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "types.SimpleNamespace",
+   "kind": "class",
+   "library": "types",
+   "forms": [
+    "types.SimpleNamespace"
+   ],
+   "doc": "A simple attribute-based namespace.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "4.2",
+   "where": [
+    "4.2 Science of Misalignment / 1 Shutdown Resistance"
+   ],
+   "arena_examples": [
+    "mock_tool_call = SimpleNamespace(",
+    "function=SimpleNamespace(name=\"bash\", arguments='{\"cmd\": \"echo hello\"}'),"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "types.MethodType",
+   "kind": "class",
+   "library": "types",
+   "forms": [
+    "types.MethodType"
+   ],
+   "doc": "Create a bound instance method object.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "attn_module.forward = MethodType("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "typing.Callable",
+   "kind": "class",
+   "library": "typing",
+   "forms": [
+    "typing.Callable"
+   ],
+   "doc": "Deprecated alias to collections.abc.Callable. Callable[[int], str] signifies a function that takes a single parameter of type int and returns a str. The subscription syntax must always be used with exactly two values: the argument list and the return type. The argument list must be a list of types, a ParamSpec, Concatenate or ellipsis. The return type must be a single type. There is no syntax to indicate optional or keyword arguments; such function types are rarely used as callback types.",
+   "uses": 36,
+   "written_by_learner": 1,
+   "first_section": "0.1",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd",
+    "1.4.1 Indirect Object Identification / 3 Activation Patching",
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards",
+    "1.4.2 SAE Circuits / 3 Attribution graphs"
+   ],
+   "arena_examples": [
+    "rotation_matrix: Callable[[Float[Tensor, \"\"]], Float[Tensor, \"rows cols\"]],",
+    "raytrace_function: Callable,",
+    "fn: Callable, xy: Float[Tensor, \"2\"], lr=0.001, momentum=0.98, n_iters: int = 100"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "typing.Literal",
+   "kind": "class",
+   "library": "typing",
+   "forms": [
+    "typing.Literal"
+   ],
+   "doc": "Special typing form to define literal types (a.k.a. value types). This form can be used to indicate to type checkers that the corresponding variable or function parameter has a value equivalent to the provided literal (or one of several literals):: def validate_simple(data: Any) -> Literal[True]: # always returns True ... MODE = Literal['r', 'rb', 'w', 'wb'] def open_helper(file: str, mode: MODE) -> str: ... open_helper('/some/path', 'r') # Passes type check open_helper('/other/path', 'typo') # Error in type checke",
+   "uses": 29,
+   "written_by_learner": 2,
+   "first_section": "0.3",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions",
+    "0.3 Optimization & Hyperparameters / 3 Distributed Training",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "3.2 Dataset Generation / 1 Dataset Generation"
+   ],
+   "arena_examples": [
+    "def reduce(tensor, rank, world_size, dst=0, op: Literal[\"sum\", \"mean\"] = \"sum\"):",
+    "def all_reduce(tensor, rank, world_size, op: Literal[\"sum\", \"mean\"] = \"sum\"):",
+    "def ring_all_reduce(tensor: Tensor, rank, world_size, op: Literal[\"sum\", \"mean\"] = \"sum\") -> None:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "typing.Iterable",
+   "kind": "class",
+   "library": "typing",
+   "forms": [
+    "typing.Iterable"
+   ],
+   "doc": "Deprecated alias to collections.abc.Iterable.",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 1 Optimizers",
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "params: Iterable[Tensor],",
+    "def __init__(self, params: Iterable[Parameter], lr: float):"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "typing.Any",
+   "kind": "class",
+   "library": "typing",
+   "forms": [
+    "typing.Any"
+   ],
+   "doc": "Special type indicating an unconstrained type. - Any is assignable to every type. - Any assumed to have all methods and attributes. - All values are assignable to Any. Note that all the above statements are true from the point of view of static type checkers. At runtime, Any cannot be used with instance checks.",
+   "uses": 47,
+   "written_by_learner": 7,
+   "first_section": "0.4",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "4.2 Science of Misalignment / 1 Shutdown Resistance",
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd",
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "kwargs: dict[str, Any]",
+    "def topological_sort(node: Any, get_children: Callable) -> list[Any]:",
+    "result: list[Any] = []  # stores the list of nodes to be returned (in reverse topological order)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "typing.Iterator",
+   "kind": "class",
+   "library": "typing",
+   "forms": [
+    "typing.Iterator"
+   ],
+   "doc": "Deprecated alias to collections.abc.Iterator.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "def modules(self) -> Iterator[\"Module\"]:",
+    "def parameters(self, recurse: bool = True) -> Iterator[Parameter]:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "typing.TypeAlias",
+   "kind": "class",
+   "library": "typing",
+   "forms": [
+    "typing.TypeAlias"
+   ],
+   "doc": "Special form for marking type aliases. TypeAlias can be used to indicate that an assignment should be recognized as a proper type alias definition by type checkers. For example:: Predicate: TypeAlias = Callable[..., bool] It's invalid when used anywhere except as in the example above.",
+   "uses": 9,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "2.1 Intro to RL / 2 Learning",
+    "3.1 Intro to Evals / 1 Intro to API Calls",
+    "3.2 Dataset Generation / 1 Dataset Generation",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "Messages: TypeAlias = list[dict[Literal[\"role\", \"content\"], str]]",
+    "Transcoder: TypeAlias = JumpReLUTranscoder | JumpReLUSkipTranscoder",
+    "Arr: TypeAlias = np.ndarray"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "typing.Optional",
+   "kind": "class",
+   "library": "typing",
+   "forms": [
+    "typing.Optional"
+   ],
+   "doc": "Optional[X] is equivalent to X | None.",
+   "uses": 6,
+   "written_by_learner": 0,
+   "first_section": "2.2.2",
+   "where": [
+    "2.2.2 VPG / 2 Rollouts",
+    "3.5 AI Control / 2 Backdoor Generator",
+    "2.2.2 VPG / 3 Loss",
+    "2.4.2 RLVR / 1 Multi-digit multiplication"
+   ],
+   "arena_examples": [
+    "lr_end: Optional[float] = None",
+    "lr_frac: Optional[float] = None",
+    "def compute_importance_weights(logprobs_taken, tau: RolloutTensors, clip_coef: Optional[float]) -> t.Tensor:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "typing.Type",
+   "kind": "class",
+   "library": "typing",
+   "forms": [
+    "typing.Type"
+   ],
+   "doc": "Deprecated alias to builtins.type. builtins.type or typing.Type can be used to annotate class objects. For example, suppose we have the following classes:: class User: ... # Abstract base for User classes class BasicUser(User): ... class ProUser(User): ... class TeamUser(User): ... And a function that takes a class argument that's a subclass of User and returns an instance of the corresponding class:: def new_user[U](user_class: type[U]) -> U: user = user_class() # (Here we could write the user object to a database",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "3.2",
+   "where": [
+    "3.2 Dataset Generation / 1 Dataset Generation"
+   ],
+   "arena_examples": [
+    "response_format: Type,"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "typing.Union",
+   "kind": "class",
+   "library": "typing",
+   "forms": [
+    "typing.Union"
+   ],
+   "doc": "Union type; Union[X, Y] means either X or Y. On Python 3.10 and higher, the | operator can also be used to denote unions; X | Y means the same thing to the type checker as Union[X, Y]. To define a union, use e.g. Union[int, str]. Details: - The arguments must be types and there must be at least one. - None as an argument is a special case and is replaced by type(None). - Unions of unions are flattened, e.g.:: assert Union[Union[int, str], float] == Union[int, str, float] - Unions of a single argument vanish, e.g.::",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.5",
+   "where": [
+    "3.5 AI Control / 1 Foundations"
+   ],
+   "arena_examples": [
+    "input: Union[str, list[str], list[list[str]]],"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "warnings.filterwarnings",
+   "kind": "function",
+   "library": "warnings",
+   "forms": [
+    "warnings.filterwarnings"
+   ],
+   "doc": "Insert an entry into the list of warnings filters (at the front). 'action' -- one of \"error\", \"ignore\", \"always\", \"default\", \"module\", or \"once\" 'message' -- a regex that the warning message must match 'category' -- a class that the warning must be a subclass of 'module' -- a regex that the module name must match 'lineno' -- an integer line number, 0 matches all warnings 'append' -- if true, append to the list of filters",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "2.2.1",
+   "where": [
+    "2.2.1 DQN / 0 Setup",
+    "2.2.2 VPG / 0 Setup",
+    "2.3 PPO / 0 Setup",
+    "4.3 Interpreting Reasoning: Thought Anchors / 0 Setup"
+   ],
+   "arena_examples": [
+    "warnings.filterwarnings(\"ignore\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "warnings.warn",
+   "kind": "function",
+   "library": "warnings",
+   "forms": [
+    "warnings.warn"
+   ],
+   "doc": "Issue a warning, or maybe ignore it or raise an exception. message Text of the warning message. category The Warning category subclass. Defaults to UserWarning. stacklevel How far up the call stack to make this warning appear. A value of 2 for example attributes the warning to the caller of the code calling warn(). source If supplied, the destroyed object which emitted a ResourceWarning skip_file_prefixes An optional tuple of module filename prefixes indicating frames to skip during stacklevel computations for stac",
+   "uses": 6,
+   "written_by_learner": 3,
+   "first_section": "2.4.2",
+   "where": [
+    "3.5 AI Control / 2 Backdoor Generator",
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards",
+    "3.2 Dataset Generation / 1 Dataset Generation"
+   ],
+   "arena_examples": [
+    "warnings.warn(\"This GPU has no hardware bf16 (it needs Ampere or newer, e.g. not Colab's free T4), so vLLM can't run \"",
+    "warnings.warn(\"vLLM is not installed, so rollouts fall back to the slower `samplers.FastSampler` (~2.5x slower \"",
+    "warnings.warn(f\"Warning: using unexpected model {model!r}\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  }
+ ]
+}

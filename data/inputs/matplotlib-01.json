@@ -1,0 +1,499 @@
+{
+ "shard": "matplotlib-01",
+ "bucket": "matplotlib",
+ "neighbours": [],
+ "entries": [
+  {
+   "id": "matplotlib.pyplot.show",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.show"
+   ],
+   "doc": "Display all open figures.",
+   "uses": 17,
+   "written_by_learner": 2,
+   "first_section": "2.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions",
+    "2.4.2 RLVR / Bonus",
+    "4.3 Interpreting Reasoning: Thought Anchors / 4 Thought Branches: Safety Applications",
+    "2.1 Intro to RL / 3 Multi-Armed Bandit"
+   ],
+   "arena_examples": [
+    "plt.show()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.violinplot",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.violinplot"
+   ],
+   "doc": "Make a violin plot. Make a violin plot for each column of *dataset* or each vector in sequence *dataset*. Each filled area extends to represent the entire data range, with optional lines at the mean, the median, the minimum, the maximum, and user-specified quantiles.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.1",
+   "where": [
+    "2.1 Intro to RL / 3 Multi-Armed Bandit"
+   ],
+   "arena_examples": [
+    "plt.violinplot(bandit_samples, showmeans=True)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.xlabel",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.xlabel"
+   ],
+   "doc": "Set the label for the x-axis.",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "2.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions",
+    "2.1 Intro to RL / 3 Multi-Armed Bandit"
+   ],
+   "arena_examples": [
+    "plt.xlabel(\"Bandit Arm\")",
+    "plt.xlabel(\"Training Step\", fontsize=14)",
+    "plt.xlabel(f\"PC1 ({var_ratio[0]:.1%} variance)\", fontsize=14)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.ylabel",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.ylabel"
+   ],
+   "doc": "Set the label for the y-axis.",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "2.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions",
+    "2.1 Intro to RL / 3 Multi-Armed Bandit",
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "plt.ylabel(\"Reward Distribution\")",
+    "plt.ylabel(\"held-out accuracy\")",
+    "plt.ylabel(f\"{matrix_type} Vector Norm\", fontsize=14)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.subplots",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.subplots"
+   ],
+   "doc": "Create a figure and a set of subplots. This utility wrapper makes it convenient to create common layouts of subplots, including the enclosing figure object, in a single call.",
+   "uses": 14,
+   "written_by_learner": 2,
+   "first_section": "2.4.2",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions",
+    "4.3 Interpreting Reasoning: Thought Anchors / 4 Thought Branches: Safety Applications",
+    "2.4.2 RLVR / Bonus",
+    "2.5 MCTS & AlphaZero / Bonus - Gumbel AlphaZero"
+   ],
+   "arena_examples": [
+    "fig, axes = plt.subplots(1, len(levels), figsize=(6 * len(levels), 4.5), squeeze=False)",
+    "fig, axes = plt.subplots(1, 3, figsize=(15, 4.2), sharey=True)",
+    "fig, ax = plt.subplots(figsize=(7, 4.5))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.bar",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.bar"
+   ],
+   "doc": "Make a bar plot. The bars are positioned at *x* with the given *align*\\ment. Their dimensions are given by *height* and *width*. The vertical baseline is *bottom* (default 0). Many parameters can take either a single value applying to all bars or a sequence of values, one for each bar.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.4.2",
+   "where": [
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "plt.bar_label(plt.bar(x - 0.2, list(before.values()), width=0.4, label=\"base\"), fmt=\"{:.0%}\")",
+    "plt.bar_label(plt.bar(x + 0.2, list(after.values()), width=0.4, label=\"after RLVR\"), fmt=\"{:.0%}\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.bar_label",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.bar_label"
+   ],
+   "doc": "Label a bar plot. Adds labels to bars in the given `.BarContainer`. You may need to adjust the axis limits to fit the labels.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.4.2",
+   "where": [
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "plt.bar_label(plt.bar(x - 0.2, list(before.values()), width=0.4, label=\"base\"), fmt=\"{:.0%}\")",
+    "plt.bar_label(plt.bar(x + 0.2, list(after.values()), width=0.4, label=\"after RLVR\"), fmt=\"{:.0%}\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.legend",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.legend"
+   ],
+   "doc": "Place a legend on the Axes. Call signatures:: legend() legend(handles, labels) legend(handles=handles) legend(labels) The call signatures correspond to the following different ways to use this method: **1. Automatic detection of elements to be shown in the legend** The elements to be added to the legend are automatically determined, when you do not pass in any extra arguments. In this case, the labels are taken from the artist. You can specify them either at artist creation or by calling the .Artist.set_label metho",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "2.4.2",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions",
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "plt.legend()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.xticks",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.xticks"
+   ],
+   "doc": "Get or set the current tick locations and labels of the x-axis. Pass no arguments to return the current values without modifying them.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.4.2",
+   "where": [
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "plt.xticks(x, list(before))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.tight_layout",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.tight_layout"
+   ],
+   "doc": "Adjust the padding between and around subplots. To exclude an artist on the Axes from the bounding box calculation that determines the subplot parameters (i.e. legend, or annotation), set ``a.set_in_layout(False)`` for that artist.",
+   "uses": 12,
+   "written_by_learner": 2,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions",
+    "4.3 Interpreting Reasoning: Thought Anchors / 4 Thought Branches: Safety Applications",
+    "4.3 Interpreting Reasoning: Thought Anchors / 1 CoT Infrastructure & Sentence Taxonomy",
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis"
+   ],
+   "arena_examples": [
+    "plt.tight_layout()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.annotate",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.annotate"
+   ],
+   "doc": "Annotate the point *xy* with text *text*. In the simplest form, the text is placed at *xy*. Optionally, the text can be displayed in another position *xytext*. An arrow pointing from the text to the annotated point *xy* can then be added by defining *arrowprops*.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions"
+   ],
+   "arena_examples": [
+    "plt.annotate("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.axhline",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.axhline"
+   ],
+   "doc": "Add a horizontal line spanning the whole or fraction of the Axes. Note: If you want to set x-limits in data coordinates, use `~.Axes.hlines` instead.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions"
+   ],
+   "arena_examples": [
+    "plt.axhline(y=0, color=\"black\", linestyle=\"--\", alpha=0.3, label=\"Orthogonal\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.colorbar",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.colorbar"
+   ],
+   "doc": "Add a colorbar to a plot.",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions",
+    "4.3 Interpreting Reasoning: Thought Anchors / 1 CoT Infrastructure & Sentence Taxonomy"
+   ],
+   "arena_examples": [
+    "plt.colorbar(scatter1, ax=ax1, label=\"Training Step\")",
+    "plt.colorbar(scatter2, ax=ax2, label=\"Training Step\")",
+    "plt.colorbar(scatter, label=\"Training Step\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.figure",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.figure"
+   ],
+   "doc": "Create a new figure, or activate an existing figure.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions"
+   ],
+   "arena_examples": [
+    "plt.figure(figsize=(10, 6))",
+    "plt.figure(figsize=(10, 8))",
+    "plt.figure(figsize=(12, 6))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.gca",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.gca"
+   ],
+   "doc": "Get the current Axes. If there is currently no Axes on this Figure, a new one is created using `.Figure.add_subplot`. (To test whether there is currently an Axes on a Figure, check whether ``figure.axes`` is empty. To test whether there is currently a Figure on the pyplot figure stack, check whether `.pyplot.get_fignums()` is empty.) Notes -----",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions"
+   ],
+   "arena_examples": [
+    "plt.gca().invert_yaxis()  # So that a rotation shows up as a peak, like in the paper's plots"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.grid",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.grid"
+   ],
+   "doc": "Configure the grid lines.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions"
+   ],
+   "arena_examples": [
+    "plt.grid(True)",
+    "plt.grid(True, alpha=0.3)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.plot",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.plot"
+   ],
+   "doc": "Plot y versus x as lines and/or markers. Call signatures:: plot([x], y, [fmt], *, data=None, **kwargs) plot([x], y, [fmt], [x2], y2, [fmt2], ..., **kwargs) The coordinates of the points or line nodes are given by *x*, *y*. The optional parameter *fmt* is a convenient way for defining basic formatting like color, marker and linestyle. It's a shortcut string notation described in the *Notes* section below. >>> plot(x, y) # plot x and y using default line style and color >>> plot(x, y, 'bo') # plot x and y using blue ",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions"
+   ],
+   "arena_examples": [
+    "plt.plot(steps, norms, marker=\"o\", label=f\"{matrix_type} Vector Norm\")",
+    "plt.plot(steps, cos_sims, marker=\"o\", label=f\"k={k}\", alpha=0.7)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.scatter",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.scatter"
+   ],
+   "doc": "A scatter plot of *y* vs. *x* with varying marker size and/or color.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions"
+   ],
+   "arena_examples": [
+    "scatter = plt.scatter(pca_result[:, 0], pca_result[:, 1], c=steps, cmap=\"viridis\", s=50)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.title",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.title"
+   ],
+   "doc": "Set a title for the Axes. Set one of the three available Axes titles. The available titles are positioned above the Axes in the center, flush with the left edge, and flush with the right edge.",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions",
+    "4.3 Interpreting Reasoning: Thought Anchors / 1 CoT Infrastructure & Sentence Taxonomy",
+    "4.4 LLM Psychology & Persona Vectors / 1 Mapping Persona Space"
+   ],
+   "arena_examples": [
+    "plt.title(f\"LoRA {matrix_type} Vector Norms Across Training\", fontsize=16)",
+    "plt.title(f\"{matrix_type} PCA of Vector Across Training Steps\", fontsize=16)",
+    "plt.title(f\"{matrix_type} Vector Local Cosine Similarity\", fontsize=16)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "matplotlib.pyplot.suptitle",
+   "kind": "function",
+   "library": "matplotlib",
+   "forms": [
+    "matplotlib.pyplot.suptitle"
+   ],
+   "doc": "Add a centered super title to the figure.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.5",
+   "where": [
+    "4.5 Investigator Agents / 3 Petri Deep Dive - Source Level"
+   ],
+   "arena_examples": [
+    "plt.suptitle(\"CoT Ablation: Does Reasoning Detail Affect Investigation Quality?\", fontsize=12)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  }
+ ]
+}

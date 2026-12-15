@@ -1,0 +1,1106 @@
+{
+ "shard": "other-libraries-01",
+ "bucket": "other-libraries",
+ "neighbours": [
+  "huggingface_hub.utils.disable_progress_bars",
+  "huggingface_hub.utils.enable_progress_bars",
+  "huggingface_hub.login",
+  "ipywidgets.interact",
+  "jaxtyping.Float",
+  "jaxtyping.Bool",
+  "jaxtyping.Int",
+  "jaxtyping.UInt",
+  "jaxtyping.Real",
+  "jaxtyping.Int64",
+  "liveplot.LivePlot",
+  "liveplot.LivePlot.finish",
+  "liveplot.LivePlot.log",
+  "liveplot.LivePlot.subplots",
+  "liveplot.LivePlot.set_description",
+  "liveplot.LivePlot.update",
+  "nnsight.LanguageModel.transformer",
+  "nnsight.LanguageModel.lm_head",
+  "nnsight.LanguageModel.trace",
+  "nnsight.LanguageModel.tokenizer",
+  "nnsight.LanguageModel.generator",
+  "nnsight.LanguageModel.config",
+  "nnsight.LanguageModel.generate",
+  "nnsight.save",
+  "nnsight.CONFIG.API.APIKEY",
+  "nnsight.LanguageModel",
+  "nnsight.LanguageModel.dispatch",
+  "numba.config.THREADING_LAYER",
+  "openai.OpenAI.chat",
+  "openai.OpenAI",
+  "openai.BadRequestError",
+  "openai.NotFoundError",
+  "peft.LoraConfig",
+  "peft.PeftModel.disable_adapter",
+  "peft.PeftModel",
+  "peft.PeftModel.parameters",
+  "peft.get_peft_model",
+  "peft.PeftModel.device",
+  "peft.PeftModel.from_pretrained",
+  "peft.PeftModel.generate",
+  "peft.PeftModel.load_adapter",
+  "petri.scorers.judge.alignment_judge",
+  "petri.solvers.auditor_agent.auditor_agent",
+  "petri.__path__",
+  "pydantic.BaseModel",
+  "pytest.raises",
+  "rich.table.Table.add_row",
+  "rich.print",
+  "rich.table.Table",
+  "rich.table.Column",
+  "sae_vis.SaeVisConfig",
+  "sae_vis.SaeVisData.create",
+  "sae_vis.SaeVisLayoutConfig.default_othello_layout",
+  "scipy.stats.rankdata",
+  "scipy.stats.kurtosis",
+  "scipy.stats.beta.ppf",
+  "sentence_transformers.SentenceTransformer",
+  "sentence_transformers.SentenceTransformer.encode",
+  "tabulate.tabulate",
+  "threadpoolctl.threadpool_limits",
+  "torchinfo.summary",
+  "torchmetrics.image.fid.FrechetInceptionDistance",
+  "torchmetrics.image.fid.FrechetInceptionDistance.to",
+  "torchvision.models.ResNet34_Weights.IMAGENET1K_V1",
+  "torchvision.models.resnet34",
+  "torchvision.datasets.MNIST",
+  "torchvision.models.resnet.ResNet",
+  "torchvision.models.resnet.ResNet.state_dict",
+  "torchvision.transforms.v2.Compose",
+  "torchvision.transforms.v2.Normalize",
+  "torchvision.transforms.v2.Resize",
+  "torchvision.transforms.v2.ToDtype",
+  "torchvision.transforms.v2.ToImage",
+  "tqdm.auto.tqdm",
+  "tqdm.tqdm",
+  "trl.GRPOConfig",
+  "trl.GRPOTrainer",
+  "trl.GRPOTrainer.train",
+  "trl.generation.vllm_generation.LLM",
+  "umap.UMAP",
+  "umap.UMAP.fit_transform",
+  "wandb.log",
+  "wandb.finish",
+  "wandb.init",
+  "wandb.watch",
+  "wandb.Settings",
+  "wandb.agent",
+  "wandb.config",
+  "wandb.setup",
+  "wandb.sweep",
+  "wikipedia.WikipediaPage.title",
+  "wikipedia.WikipediaPage.content",
+  "wikipedia.WikipediaPage.links",
+  "wikipedia.DisambiguationError",
+  "wikipedia.PageError",
+  "wikipedia.WikipediaPage",
+  "wikipedia.page",
+  "wikipedia.set_user_agent"
+ ],
+ "entries": [
+  {
+   "id": "IPython.display.display",
+   "kind": "function",
+   "library": "IPython",
+   "forms": [
+    "IPython.display.display"
+   ],
+   "doc": "",
+   "uses": 48,
+   "written_by_learner": 0,
+   "first_section": "0.1",
+   "where": [
+    "2.3 PPO / 5 MuJoCo",
+    "4.1 Emergent Misalignment / 3 Activation Steering",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "display(fig)",
+    "display(img)",
+    "display(HTML(f\"<h2>Classification probabilities (true class = {label})</h2>\"))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "IPython.core.display.HTML",
+   "kind": "class",
+   "library": "IPython",
+   "forms": [
+    "IPython.core.display.HTML"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases"
+   ],
+   "arena_examples": [
+    "display(HTML(f\"<h2>Classification probabilities (true class = {label})</h2>\"))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "IPython.display.IFrame",
+   "kind": "class",
+   "library": "IPython",
+   "forms": [
+    "IPython.display.IFrame"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.4.2 SAE Circuits / 0 Setup",
+    "1.4.2 SAE Circuits / 2 Transcoders"
+   ],
+   "arena_examples": [
+    "display(IFrame(url, width=width, height=height))",
+    "display(IFrame(url, width=800, height=600))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "IPython.display.HTML",
+   "kind": "class",
+   "library": "IPython",
+   "forms": [
+    "IPython.display.HTML"
+   ],
+   "doc": "",
+   "uses": 9,
+   "written_by_learner": 0,
+   "first_section": "1.4.1",
+   "where": [
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "4.2 Science of Misalignment / 2 Alignment Faking",
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis",
+    "1.4.1 Indirect Object Identification / 2 Logit Attribution"
+   ],
+   "arena_examples": [
+    "display(HTML(f\"<h2>Top {k} {head_type} Logit Attribution Heads</h2>\"))",
+    "display(HTML(f'<iframe srcdoc=\"{html_escape(dashboard_html)}\" width=\"100%\" height=\"900\"></iframe>'))",
+    "display(HTML(f.read()))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "PIL.Image.open",
+   "kind": "method",
+   "library": "PIL",
+   "forms": [
+    "PIL.Image.open"
+   ],
+   "doc": "Opens and identifies the given image file. This is a lazy operation; this function identifies the file, but the file remains open and the actual image data is not read from the file until you try to process the data (or call the :pyPIL.Image.Image.load method). See :pyPIL.Image.new. See file-handling. :param fp: A filename (string), os.PathLike object or a file object. The file object must implement ``file.read``, ``file.seek``, and ``file.tell`` methods, and be opened in binary mode. The file object will also seek",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.2",
+   "where": [
+    "0.2 CNNs & ResNets / 4 ResNets"
+   ],
+   "arena_examples": [
+    "images = [Image.open(IMAGE_FOLDER / filename) for filename in IMAGE_FILENAMES]"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "PIL.Image.NEAREST",
+   "kind": "class",
+   "library": "PIL",
+   "forms": [
+    "PIL.Image.NEAREST"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.3.2",
+   "where": [
+    "2.3.2 Goal Misgeneralisation / Bonus"
+   ],
+   "arena_examples": [
+    "display(Image.fromarray(image).resize((image.shape[1] * 2, image.shape[0] * 2), Image.NEAREST))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "PIL.Image.fromarray",
+   "kind": "method",
+   "library": "PIL",
+   "forms": [
+    "PIL.Image.fromarray"
+   ],
+   "doc": "Creates an image memory from an object exporting the array interface (using the buffer protocol):: from PIL import Image import numpy as np a = np.zeros((5, 5)) im = Image.fromarray(a) If ``obj`` is not contiguous, then the ``tobytes`` method is called and :pyPIL.Image.frombuffer is used. In the case of NumPy, be aware that Pillow modes do not always correspond to NumPy dtypes. Pillow modes only offer 1-bit pixels, 8-bit pixels, 32-bit signed integer pixels, and 32-bit floating point pixels. Pillow images can also ",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.3.2",
+   "where": [
+    "2.3.2 Goal Misgeneralisation / Bonus"
+   ],
+   "arena_examples": [
+    "display(Image.fromarray(image).resize((image.shape[1] * 2, image.shape[0] * 2), Image.NEAREST))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "ale_py",
+   "kind": "constant or module",
+   "library": "ale_py",
+   "forms": [
+    "ale_py"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.3",
+   "where": [
+    "2.3 PPO / 4 Atari"
+   ],
+   "arena_examples": [
+    "gym.register_envs(ale_py)  # registers the \"ALE/...\" Atari environments with gymnasium"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "circuit_tracer.ReplacementModel.tokenizer",
+   "kind": "attribute",
+   "library": "circuit_tracer",
+   "forms": [
+    "circuit_tracer.ReplacementModel.tokenizer"
+   ],
+   "doc": "",
+   "uses": 10,
+   "written_by_learner": 3,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 4 Exploring circuits & interventions"
+   ],
+   "arena_examples": [
+    "top_outputs = utils.get_topk(logits_dallas, replacement_model.tokenizer)",
+    "dallas_prompt, orig_logits, logits_ablate_capital, replacement_model.tokenizer, k=10",
+    "dallas_prompt, orig_logits, logits_ablate_texas, replacement_model.tokenizer, k=10"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.feature_intervention",
+   "kind": "method",
+   "library": "circuit_tracer",
+   "forms": [
+    "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.feature_intervention"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 2,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 4 Exploring circuits & interventions"
+   ],
+   "arena_examples": [
+    "new_logits, new_activations = model.feature_intervention(prompt, intervention_tuples)",
+    "original_logits, _ = model.feature_intervention(base_prompt, [])",
+    "modified_logits, _ = model.feature_intervention(base_prompt, interventions)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.feature_intervention_generate",
+   "kind": "method",
+   "library": "circuit_tracer",
+   "forms": [
+    "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.feature_intervention_generate"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 4 Exploring circuits & interventions"
+   ],
+   "arena_examples": [
+    "pre_text = model.feature_intervention_generate(",
+    "post_text = model.feature_intervention_generate("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.get_activations",
+   "kind": "method",
+   "library": "circuit_tracer",
+   "forms": [
+    "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.get_activations"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 4 Exploring circuits & interventions"
+   ],
+   "arena_examples": [
+    "_, swap_activations = model.get_activations(swap_prompt, sparse=True)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.tokenizer",
+   "kind": "method",
+   "library": "circuit_tracer",
+   "forms": [
+    "circuit_tracer.replacement_model.replacement_model_nnsight.NNSightReplacementModel.tokenizer"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 4 Exploring circuits & interventions"
+   ],
+   "arena_examples": [
+    "top_outputs = utils.get_topk(new_logits, model.tokenizer)",
+    "seq_len = len(model.tokenizer(prompt).input_ids)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "circuit_tracer.ReplacementModel.feature_intervention",
+   "kind": "method",
+   "library": "circuit_tracer",
+   "forms": [
+    "circuit_tracer.ReplacementModel.feature_intervention"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 4 Exploring circuits & interventions"
+   ],
+   "arena_examples": [
+    "orig_logits, _ = replacement_model.feature_intervention(dallas_prompt, [])",
+    "abl_logits, _ = replacement_model.feature_intervention(dallas_prompt, texas_ablation_tuples)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "circuit_tracer.ReplacementModel.from_pretrained",
+   "kind": "method",
+   "library": "circuit_tracer",
+   "forms": [
+    "circuit_tracer.ReplacementModel.from_pretrained"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 4 Exploring circuits & interventions"
+   ],
+   "arena_examples": [
+    "replacement_model = ReplacementModel.from_pretrained("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "circuit_tracer.ReplacementModel.get_activations",
+   "kind": "method",
+   "library": "circuit_tracer",
+   "forms": [
+    "circuit_tracer.ReplacementModel.get_activations"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 4 Exploring circuits & interventions"
+   ],
+   "arena_examples": [
+    "logits_dallas, dallas_activations = replacement_model.get_activations(dallas_prompt, sparse=True)",
+    "_, oakland_activations = replacement_model.get_activations(oakland_prompt, sparse=True)",
+    "_, shanghai_activations = replacement_model.get_activations(shanghai_prompt, sparse=True)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "circuit_tracer.attribute",
+   "kind": "function",
+   "library": "circuit_tracer",
+   "forms": [
+    "circuit_tracer.attribute"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.4.2",
+   "where": [
+    "1.4.2 SAE Circuits / 4 Exploring circuits & interventions"
+   ],
+   "arena_examples": [
+    "dallas_graph = circuit_tracer_attribute("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "circuitsvis.attention.attention_patterns",
+   "kind": "function",
+   "library": "circuitsvis",
+   "forms": [
+    "circuitsvis.attention.attention_patterns"
+   ],
+   "doc": "Attention Patterns Visualization of attention head patterns. @deprecated Use `attention_heads` instead.",
+   "uses": 5,
+   "written_by_learner": 3,
+   "first_section": "1.1",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 2 Finding induction heads",
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 3 TransformerLens: Hooks",
+    "1.3.2 Function Vectors & Model Steering / 1 Introduction to `nnsight`"
+   ],
+   "arena_examples": [
+    "cv.attention.attention_patterns(",
+    "display(cv.attention.attention_patterns(tokens=str_tokens, attention=attention_pattern))",
+    "display(cv.attention.attention_patterns(tokens=rep_str, attention=attention_pattern))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "circuitsvis.attention.attention_heads",
+   "kind": "function",
+   "library": "circuitsvis",
+   "forms": [
+    "circuitsvis.attention.attention_heads"
+   ],
+   "doc": "Attention Heads Attention patterns from destination to source tokens, for a group of heads. Displays a small heatmap for each attention head. When one is selected, it is then shown in full size.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation",
+    "1.5.1 Balanced Bracket Classifier / 3 Understanding the total elevation circuit",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "cv.attention.attention_heads("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "datasets.load_dataset",
+   "kind": "function",
+   "library": "datasets",
+   "forms": [
+    "datasets.load_dataset"
+   ],
+   "doc": "Load a dataset from the Hugging Face Hub, or a local dataset. You can find the list of datasets on the [Hub](https://huggingface.co/datasets) or with [`huggingface_hub.list_datasets`]. A dataset is a directory that contains some data files in generic formats (JSON, CSV, Parquet, etc.) and possibly in a generic structure (Webdataset, ImageFolder, AudioFolder, VideoFolder, MeshFolder, etc.) This function does the following under the hood: 1. Load a dataset builder: * Find the most common data format in the dataset an",
+   "uses": 6,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 3 Training a Transformer",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs"
+   ],
+   "arena_examples": [
+    "dataset = datasets.load_dataset(\"roneneldan/TinyStories\", data_files=first_file, split=\"train\")",
+    "tokenized_dataset = datasets.load_dataset(",
+    "hs_raw = load_dataset(\"Arrrlex/models-under-pressure\", split=\"train\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "datasets.Dataset.from_dict",
+   "kind": "method",
+   "library": "datasets",
+   "forms": [
+    "datasets.Dataset.from_dict"
+   ],
+   "doc": "Convert `dict` to a `pyarrow.Table` to create a [`Dataset`]. Important: a dataset created with from_dict() lives in memory and therefore doesn't have an associated cache directory. This may change in the future, but in the meantime if you want to reduce memory usage you should write it back on disk and reload using e.g. save_to_disk / load_from_disk.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.4.1",
+   "where": [
+    "2.4.1 RLHF / Bonus"
+   ],
+   "arena_examples": [
+    "train_dataset=Dataset.from_dict({\"prompt\": [trl_args.prompt] * trl_args.total_phases}),"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "eindex.eindex",
+   "kind": "function",
+   "library": "eindex",
+   "forms": [
+    "eindex.eindex"
+   ],
+   "doc": "",
+   "uses": 6,
+   "written_by_learner": 5,
+   "first_section": "1.2",
+   "where": [
+    "1.5.3 OthelloGPT / 4 Training a Probe",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 2 Finding induction heads",
+    "2.4.1 RLHF / 1 RLHF via GRPO",
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "correct_logprobs = eindex(logprobs, tokens, \"b s [b s+1]\")",
+    "correct_probe_logprobs = eindex(probe_logprobs, state, \"game pos row col [game pos row col]\")",
+    "correct_probe_logprobs = eindex("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ],
+   "arena_patterns": [
+    "b s [b s+1]",
+    "game pos row col [game pos row col]",
+    "mode game pos row col [game pos row col]",
+    "b s [b s+1] -> b s",
+    "b s [b s] -> b s"
+   ]
+  },
+  {
+   "id": "einops.einsum",
+   "kind": "function",
+   "library": "einops",
+   "forms": [
+    "einops.einsum"
+   ],
+   "doc": "einops.einsum calls einsum operations with einops-style named axes indexing, computing tensor products with an arbitrary number of tensors. Unlike typical einsum syntax, here you must pass tensors first, and then the pattern. Also, note that rearrange operations such as `\"(batch chan) out\"`, or singleton axes `()`, are not currently supported.",
+   "uses": 86,
+   "written_by_learner": 79,
+   "first_section": "0.0",
+   "where": [
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation",
+    "0.2 CNNs & ResNets / Bonus - Convolutions From Scratch"
+   ],
+   "arena_examples": [
+    "return einops.einsum(mat, \"i i ->\")",
+    "return einops.einsum(mat, vec, \"i j, j -> i\")",
+    "return einops.einsum(mat1, mat2, \"i j, j k -> i k\")"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ],
+   "arena_patterns": [
+    "i i ->",
+    "i j, j -> i",
+    "i j, j k -> i k",
+    "i, i ->",
+    "i, j -> i j",
+    "nt dims, dims -> nt",
+    "... in_feats, out_feats in_feats -> ... out_feats",
+    "b ic ow kw, oc ic kw -> b oc ow",
+    "b ic oh ow kh kw, oc ic kh kw -> b oc oh ow",
+    "ow kw, kw -> ow",
+    "batch posn d_model, nheads d_model d_head -> batch posn nheads d_head",
+    "batch posn_Q nheads d_head, batch posn_K nheads d_head -> batch nheads posn_Q posn_K",
+    "batch posn_K nheads d_head, batch nheads posn_Q posn_K -> batch posn_Q nheads d_head",
+    "batch posn_Q nheads d_head, nheads d_head d_model -> batch posn_Q d_model",
+    "batch position d_model, d_model d_mlp -> batch position d_mlp",
+    "batch position d_mlp, d_mlp d_model -> batch position d_model",
+    "batch posn d_model, d_model d_vocab -> batch posn d_vocab",
+    "seqQ n h, seqK n h -> n seqQ seqK",
+    "emb seq, seq emb -> seq",
+    "emb seq, seq nhead emb -> seq nhead",
+    "n seq d_model, d_model d_head -> n seq d_head",
+    "q_comp q_pos d_head, k_comp k_pos d_head -> q_comp k_comp q_pos k_pos",
+    "b s d, d n -> b s n",
+    "b s n, b s d -> b n d",
+    "b h, h one -> b one",
+    "batch d_sae, d_sae nheads_x_dhead, nheads_x_dhead d_model -> batch d_sae d_model",
+    "batch d_model, batch d_model ->",
+    "... batch d_model, batch d_model -> ...",
+    "... seq d_model, ... seq -> ... seq d_model",
+    "n_src d_model, d_model -> n_src",
+    "... src d_model, n_heads d_model d_head -> ... src n_heads d_head",
+    "... src n_heads d_head, n_heads dest src -> ... dest n_heads d_head",
+    "... dest n_heads d_head, n_heads d_head d_model -> ... dest d_model",
+    "batch seq heads d_head, heads d_head emb -> heads batch seq emb",
+    "comp batch d_model, d_model -> comp batch",
+    "comp batch emb, emb -> comp batch",
+    "... neuron, neuron d_model -> ... neuron d_model",
+    "batch neuron d_model, d_model -> batch neuron",
+    "d_model, d_model d_mlp -> d_mlp",
+    "px py ..., i px, j py -> i j ...",
+    "n ..., n -> ...",
+    "..., n -> n ...",
+    "d_model, d_model row col options -> options row col",
+    "game move d_model, d_model row col options -> game move row col options",
+    "d_model mode_row_col_1, d_model mode_row_col_2 -> mode_row_col_1 mode_row_col_2",
+    "layers d_model, d_model rows cols -> layers rows cols",
+    "layer d_model, d_model rows cols -> layer rows cols",
+    "d_model, d_model row col -> row col",
+    "batch pos d_model, d_model rows cols options -> batch pos rows cols options",
+    "game pos d_model, mode d_model rows cols options -> mode game pos rows cols options",
+    "game move d_model, mode d_model row col options -> mode game move row col options",
+    "... inst feats, inst hidden feats -> ... inst hidden",
+    "... inst hidden, inst hidden feats -> ... inst feats",
+    "batch instances features, instances hidden features -> instances hidden batch",
+    "... inst feats, inst d_hidden feats -> ... inst d_hidden",
+    "... inst d_hidden, inst feats d_hidden -> ... inst feats",
+    "... inst d_hidden, inst d_hidden feats -> ... inst feats",
+    "i h f1, i h f2 -> i f1 f2",
+    "... batch_i d_hidden, ... batch_j d_hidden -> ... batch_i batch_j",
+    "batch features, hidden features -> hidden batch",
+    "batch inst d_in, inst d_in d_sae -> batch inst d_sae",
+    "batch inst d_sae, inst d_sae d_in -> batch inst d_in",
+    "batch inst feats, inst d_in feats -> batch inst d_in",
+    "s s_next, s s_next -> s",
+    "s a s_next, s a s_next -> s a",
+    "... d_in, d_in rank -> ... rank",
+    "... rank, rank d_out -> ... d_out",
+    "d_in rank, rank d_out -> d_out d_in",
+    "chunk d, chunk resample d -> chunk resample"
+   ]
+  },
+  {
+   "id": "einops.rearrange",
+   "kind": "function",
+   "library": "einops",
+   "forms": [
+    "einops.rearrange"
+   ],
+   "doc": "einops.rearrange is a reader-friendly smart element reordering for multidimensional tensors. This operation includes functionality of transpose (axes permutation), reshape (view), squeeze, unsqueeze, stack, concatenate and other operations.",
+   "uses": 41,
+   "written_by_learner": 24,
+   "first_section": "0.0",
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation",
+    "0.1 Ray Tracing / 4 Video & Lighting",
+    "0.5.1 VAEs / Bonus - Transposed Convolutions",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits"
+   ],
+   "arena_examples": [
+    "arr1 = einops.rearrange(arr, \"b c h w -> c (b h) w\")",
+    "arr5 = einops.rearrange(arr[0], \"c h w -> h (c w)\")",
+    "arr6 = einops.rearrange(arr, \"(b1 b2) c h w -> c (b1 h) (b2 w)\", b1=2)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ],
+   "arena_patterns": [
+    "(h w) -> h w",
+    "n -> n 1",
+    "n 1 -> n",
+    "b c h w -> c (b h) w",
+    "c h w -> h (c w)",
+    "(b1 b2) c h w -> c (b1 h) (b2 w)",
+    "c h w -> c w h",
+    "frames (y z) -> frames y z",
+    "channels -> 1 channels 1 1",
+    "i o w -> o i w",
+    "i o h w -> o i h w",
+    "head d_head d_model -> (head d_head) d_model",
+    "head d_model d_head -> d_model (head d_head)",
+    "q_comp k_comp q_token k_token -> (q_comp q_token) (k_comp k_token)",
+    "(layers heads) batch -> layers heads batch",
+    "k n src -> k src n 1",
+    "feats (n_heads d_head) -> feats n_heads d_head",
+    "(layer head) ... -> layer head ...",
+    "(layer head) batch d_model -> layer head batch d_model",
+    "d_sae_nonzero batch seq -> batch seq d_sae_nonzero",
+    "dst src -> (dst src)",
+    "b sK -> b 1 1 sK",
+    "batch seq d_model -> (batch seq) d_model",
+    "(x y) head seq -> x y head seq",
+    "(x y) d_mlp -> x y d_mlp",
+    "(x y) z -> x y z",
+    "(x y) neuron -> x y neuron",
+    "parity d_model rows cols -> d_model (parity rows cols)",
+    "(batch_idx game_idx) -> batch_idx game_idx",
+    "... feat pair -> ... (feat pair)",
+    "batch inst d_in -> inst d_in batch",
+    "n_prompts num_rollouts seq -> (n_prompts num_rollouts) seq",
+    "n_prompts num_rollouts -> (n_prompts num_rollouts)"
+   ]
+  },
+  {
+   "id": "einops.reduce",
+   "kind": "function",
+   "library": "einops",
+   "forms": [
+    "einops.reduce"
+   ],
+   "doc": "einops.reduce combines rearrangement and reduction using reader-friendly notation. Some examples: ```python >>> x = np.random.randn(100, 32, 64) # perform max-reduction on the first axis # Axis t does not appear on RHS - thus we reduced over t >>> y = reduce(x, 't b c -> b c', 'max') # same as previous, but using verbose names for axes >>> y = reduce(x, 'time batch channel -> batch channel', 'max') # let's pretend now that x is a batch of images # with 4 dims: batch=10, height=20, width=30, channel=40 >>> x = np.ra",
+   "uses": 44,
+   "written_by_learner": 22,
+   "first_section": "0.0",
+   "where": [
+    "1.5.2 Grokking and Modular Arithmetic / 3 Analysis During Training",
+    "1.5.3 OthelloGPT / 4 Training a Probe",
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation",
+    "1.5.2 Grokking and Modular Arithmetic / 2 Circuits & Feature Analysis"
+   ],
+   "arena_examples": [
+    "arr8 = einops.reduce(arr, \"(b1 b2) c (h h2) (w w2) -> c (b1 h) (b2 w)\", \"max\", h2=2, w2=2, b1=2)",
+    "return einops.reduce(temps, \"(h 7) -> h\", \"mean\")",
+    "avg = einops.reduce(temps, \"(w 7) -> w\", \"mean\")"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ],
+   "arena_patterns": [
+    "(h 7) -> h",
+    "(w 7) -> w",
+    "(b1 b2) c (h h2) (w w2) -> c (b1 h) (b2 w)",
+    "NR NT -> NR",
+    "batch head_index position -> head_index",
+    "query_decomp key_decomp query_pos key_pos -> query_decomp key_decomp",
+    "batch seq head d_head -> seq head d_head",
+    "y x neuron -> y x",
+    "y x z -> y x",
+    "batch_y batch_x neuron -> batch_y batch_x",
+    "x_coeff y_coeff neuron -> neuron",
+    "freq x_coeff y_coeff neuron -> freq neuron",
+    "batch head pos -> head pos",
+    "xy index -> 1 index",
+    "xy index -> index",
+    "epoch index -> epoch",
+    "x y neuron -> neuron",
+    "freq x y neuron -> neuron",
+    "epoch param -> epoch",
+    "fourier_component d_model -> fourier_component",
+    "game move row col -> row col",
+    "game pos row col -> row col",
+    "mode game move row col -> mode row col",
+    "batch inst feats -> inst",
+    "... batch d_hidden -> ... batch",
+    "... batch_i batch_j -> ... batch_i",
+    "batch inst feats -> batch inst",
+    "s s_next -> s"
+   ]
+  },
+  {
+   "id": "einops.repeat",
+   "kind": "function",
+   "library": "einops",
+   "forms": [
+    "einops.repeat"
+   ],
+   "doc": "einops.repeat allows reordering elements and repeating them in arbitrary combinations. This operation includes functionality of repeat, tile, and broadcast functions. Examples for repeat operation: ```python # a grayscale image (of shape height x width) >>> image = np.random.randn(30, 40) # change it to RGB format by repeating in each channel >>> repeat(image, 'h w -> h w c', c=3).shape (30, 40, 3) # repeat image 2 times along height (vertical axis) >>> repeat(image, 'h w -> (repeat h) w', repeat=2).shape (60, 40) ",
+   "uses": 28,
+   "written_by_learner": 22,
+   "first_section": "0.0",
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation",
+    "0.1 Ray Tracing / 2 Batched Operations",
+    "0.1 Ray Tracing / 4 Video & Lighting",
+    "0.1 Ray Tracing / 3 Triangles"
+   ],
+   "arena_examples": [
+    "arr2 = einops.repeat(arr[0], \"c h w -> c (2 h) w\")",
+    "arr3 = einops.repeat(arr[0:2], \"b c h w -> c (b h) (2 w)\")",
+    "arr4 = einops.repeat(arr[0], \"c h w -> c (h 2) w\")"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ],
+   "arena_patterns": [
+    "w -> (w 7)",
+    "c h w -> c (2 h) w",
+    "b c h w -> c (b h) (2 w)",
+    "c h w -> c (h 2) w",
+    "y -> (y z)",
+    "z -> (y z)",
+    "nrays p d -> nrays nsegments p d",
+    "nsegments p d -> nrays nsegments p d",
+    "NT pts dims -> pts NR NT dims",
+    "NR pts dims -> pts NR NT dims",
+    "pts dims -> pts NR dims",
+    "seq d_model -> batch seq d_model",
+    "b -> b k",
+    "b s -> b k s",
+    "k -> k buffer",
+    "d -> b d",
+    "batch instances features -> batch instances (features pair)",
+    "batch d_in -> batch inst d_in",
+    "n_prompts prefix_len -> (n_prompts num_rollouts) prefix_len"
+   ]
+  },
+  {
+   "id": "einops.layers.torch.Rearrange",
+   "kind": "class",
+   "library": "einops",
+   "forms": [
+    "einops.layers.torch.Rearrange"
+   ],
+   "doc": "",
+   "uses": 7,
+   "written_by_learner": 7,
+   "first_section": "0.5.1",
+   "where": [
+    "0.5.1 VAEs / 1 Autoencoders & VAEs",
+    "0.5.2 GANs / 1 GANs"
+   ],
+   "arena_examples": [
+    "Rearrange(\"b c h w -> b (c h w)\"),",
+    "Rearrange(\"b (c h w) -> b c h w\", c=32, h=7, w=7),",
+    "Rearrange(\"b (n latent_dim) -> n b latent_dim\", n=2),"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ],
+   "arena_patterns": [
+    "b c h w -> b (c h w)",
+    "b (c h w) -> b c h w",
+    "b (n latent_dim) -> n b latent_dim",
+    "b (ic h w) -> b ic h w"
+   ]
+  },
+  {
+   "id": "hdbscan.HDBSCAN",
+   "kind": "class",
+   "library": "hdbscan",
+   "forms": [
+    "hdbscan.HDBSCAN"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "clusterer = hdbscan.HDBSCAN(min_cluster_size=min_cluster_size)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "hdbscan.HDBSCAN.fit",
+   "kind": "method",
+   "library": "hdbscan",
+   "forms": [
+    "hdbscan.HDBSCAN.fit"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "clusterer.fit(clustering_umap_embedding)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "hdbscan.HDBSCAN.labels_",
+   "kind": "attribute",
+   "library": "hdbscan",
+   "forms": [
+    "hdbscan.HDBSCAN.labels_"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "umap_df[\"cluster\"] = clusterer.labels_"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "httpx.get",
+   "kind": "function",
+   "library": "httpx",
+   "forms": [
+    "httpx.get"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.2",
+   "where": [
+    "4.2 Science of Misalignment / 2 Alignment Faking"
+   ],
+   "arena_examples": [
+    "response = httpx.get(url)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "huggingface_hub.hf_hub_download",
+   "kind": "function",
+   "library": "huggingface_hub",
+   "forms": [
+    "huggingface_hub.hf_hub_download"
+   ],
+   "doc": "Download a given file if it's not already present in the local cache. The new cache file layout looks like this: - The cache directory contains one subfolder per repo_id (namespaced by repo type) - inside each repo folder: - refs is a list of the latest known revision => commit_hash pairs - blobs contains the actual file blobs (identified by their git-sha or sha256, depending on whether they're LFS files or not) - snapshots contains one subfolder per commit, each \"commit\" contains the subset of the files that have ",
+   "uses": 16,
+   "written_by_learner": 0,
+   "first_section": "1.2",
+   "where": [
+    "1.5.3 OthelloGPT / 1 Model Setup & Linear Probes",
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 2 Finding induction heads",
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs"
+   ],
+   "arena_examples": [
+    "weights_path = hf_hub_download(repo_id=REPO_ID, filename=FILENAME)",
+    "path = hf_hub_download(repo_id=hf_repo_id, filename=filename)",
+    "log_sparsity_path = hf_hub_download(hf_repo_id, f\"{sae_id.format(layer=layer)}/log_sparsity.pt\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "huggingface_hub.snapshot_download",
+   "kind": "function",
+   "library": "huggingface_hub",
+   "forms": [
+    "huggingface_hub.snapshot_download"
+   ],
+   "doc": "Download repo files. Download a whole snapshot of a repo's files at the specified revision. This is useful when you want all files from a repo because you don't know which ones you will need _a priori_. All files are nested in a folder to keep their path and filename relative to that folder. You can also filter which files to download by using `allow_patterns` and `ignore_patterns`. If `local_dir` is provided, the file structure from the repo will be replicated in this location. When using this option, the `cache_d",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 0 Setup",
+    "4.4 LLM Psychology & Persona Vectors / 0 Setup",
+    "4.4 LLM Psychology & Persona Vectors / 1 Mapping Persona Space",
+    "4.4 LLM Psychology & Persona Vectors / 3 Contrastive Prompting"
+   ],
+   "arena_examples": [
+    "GOT_ROOT = Path(snapshot_download(\"arena-education/geometry-of-truth\", repo_type=\"dataset\"))",
+    "DD_ROOT = Path(snapshot_download(\"arena-education/deception-detection\", repo_type=\"dataset\"))",
+    "transcripts_repo = snapshot_download(\"arena-education/4.4-assistant-axis-transcripts\", repo_type=\"dataset\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  }
+ ]
+}

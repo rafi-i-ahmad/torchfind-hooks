@@ -1,0 +1,1055 @@
+{
+ "shard": "transformer-lens-01",
+ "bucket": "transformer-lens",
+ "neighbours": [
+  "transformer_lens.ActivationCache.model",
+  "transformer_lens.ActivationCache.remove_batch_dim",
+  "transformer_lens.config.TransformerBridgeConfig",
+  "transformer_lens.config.TransformerBridgeConfig.tokenizer_name",
+  "transformer_lens.model_bridge.TransformerBridge.W_pos",
+  "transformer_lens.model_bridge.TransformerBridge.boot_native",
+  "transformer_lens.utilities.tl_checkpoint_conversion.convert_tl_checkpoint",
+  "transformer_lens.hook_points.HookPoint.ctx",
+  "transformer_lens.HookedRootModule.name",
+  "transformer_lens.utilities.test_prompt",
+  "transformer_lens.hook_points.HookPoint.name",
+  "transformer_lens.model_bridge.TransformerBridge.add_hook",
+  "transformer_lens.model_bridge.TransformerBridge.hooks",
+  "transformer_lens.model_bridge.generalized_components.NormalizationBridge",
+  "transformer_lens.ActivationCache.apply_ln_to_stack",
+  "transformer_lens.model_bridge.generalized_components.EmbeddingBridge",
+  "transformer_lens.model_bridge.generalized_components.MLPBridge",
+  "transformer_lens.model_bridge.generalized_components.UnembeddingBridge",
+  "transformer_lens.ActivationCache.accumulated_resid",
+  "transformer_lens.ActivationCache.decompose_resid",
+  "transformer_lens.ActivationCache.stack_head_results",
+  "transformer_lens.model_bridge.TransformerBridge.tokens_to_residual_directions",
+  "transformer_lens.patching.get_act_patch_attn_head_all_pos_every",
+  "transformer_lens.patching.get_act_patch_attn_head_out_all_pos",
+  "transformer_lens.patching.get_act_patch_block_every",
+  "transformer_lens.patching.get_act_patch_resid_pre",
+  "transformer_lens.model_bridge.TransformerBridge.hook_dict",
+  "transformer_lens.model_bridge.TransformerBridge.W_in",
+  "transformer_lens.model_bridge.TransformerBridge.W_out",
+  "transformer_lens.model_bridge.TransformerBridge.add_perma_hook",
+  "transformer_lens.model_bridge.TransformerBridge.b_O",
+  "transformer_lens.config.TransformerBridgeConfig.d_head",
+  "transformer_lens.config.TransformerBridgeConfig.d_mlp",
+  "transformer_lens.config.TransformerBridgeConfig.d_vocab",
+  "transformer_lens.config.TransformerBridgeConfig.n_heads",
+  "transformer_lens.config.TransformerBridgeConfig.d_model",
+  "transformer_lens.utilities.download_file_from_hf"
+ ],
+ "entries": [
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.cfg",
+   "kind": "attribute",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.cfg"
+   ],
+   "doc": "",
+   "uses": 64,
+   "written_by_learner": 43,
+   "first_section": "1.1",
+   "where": [
+    "1.4.1 Indirect Object Identification / 5 Full Replication: Minimal Circuits and more",
+    "1.4.1 Indirect Object Identification / 3 Activation Patching",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 3 TransformerLens: Hooks",
+    "1.4.1 Indirect Object Identification / 4 Path Patching"
+   ],
+   "arena_examples": [
+    "print(reference_gpt2.cfg)",
+    "d_vocab=reference_gpt2.cfg.d_vocab,",
+    "rep_tokens_half = t.randint(0, model.cfg.d_vocab, (batch_size, seq_len), dtype=t.int64)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.run_with_cache",
+   "kind": "method",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.run_with_cache"
+   ],
+   "doc": "Run the model and cache activations. Returns ``(output, cache)``. ``stop_at_layer`` raises StopAtLayerException to stop early; on an architecture with no ``blocks`` stack it raises ``NotImplementedError``, as forward does. ``start_at_layer`` treats ``input`` as the residual entering block ``k`` (see forward); blocks below ``k`` are excluded from the cache to match HookedTransformer. ``pos_slice`` slices each cached activation along its position dimension (dim 1 for resid/per-head/token-id activations; the query pos",
+   "uses": 34,
+   "written_by_learner": 12,
+   "first_section": "1.1",
+   "where": [
+    "1.4.1 Indirect Object Identification / 4 Path Patching",
+    "1.4.1 Indirect Object Identification / Bonus / exploring anomalies",
+    "1.5.2 Grokking and Modular Arithmetic / 3 Analysis During Training",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 2 Finding induction heads"
+   ],
+   "arena_examples": [
+    "logits, cache = reference_gpt2.run_with_cache(tokens)",
+    "gpt2_logits, gpt2_cache = gpt2_small.run_with_cache(gpt2_tokens, remove_batch_dim=True)",
+    "logits, cache = model.run_with_cache(text, remove_batch_dim=True)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.blocks",
+   "kind": "attribute",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.blocks"
+   ],
+   "doc": "",
+   "uses": 12,
+   "written_by_learner": 6,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation",
+    "1.4.1 Indirect Object Identification / 5 Full Replication: Minimal Circuits and more",
+    "1.4.2 SAE Circuits / 2 Transcoders",
+    "1.5.1 Balanced Bracket Classifier / 3 Understanding the total elevation circuit"
+   ],
+   "arena_examples": [
+    "tests.load_gpt2_test(Attention, reference_gpt2.blocks[0].attn, reference_gpt2.blocks[0].ln1(cache[\"resid_pre\", 0]))",
+    "tests.load_gpt2_test(MLP, reference_gpt2.blocks[0].mlp, reference_gpt2.blocks[0].ln2(cache[\"resid_mid\", 0]))",
+    "tests.load_gpt2_test(TransformerBlock, reference_gpt2.blocks[0], cache[\"resid_pre\", 0])"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.ln_final",
+   "kind": "method",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.ln_final"
+   ],
+   "doc": "",
+   "uses": 7,
+   "written_by_learner": 3,
+   "first_section": "1.1",
+   "where": [
+    "1.5.1 Balanced Bracket Classifier / 2 Moving backwards",
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation",
+    "1.4.1 Indirect Object Identification / 4 Path Patching",
+    "1.4.1 Indirect Object Identification / 5 Full Replication: Minimal Circuits and more"
+   ],
+   "arena_examples": [
+    "tests.load_gpt2_test(LayerNorm, reference_gpt2.ln_final, cache[\"resid_post\", 11])",
+    "tests.load_gpt2_test(Unembed, reference_gpt2.unembed, reference_gpt2.ln_final(cache[\"resid_post\", 11]))",
+    "patched_logits = model.unembed(model.ln_final(patched_cache[resid_post_hook_name]))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.to_str_tokens",
+   "kind": "method",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.to_str_tokens"
+   ],
+   "doc": "Map text or tokens to a list of tokens as strings. See the class-level \"Tokenization notes\" for full ``prepend_bos`` semantics. **Pass ``prepend_bos=False`` whenever you're tokenizing only part of a prompt.** When ``input`` is already a tensor or array, ``prepend_bos`` and ``padding_side`` are ignored.",
+   "uses": 20,
+   "written_by_learner": 2,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 1 Understanding Inputs & Outputs of a Transformer",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 1 TransformerLens: Introduction",
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 2 Finding induction heads"
+   ],
+   "arena_examples": [
+    "print(reference_gpt2.to_str_tokens(\"Ralph\"))",
+    "print(reference_gpt2.to_str_tokens(\" Ralph\"))",
+    "print(reference_gpt2.to_str_tokens(\" ralph\"))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.to_tokens",
+   "kind": "method",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.to_tokens"
+   ],
+   "doc": "Converts a string to a tensor of tokens. See the class-level \"Tokenization notes\" for full ``prepend_bos`` semantics, the ``default_prepend_bos`` / ``tokenizer_prepends_bos`` interaction, and the whitespace- sensitivity gotcha. **Pass ``prepend_bos=False`` whenever you're tokenizing only part of a prompt.**",
+   "uses": 9,
+   "written_by_learner": 2,
+   "first_section": "1.1",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 1 TransformerLens: Introduction",
+    "1.4.1 Indirect Object Identification / 1 Model & Task Setup",
+    "1.1 Transformers from scratch / 1 Understanding Inputs & Outputs of a Transformer",
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation"
+   ],
+   "arena_examples": [
+    "tokens = reference_gpt2.to_tokens(reference_text).to(device)",
+    "test_tokens = reference_gpt2.to_tokens(test_string).to(device)",
+    "print(gpt2_small.to_tokens(\"gpt2\"))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.unembed",
+   "kind": "method",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.unembed"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 2,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation",
+    "1.4.1 Indirect Object Identification / 4 Path Patching",
+    "1.4.1 Indirect Object Identification / 5 Full Replication: Minimal Circuits and more"
+   ],
+   "arena_examples": [
+    "tests.load_gpt2_test(Unembed, reference_gpt2.unembed, reference_gpt2.ln_final(cache[\"resid_post\", 11]))",
+    "patched_logits = model.unembed(model.ln_final(patched_cache[resid_post_hook_name]))",
+    "unembed: UnembeddingBridge = model.unembed"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.embed",
+   "kind": "attribute",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.embed"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation",
+    "1.4.1 Indirect Object Identification / 5 Full Replication: Minimal Circuits and more"
+   ],
+   "arena_examples": [
+    "tests.load_gpt2_test(Embed, reference_gpt2.embed, tokens)",
+    "embed: EmbeddingBridge = model.embed"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.utilities.gelu_new",
+   "kind": "function",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.utilities.gelu_new"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation"
+   ],
+   "arena_examples": [
+    "post = gelu_new(pre)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.boot_transformers",
+   "kind": "method",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.boot_transformers"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 1 Understanding Inputs & Outputs of a Transformer",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 1 TransformerLens: Introduction",
+    "1.4.1 Indirect Object Identification / 1 Model & Task Setup"
+   ],
+   "arena_examples": [
+    "reference_gpt2 = TransformerBridge.boot_transformers(\"gpt2\", device=device)",
+    "gpt2_small: TransformerBridge = TransformerBridge.boot_transformers(\"gpt2\", device=device)",
+    "model = TransformerBridge.boot_transformers(\"gpt2\", device=device)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.enable_compatibility_mode",
+   "kind": "method",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.enable_compatibility_mode"
+   ],
+   "doc": "Apply HookedTransformer-equivalent weight processing and legacy hook compatibility. Defaults match HookedTransformer's load-time processing (fold_ln + weight centering) — required for analyses that reason in HookedTransformer's post-processed coordinate system: logit lens, direct logit attribution, residual-stream norms. Also enables legacy hook/component name aliases. Hook semantic parity (issue #1317): ``hook_q_input``, ``hook_k_input``, ``hook_v_input``, ``hook_attn_in``, and ``hook_mlp_in`` fire on the pre-norm",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 3 Training & Evaluating SAEs",
+    "1.1 Transformers from scratch / 1 Understanding Inputs & Outputs of a Transformer",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 1 TransformerLens: Introduction",
+    "1.4.1 Indirect Object Identification / 1 Model & Task Setup"
+   ],
+   "arena_examples": [
+    "reference_gpt2.enable_compatibility_mode(no_processing=True)  # raw GPT-2 weights; processing options covered later",
+    "gpt2_small.enable_compatibility_mode()",
+    "attn_model.enable_compatibility_mode(center_writing_weights=False, center_unembed=False)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.generate",
+   "kind": "method",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.generate"
+   ],
+   "doc": "Sample tokens from the model. Sample tokens from the model until the model outputs eos_token or max_new_tokens is reached. This implementation is based on HookedTransformer.generate() to ensure consistent behavior.",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer"
+   ],
+   "arena_examples": [
+    "best_beams = best_beams.generate(k=num_beams, no_repeat_ngram_size=no_repeat_ngram_size)",
+    "new_beams = beams.generate(k=3, no_repeat_ngram_size=1)",
+    "new_beams = new_beams.generate(k=1)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.get_params",
+   "kind": "method",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.get_params"
+   ],
+   "doc": "Access to model parameters in the format expected by SVDInterpreter. For missing weights, returns zero tensors of appropriate shape instead of raising exceptions. This ensures compatibility across different model architectures.",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation",
+    "1.5.2 Grokking and Modular Arithmetic / 3 Analysis During Training",
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer"
+   ],
+   "arena_examples": [
+    "for name, param in reference_gpt2.get_params().items():",
+    "demo_gpt2.load_state_dict(reference_gpt2.get_params())",
+    "model.load_state_dict(reference_gpt2.get_params())  # TL-style names (see `demo_gpt2` above)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.pos_embed",
+   "kind": "attribute",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.pos_embed"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation"
+   ],
+   "arena_examples": [
+    "tests.load_gpt2_test(PosEmbed, reference_gpt2.pos_embed, tokens)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.to_string",
+   "kind": "method",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.to_string"
+   ],
+   "doc": "Convert tokens to string(s).",
+   "uses": 8,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 1 Understanding Inputs & Outputs of a Transformer",
+    "1.4.1 Indirect Object Identification / 3 Activation Patching",
+    "1.4.1 Indirect Object Identification / 4 Path Patching",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 1 TransformerLens: Introduction"
+   ],
+   "arena_examples": [
+    "next_char = reference_gpt2.to_string(next_token)",
+    "print(f\"Sequence so far: {reference_gpt2.to_string(gen_tokens)[0]!r}\")",
+    "print(gpt2_small.to_string([50256, 70, 457, 17]))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.tokenizer",
+   "kind": "attribute",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.tokenizer"
+   ],
+   "doc": "Set tokenizer and re-run wiring (d_vocab, BOS/EOS detection, padding). On initial assignment (during __init__), the boot path has already called configure_tokenizer, so we skip calling it again. However, we still infer d_vocab if it wasn't set from the model config (d_vocab == -1). On reassignment, we re-run configure_tokenizer and update d_vocab to keep cfg in sync with the new tokenizer.",
+   "uses": 10,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 3 Training a Transformer",
+    "1.1 Transformers from scratch / 1 Understanding Inputs & Outputs of a Transformer",
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation",
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer"
+   ],
+   "arena_examples": [
+    "sorted_vocab = sorted(list(reference_gpt2.tokenizer.vocab.items()), key=lambda n: n[1])",
+    "most_likely_next_tokens = reference_gpt2.tokenizer.batch_decode(logits.argmax(dim=-1)[0].unsqueeze(-1))",
+    "test_string += reference_gpt2.tokenizer.decode(demo_logits[-1, -1].argmax())"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformer_lens.utilities.tokenize_and_concatenate",
+   "kind": "function",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.utilities.tokenize_and_concatenate"
+   ],
+   "doc": "Tokenize each document, join with token-level EOS between docs, and reshape into ``(batch, sequence_length)`` rows. Useful for training language models on a large text corpus without per-doc truncation or padding. Absolute-position-embedding models also benefit by avoiding early-token bias (e.g. news articles starting with \"CNN\").",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 3 Training a Transformer"
+   ],
+   "arena_examples": [
+    "tokenized_dataset = tokenize_and_concatenate("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformer_lens.utilities.get_act_name",
+   "kind": "function",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.utilities.get_act_name"
+   ],
+   "doc": "Helper function to convert shorthand to an activation name. Pretty hacky, intended to be useful for short feedback loop hacking stuff together, more so than writing good, readable code. But it is deterministic! Returns a name corresponding to an activation point in a TransformerLens model.",
+   "uses": 38,
+   "written_by_learner": 26,
+   "first_section": "1.2",
+   "where": [
+    "1.5.1 Balanced Bracket Classifier / 3 Understanding the total elevation circuit",
+    "1.4.1 Indirect Object Identification / 3 Activation Patching",
+    "1.5.1 Balanced Bracket Classifier / 2 Moving backwards",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "utils.get_act_name(\"pattern\", induction_head_layer),",
+    "ablated_logits = model.run_with_hooks(tokens, fwd_hooks=[(utils.get_act_name(\"z\", layer), temp_hook_fn)])",
+    "(utils.get_act_name(\"v\", 0), ablation_hook),"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.W_U",
+   "kind": "class",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.W_U"
+   ],
+   "doc": "Unembedding matrix (d_model, d_vocab). Maps residual stream to logits.",
+   "uses": 20,
+   "written_by_learner": 12,
+   "first_section": "1.2",
+   "where": [
+    "1.5.3 OthelloGPT / 3 Neuron Interpretability: A Deep Dive",
+    "1.5.3 OthelloGPT / 2 Looking for modular circuits",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 3 TransformerLens: Hooks",
+    "1.4.1 Indirect Object Identification / 5 Full Replication: Minimal Circuits and more"
+   ],
+   "arena_examples": [
+    "logit_attr = logit_attribution(embed, l1_results, l2_results, model.W_U, tokens[0])",
+    "logit_attr = logit_attribution(embed, l1_results, l2_results, model.W_U, tokens.squeeze())",
+    "logit_attr = logit_attribution(embed, l1_results, l2_results, model.W_U, rep_tokens.squeeze())"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.hook_points.HookPoint.layer",
+   "kind": "method",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.hook_points.HookPoint.layer"
+   ],
+   "doc": "",
+   "uses": 19,
+   "written_by_learner": 9,
+   "first_section": "1.2",
+   "where": [
+    "1.5.3 OthelloGPT / 4 Training a Probe",
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 3 TransformerLens: Hooks",
+    "1.4.1 Indirect Object Identification / 4 Path Patching"
+   ],
+   "arena_examples": [
+    "induction_score_store[hook.layer(), :] = induction_score",
+    "print(\"Layer: \", hook.layer())",
+    "if head_to_patch[0] == hook.layer():"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.W_O",
+   "kind": "class",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.W_O"
+   ],
+   "doc": "Stack the attn output weights across all layers.",
+   "uses": 12,
+   "written_by_learner": 9,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits",
+    "1.4.1 Indirect Object Identification / 5 Full Replication: Minimal Circuits and more",
+    "1.5.1 Balanced Bracket Classifier / 3 Understanding the total elevation circuit",
+    "1.4.2 SAE Circuits / Bonus"
+   ],
+   "arena_examples": [
+    "W_O = model.W_O[layer, head_index]",
+    "W_O_both = einops.rearrange(model.W_O[1, [4, 10]], \"head d_head d_model -> (head d_head) d_model\")",
+    "W_O = model.W_O[0, prev_token_head_index]"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.reset_hooks",
+   "kind": "method",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.reset_hooks"
+   ],
+   "doc": "Remove hooks from every hook point; mirrors ``HookedRootModule.reset_hooks``. The hook registry is canonical and complete (every component's HookPoint is registered), so a single pass covers the whole model.",
+   "uses": 24,
+   "written_by_learner": 9,
+   "first_section": "1.2",
+   "where": [
+    "1.4.1 Indirect Object Identification / 5 Full Replication: Minimal Circuits and more",
+    "1.4.1 Indirect Object Identification / 4 Path Patching",
+    "1.4.1 Indirect Object Identification / Bonus / exploring anomalies",
+    "1.4.1 Indirect Object Identification / 3 Activation Patching"
+   ],
+   "arena_examples": [
+    "model.reset_hooks()",
+    "model.reset_hooks(including_permanent=True)",
+    "self.model.reset_hooks(including_permanent=False)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.run_with_hooks",
+   "kind": "method",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.run_with_hooks"
+   ],
+   "doc": "Run the model with specified forward and backward hooks. ``stop_at_layer`` raises StopAtLayerException to stop early (KV cache cleaned up on stop). ``start_at_layer`` treats ``input`` as the residual entering block ``k`` (see forward); hooks on blocks below ``k`` are skipped to match HookedTransformer. ``remove_batch_dim`` squeezes/unsqueezes the leading dim around each hook callback whenever that tensor's leading dim is 1 — a per-tensor rule, so broadcast activations such as rotary ``hook_cos``/``hook_sin`` lose t",
+   "uses": 16,
+   "written_by_learner": 9,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 3 TransformerLens: Hooks",
+    "1.4.1 Indirect Object Identification / 3 Activation Patching",
+    "1.4.1 Indirect Object Identification / Bonus / exploring anomalies",
+    "1.5.1 Balanced Bracket Classifier / 3 Understanding the total elevation circuit"
+   ],
+   "arena_examples": [
+    "model.run_with_hooks(",
+    "gpt2_small.run_with_hooks(",
+    "ablated_logits = model.run_with_hooks(tokens, fwd_hooks=[(utils.get_act_name(\"z\", layer), temp_hook_fn)])"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.hook_points.HookPoint",
+   "kind": "class",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.hook_points.HookPoint"
+   ],
+   "doc": "A helper class to access intermediate activations in a PyTorch model (inspired by Garcon). HookPoint is a dummy module that acts as an identity function by default. By wrapping any intermediate activation in a HookPoint, it provides a convenient way to add PyTorch hooks.",
+   "uses": 30,
+   "written_by_learner": 7,
+   "first_section": "1.2",
+   "where": [
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 3 TransformerLens: Hooks",
+    "1.4.1 Indirect Object Identification / 3 Activation Patching",
+    "1.5.1 Balanced Bracket Classifier / 3 Understanding the total elevation circuit"
+   ],
+   "arena_examples": [
+    "def induction_score_hook(pattern: Float[Tensor, \"batch head_index dest_pos source_pos\"], hook: HookPoint):",
+    "hook: HookPoint,",
+    "def hook_fn_store_value(activations: Tensor, hook: HookPoint):"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.W_V",
+   "kind": "class",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.W_V"
+   ],
+   "doc": "Stack the value weights across all layers.",
+   "uses": 10,
+   "written_by_learner": 7,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits",
+    "1.5.1 Balanced Bracket Classifier / 3 Understanding the total elevation circuit",
+    "1.4.1 Indirect Object Identification / 5 Full Replication: Minimal Circuits and more",
+    "1.4.2 SAE Circuits / Bonus"
+   ],
+   "arena_examples": [
+    "W_V = model.W_V[layer, head_index]",
+    "W_V_both = einops.rearrange(model.W_V[1, [4, 10]], \"head d_model d_head -> d_model (head d_head)\")",
+    "W_V = model.W_V[0, prev_token_head_index]"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.FactoredMatrix",
+   "kind": "class",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.FactoredMatrix"
+   ],
+   "doc": "Factored Matrix. Utilities for representing a matrix as a product of two matrices, and for efficient calculation of eigenvalues, norm and SVD.",
+   "uses": 11,
+   "written_by_learner": 5,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits"
+   ],
+   "arena_examples": [
+    "OV_circuit = FactoredMatrix(W_V, W_O)",
+    "def top_1_acc(full_OV_circuit: FactoredMatrix, batch_size: int = 1000) -> float:",
+    "W_OV_eff = W_E @ FactoredMatrix(W_V_both, W_O_both) @ W_U"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge",
+   "kind": "class",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge"
+   ],
+   "doc": "Torch-backed bridge: HF, vLLM-via-torch, anything that wraps an ``nn.Module``. Provides a standardized interface to access components of a transformer model, regardless of the underlying architecture. It uses an architecture adapter to map between the TransformerLens and HuggingFace model structures. Stateless reparametrization is unsupported ------------------------------------------ ``torch.func.functional_call`` (and ``torch.nn.utils.stateless``) fails to restore parameters through this tree: each replaced compo",
+   "uses": 58,
+   "written_by_learner": 5,
+   "first_section": "1.2",
+   "where": [
+    "1.4.1 Indirect Object Identification / 5 Full Replication: Minimal Circuits and more",
+    "1.5.1 Balanced Bracket Classifier / 3 Understanding the total elevation circuit",
+    "1.5.2 Grokking and Modular Arithmetic / 3 Analysis During Training",
+    "1.5.1 Balanced Bracket Classifier / 2 Moving backwards"
+   ],
+   "arena_examples": [
+    "gpt2_small: TransformerBridge = TransformerBridge.boot_transformers(\"gpt2\", device=device)",
+    "model: TransformerBridge, seq_len: int, batch_size: int = 1",
+    "model: TransformerBridge,"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.W_E",
+   "kind": "class",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.W_E"
+   ],
+   "doc": "Token embedding matrix (d_vocab, d_model).",
+   "uses": 8,
+   "written_by_learner": 5,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits",
+    "1.5.2 Grokking and Modular Arithmetic / 1 Periodicity & Fourier basis",
+    "1.5.2 Grokking and Modular Arithmetic / 3 Analysis During Training",
+    "1.4.2 SAE Circuits / 2 Transcoders"
+   ],
+   "arena_examples": [
+    "W_E = model.W_E",
+    "W_E = model.W_E.clone()[:, None, :]  # shape [batch=d_vocab, seq_len=1, d_model]",
+    "return model.W_E[idx]"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.FactoredMatrix.A",
+   "kind": "class",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.FactoredMatrix.A"
+   ],
+   "doc": "",
+   "uses": 4,
+   "written_by_learner": 4,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits"
+   ],
+   "arena_examples": [
+    "W_As.A.reshape(-1, 1, *W_As.A.shape[-2:]),",
+    "W_Bs.A.reshape(1, -1, *W_Bs.A.shape[-2:]),"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.FactoredMatrix.B",
+   "kind": "class",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.FactoredMatrix.B"
+   ],
+   "doc": "",
+   "uses": 4,
+   "written_by_learner": 4,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits"
+   ],
+   "arena_examples": [
+    "W_As.B.reshape(-1, 1, *W_As.B.shape[-2:]),",
+    "W_Bs.B.reshape(1, -1, *W_Bs.B.shape[-2:]),"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.utilities.to_numpy",
+   "kind": "function",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.utilities.to_numpy"
+   ],
+   "doc": "Helper function to convert a tensor to a numpy array. Also works on lists, tuples, and numpy arrays.",
+   "uses": 28,
+   "written_by_learner": 4,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits",
+    "1.5.3 OthelloGPT / 1 Model Setup & Linear Probes",
+    "1.4.2 SAE Circuits / latents alive in one but not both: 8</pre>",
+    "1.5.2 Grokking and Modular Arithmetic / 2 Circuits & Feature Analysis"
+   ],
+   "arena_examples": [
+    "utils.to_numpy(pos_by_pos_pattern[:200, :200]),",
+    "utils.to_numpy(decomposed_input.pow(2).sum([-1])),",
+    "utils.to_numpy(t.tril(decomposed_scores_from_pair)),"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.FactoredMatrix.norm",
+   "kind": "method",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.FactoredMatrix.norm"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits"
+   ],
+   "arena_examples": [
+    "return W_ABs.norm() / (W_As.norm() * W_Bs.norm())"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.FactoredMatrix.shape",
+   "kind": "attribute",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.FactoredMatrix.shape"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits"
+   ],
+   "arena_examples": [
+    "for indices in t.split(t.arange(full_OV_circuit.shape[0], device=device), batch_size):",
+    "return total / full_OV_circuit.shape[0]"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.W_K",
+   "kind": "class",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.W_K"
+   ],
+   "doc": "Stack the key weights across all layers.",
+   "uses": 6,
+   "written_by_learner": 2,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits",
+    "1.5.2 Grokking and Modular Arithmetic / 1 Periodicity & Fourier basis"
+   ],
+   "arena_examples": [
+    "W_QK = model.W_Q[layer, head_index] @ model.W_K[layer, head_index].T",
+    "W_K = model.W_K[1, ind_head_index]",
+    "W_QK = model.W_Q @ model.W_K.transpose(-1, -2)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.model_bridge.TransformerBridge.W_Q",
+   "kind": "class",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.model_bridge.TransformerBridge.W_Q"
+   ],
+   "doc": "Stack the query weights across all layers.",
+   "uses": 6,
+   "written_by_learner": 2,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits",
+    "1.5.2 Grokking and Modular Arithmetic / 1 Periodicity & Fourier basis"
+   ],
+   "arena_examples": [
+    "W_QK = model.W_Q[layer, head_index] @ model.W_K[layer, head_index].T",
+    "W_Q = model.W_Q[1, ind_head_index]",
+    "W_QK = model.W_Q @ model.W_K.transpose(-1, -2)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.ActivationCache",
+   "kind": "class",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.ActivationCache"
+   ],
+   "doc": "Activation Cache. The ActivationCache is at the core of Transformer Lens. It is a wrapper that stores all important activations from a forward pass of the model, and provides a variety of helper functions to investigate them. Getting Started: When reading these docs for the first time, we recommend reading the main ActivationCache class first, including the examples, and then skimming the available methods. You can then refer back to these docs depending on what you need to do.",
+   "uses": 44,
+   "written_by_learner": 1,
+   "first_section": "1.2",
+   "where": [
+    "1.4.1 Indirect Object Identification / 3 Activation Patching",
+    "1.4.1 Indirect Object Identification / 4 Path Patching",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 2 Finding induction heads",
+    "1.4.2 SAE Circuits / 3 Attribution graphs"
+   ],
+   "arena_examples": [
+    "def current_attn_detector(cache: ActivationCache) -> list[str]:",
+    "def prev_attn_detector(cache: ActivationCache) -> list[str]:",
+    "def first_attn_detector(cache: ActivationCache) -> list[str]:"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.FactoredMatrix.AB",
+   "kind": "class",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.FactoredMatrix.AB"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits"
+   ],
+   "arena_examples": [
+    "full_OV_circuit_sample = full_OV_circuit[indices, indices].AB",
+    "AB_slice = full_OV_circuit[indices].AB"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "transformer_lens.ActivationCache.compute_head_results",
+   "kind": "method",
+   "library": "transformer_lens",
+   "forms": [
+    "transformer_lens.ActivationCache.compute_head_results"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 2 Finding induction heads",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 3 TransformerLens: Hooks",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 4 Reverse-engineering induction circuits"
+   ],
+   "arena_examples": [
+    "rep_cache.compute_head_results()",
+    "cache.compute_head_results()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  }
+ ]
+}

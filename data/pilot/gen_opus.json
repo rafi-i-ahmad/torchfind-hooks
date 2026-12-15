@@ -1,0 +1,1937 @@
+{
+ "entries": [
+  {
+   "id": "torch.Tensor.shape",
+   "hooks": [
+    {
+     "text": "get the dimensions of a tensor as a tuple",
+     "type": "intent",
+     "example": "x.shape"
+    },
+    {
+     "text": "how many rows and columns does my tensor have",
+     "type": "intent"
+    },
+    {
+     "text": "attribute giving tensor dimensions without calling a function",
+     "type": "contrast",
+     "example": "rows, cols = x.shape"
+    },
+    {
+     "text": "check the length of a specific axis by indexing",
+     "type": "code_idiom",
+     "example": "x.shape[1]"
+    },
+    {
+     "text": "unpack the dimension sizes into variables",
+     "type": "code_idiom",
+     "example": "b, c, h, w = x.shape"
+    },
+    {
+     "text": "assert index is smaller than number of columns",
+     "type": "curriculum_use",
+     "example": "assert true_classes.max() < scores.shape[1]"
+    },
+    {
+     "text": "print tensor dimensions to debug a broadcasting error",
+     "type": "intent"
+    }
+   ],
+   "confusable_with": [
+    "torch.Tensor.size",
+    "torch.Tensor.ndim",
+    "torch.numel",
+    "torch.Tensor.dim"
+   ]
+  },
+  {
+   "id": "einops.repeat",
+   "hooks": [
+    {
+     "text": "copy an image twice stacked vertically",
+     "type": "intent",
+     "example": "einops.repeat(img, \"c h w -> c (2 h) w\")"
+    },
+    {
+     "text": "add a new axis and duplicate the tensor along it",
+     "type": "intent",
+     "example": "einops.repeat(x, \"h w -> b h w\", b=8)"
+    },
+    {
+     "text": "repeat each element several times in place",
+     "type": "intent",
+     "example": "einops.repeat(x, \"w -> (w 7)\")"
+    },
+    {
+     "text": "tile a whole image side by side horizontally",
+     "type": "intent",
+     "example": "einops.repeat(img, \"c h w -> c h (2 w)\")"
+    },
+    {
+     "text": "upsample an image by duplicating each pixel",
+     "type": "intent",
+     "example": "einops.repeat(img, \"h w -> (h 2) (w 2)\")"
+    },
+    {
+     "text": "broadcast a vector to a batch using a named pattern",
+     "type": "intent",
+     "example": "einops.repeat(v, \"d -> b d\", b=32)"
+    },
+    {
+     "text": "build a grid by repeating y values for every z",
+     "type": "curriculum_use",
+     "example": "einops.repeat(ys, \"y -> (y z)\", z=nz)"
+    },
+    {
+     "text": "np.tile and np.broadcast_to with named axes",
+     "type": "other_library"
+    },
+    {
+     "text": "like rearrange but output can have new axes with sizes",
+     "type": "contrast",
+     "example": "einops.repeat(x, \"h w -> h w c\", c=3)"
+    },
+    {
+     "text": "difference between (2 h) and (h 2) when duplicating rows",
+     "type": "code_idiom",
+     "example": "einops.repeat(img, \"c h w -> c (h 2) w\")"
+    }
+   ],
+   "confusable_with": [
+    "torch.Tensor.repeat",
+    "torch.Tensor.expand",
+    "torch.tile",
+    "torch.repeat_interleave",
+    "einops.rearrange"
+   ]
+  },
+  {
+   "id": "torch.Tensor",
+   "hooks": [
+    {
+     "text": "type hint for a pytorch array argument",
+     "type": "intent",
+     "example": "def f(x: Tensor) -> Tensor:"
+    },
+    {
+     "text": "the main multidimensional array class in pytorch",
+     "type": "intent"
+    },
+    {
+     "text": "check whether an object is a pytorch array",
+     "type": "code_idiom",
+     "example": "isinstance(x, torch.Tensor)"
+    },
+    {
+     "text": "annotate a function that returns a torch array",
+     "type": "curriculum_use",
+     "example": "def rearrange_1() -> Tensor:"
+    },
+    {
+     "text": "pytorch counterpart of np.ndarray",
+     "type": "other_library"
+    },
+    {
+     "text": "class to import for tensor type annotations",
+     "type": "contrast",
+     "example": "from torch import Tensor"
+    }
+   ],
+   "confusable_with": [
+    "torch.tensor",
+    "jaxtyping.Float",
+    "numpy.ndarray"
+   ]
+  },
+  {
+   "id": "jaxtyping.Float",
+   "hooks": [
+    {
+     "text": "type hint a tensor with its shape as named dims",
+     "type": "intent",
+     "example": "x: Float[Tensor, \"batch dim\"]"
+    },
+    {
+     "text": "annotate dtype and shape of a floating point tensor",
+     "type": "intent"
+    },
+    {
+     "text": "document expected dimensions in a function signature",
+     "type": "intent",
+     "example": "def f(rays: Float[Tensor, \"nrays 2 3\"]) -> Float[Tensor, \"nrays\"]:"
+    },
+    {
+     "text": "shape annotation string like points dims",
+     "type": "curriculum_use",
+     "example": "segment: Float[Tensor, \"points dims\"]"
+    },
+    {
+     "text": "type hint for a tensor of floating point values only",
+     "type": "contrast"
+    },
+    {
+     "text": "square bracket tensor annotation with a shape string",
+     "type": "code_idiom",
+     "example": "Float[Tensor, \"NR 3\"]"
+    },
+    {
+     "text": "runtime shape checking with typeguard or beartype",
+     "type": "intent"
+    }
+   ],
+   "confusable_with": [
+    "jaxtyping.Int",
+    "jaxtyping.Bool",
+    "torch.Tensor",
+    "torch.float32"
+   ]
+  },
+  {
+   "id": "einops.rearrange",
+   "hooks": [
+    {
+     "text": "reshape a flat vector into a matrix with named axes",
+     "type": "intent",
+     "example": "einops.rearrange(t.arange(6), \"(h w) -> h w\", h=3)"
+    },
+    {
+     "text": "transpose or permute axes using a readable pattern",
+     "type": "intent",
+     "example": "einops.rearrange(x, \"b c h w -> b h w c\")"
+    },
+    {
+     "text": "stack a batch of images vertically into one image",
+     "type": "curriculum_use",
+     "example": "einops.rearrange(arr, \"b c h w -> c (b h) w\")"
+    },
+    {
+     "text": "put colour channels side by side horizontally",
+     "type": "curriculum_use",
+     "example": "einops.rearrange(arr[0], \"c h w -> h (c w)\")"
+    },
+    {
+     "text": "arrange a batch of images into a 2 by 3 grid",
+     "type": "curriculum_use",
+     "example": "einops.rearrange(arr, \"(b1 b2) c h w -> c (b1 h) (b2 w)\", b1=2)"
+    },
+    {
+     "text": "add a size one axis to make a column vector",
+     "type": "intent",
+     "example": "einops.rearrange(x, \"n -> n 1\")"
+    },
+    {
+     "text": "drop a size one axis",
+     "type": "intent",
+     "example": "einops.rearrange(x, \"n 1 -> n\")"
+    },
+    {
+     "text": "split heads out of the hidden dimension",
+     "type": "intent",
+     "example": "einops.rearrange(x, \"b s (h d) -> b s h d\", h=8)"
+    },
+    {
+     "text": "flatten all but the batch dimension",
+     "type": "intent",
+     "example": "einops.rearrange(x, \"b c h w -> b (c h w)\")"
+    },
+    {
+     "text": "reshape and permute in one call without reducing or copying data",
+     "type": "contrast"
+    },
+    {
+     "text": "view plus permute replacement with string pattern",
+     "type": "other_library"
+    }
+   ],
+   "confusable_with": [
+    "einops.repeat",
+    "einops.reduce",
+    "torch.Tensor.permute",
+    "torch.Tensor.reshape",
+    "torch.Tensor.view"
+   ]
+  },
+  {
+   "id": "torch.Tensor.size",
+   "hooks": [
+    {
+     "text": "get the length of one dimension as an int",
+     "type": "intent",
+     "example": "rays.size(0)"
+    },
+    {
+     "text": "number of rows in a batch",
+     "type": "curriculum_use",
+     "example": "NR = rays.size(0)"
+    },
+    {
+     "text": "method call that returns dimensions and accepts a dim argument",
+     "type": "contrast",
+     "example": "x.size(dim=-1)"
+    },
+    {
+     "text": "count how many rays or triangles there are",
+     "type": "curriculum_use",
+     "example": "NT = triangles.size(0)"
+    },
+    {
+     "text": "returns a torch size object of all dimensions",
+     "type": "intent"
+    },
+    {
+     "text": "like the shape attribute but called with parentheses",
+     "type": "contrast",
+     "example": "x.size()"
+    },
+    {
+     "text": "np.shape(x)[i] equivalent in torch",
+     "type": "other_library"
+    }
+   ],
+   "confusable_with": [
+    "torch.Tensor.shape",
+    "torch.numel",
+    "torch.Tensor.ndim",
+    "len"
+   ]
+  },
+  {
+   "id": "einops.reduce",
+   "hooks": [
+    {
+     "text": "average daily temperatures into weekly means",
+     "type": "curriculum_use",
+     "example": "einops.reduce(temps, \"(w 7) -> w\", \"mean\")"
+    },
+    {
+     "text": "max pool an image by 2x2 blocks with a pattern",
+     "type": "intent",
+     "example": "einops.reduce(x, \"c (h h2) (w w2) -> c h w\", \"max\", h2=2, w2=2)"
+    },
+    {
+     "text": "sum or mean over an axis using named dims",
+     "type": "intent",
+     "example": "einops.reduce(x, \"b c h w -> b c\", \"mean\")"
+    },
+    {
+     "text": "global average pooling over height and width",
+     "type": "intent",
+     "example": "einops.reduce(x, \"b c h w -> b c\", \"mean\")"
+    },
+    {
+     "text": "take the minimum over triangles for each ray",
+     "type": "curriculum_use",
+     "example": "einops.reduce(s, \"NR NT -> NR\", \"min\")"
+    },
+    {
+     "text": "group consecutive elements and aggregate each group",
+     "type": "intent",
+     "example": "einops.reduce(x, \"(g k) -> g\", \"sum\", k=7)"
+    },
+    {
+     "text": "pass a custom function like std as the reduction",
+     "type": "code_idiom",
+     "example": "einops.reduce(temps, \"(h 7) -> h\", t.std)"
+    },
+    {
+     "text": "like rearrange but axes missing on the right get collapsed",
+     "type": "contrast"
+    },
+    {
+     "text": "downsample and tile a batch of images in one call",
+     "type": "curriculum_use",
+     "example": "einops.reduce(arr, \"(b1 b2) c (h h2) (w w2) -> c (b1 h) (b2 w)\", \"max\", h2=2, w2=2, b1=2)"
+    }
+   ],
+   "confusable_with": [
+    "einops.rearrange",
+    "torch.mean",
+    "torch.sum",
+    "torch.nn.functional.max_pool2d",
+    "torch.amax"
+   ]
+  },
+  {
+   "id": "torch.stack",
+   "hooks": [
+    {
+     "text": "combine a list of tensors along a new dimension",
+     "type": "intent",
+     "example": "t.stack([a, b], dim=0)"
+    },
+    {
+     "text": "join same shaped tensors into one with an extra axis",
+     "type": "intent"
+    },
+    {
+     "text": "build a matrix from column vectors",
+     "type": "curriculum_use",
+     "example": "t.stack([-D, B - A, C - A], dim=-1)"
+    },
+    {
+     "text": "unlike concatenate this adds a dimension",
+     "type": "contrast"
+    },
+    {
+     "text": "turn a python list of tensors into one batched tensor",
+     "type": "intent"
+    },
+    {
+     "text": "opposite of splitting a tensor into slices along a dim",
+     "type": "contrast"
+    },
+    {
+     "text": "put vectors side by side as columns of a 2x2 system",
+     "type": "curriculum_use",
+     "example": "t.stack([D, L_1 - L_2], dim=-1)"
+    }
+   ],
+   "confusable_with": [
+    "torch.cat",
+    "torch.unbind",
+    "torch.hstack",
+    "torch.vstack",
+    "einops.pack"
+   ]
+  },
+  {
+   "id": "torch.linalg.solve",
+   "hooks": [
+    {
+     "text": "solve a linear system ax equals b",
+     "type": "maths",
+     "example": "t.linalg.solve(A, b)"
+    },
+    {
+     "text": "find x given a matrix and right hand side",
+     "type": "intent"
+    },
+    {
+     "text": "solve for ray segment intersection parameters",
+     "type": "curriculum_use",
+     "example": "sol = t.linalg.solve(mat, vec)"
+    },
+    {
+     "text": "batched solve of many small linear systems",
+     "type": "intent"
+    },
+    {
+     "text": "better than multiplying by the matrix inverse",
+     "type": "contrast"
+    },
+    {
+     "text": "barycentric coordinates of ray triangle intersection",
+     "type": "curriculum_use",
+     "example": "s, u, v = t.linalg.solve(t.stack([-D, B - A, C - A], dim=-1), O - A)"
+    },
+    {
+     "text": "raises error if matrix is singular",
+     "type": "intent"
+    }
+   ],
+   "confusable_with": [
+    "torch.linalg.inv",
+    "torch.linalg.lstsq",
+    "torch.linalg.det",
+    "torch.linalg.pinv"
+   ]
+  },
+  {
+   "id": "torch.Tensor.to",
+   "hooks": [
+    {
+     "text": "move a tensor to gpu",
+     "type": "intent",
+     "example": "x.to(device)"
+    },
+    {
+     "text": "send tensors to the selected device",
+     "type": "curriculum_use",
+     "example": "rays = rays.to(device)"
+    },
+    {
+     "text": "convert tensor dtype and device in one call",
+     "type": "intent",
+     "example": "x.to(\"cuda\", torch.float16)"
+    },
+    {
+     "text": "cast to another dtype by passing a dtype",
+     "type": "intent",
+     "example": "x.to(torch.float32)"
+    },
+    {
+     "text": "general method for changing device unlike .cpu() or .cuda()",
+     "type": "contrast"
+    },
+    {
+     "text": "put a model on cuda or mps",
+     "type": "intent",
+     "example": "model.to(device)"
+    },
+    {
+     "text": "move identity matrix to same device as rays",
+     "type": "curriculum_use",
+     "example": "t.eye(3).to(device)"
+    }
+   ],
+   "confusable_with": [
+    "torch.Tensor.cpu",
+    "torch.Tensor.cuda",
+    "torch.Tensor.float",
+    "torch.Tensor.type"
+   ]
+  },
+  {
+   "id": "torch.max",
+   "hooks": [
+    {
+     "text": "largest value in a tensor",
+     "type": "intent",
+     "example": "x.max()"
+    },
+    {
+     "text": "biggest value along each row and its index",
+     "type": "intent",
+     "example": "vals, idx = x.max(dim=1)"
+    },
+    {
+     "text": "row-wise maximum for numerically stable softmax",
+     "type": "curriculum_use",
+     "example": "matrix.max(dim=-1, keepdim=True).values"
+    },
+    {
+     "text": "elementwise maximum of two tensors",
+     "type": "intent",
+     "example": "t.max(a, b)"
+    },
+    {
+     "text": "returns values and indices when dim given",
+     "type": "contrast"
+    },
+    {
+     "text": "np.amax equivalent in torch",
+     "type": "other_library"
+    },
+    {
+     "text": "check the highest class index is valid",
+     "type": "curriculum_use",
+     "example": "assert true_classes.max() < scores.shape[1]"
+    },
+    {
+     "text": "maximum element of a set",
+     "type": "maths"
+    }
+   ],
+   "confusable_with": [
+    "torch.amax",
+    "torch.argmax",
+    "torch.maximum",
+    "torch.min",
+    "torch.topk"
+   ]
+  },
+  {
+   "id": "torch.sum",
+   "hooks": [
+    {
+     "text": "add up all elements of a tensor",
+     "type": "intent",
+     "example": "x.sum()"
+    },
+    {
+     "text": "total along a dimension",
+     "type": "intent",
+     "example": "x.sum(dim=-1)"
+    },
+    {
+     "text": "count true values in a boolean mask",
+     "type": "code_idiom",
+     "example": "(mask).sum()"
+    },
+    {
+     "text": "sigma summation over an axis",
+     "type": "maths"
+    },
+    {
+     "text": "check probabilities add to one",
+     "type": "curriculum_use",
+     "example": "assert abs(probs.sum() - 1.0) < 0.001"
+    },
+    {
+     "text": "sum exponentials for a logsumexp",
+     "type": "curriculum_use",
+     "example": "x.exp().sum(dim=1, keepdim=True)"
+    },
+    {
+     "text": "reduce to a total not a running total",
+     "type": "contrast"
+    }
+   ],
+   "confusable_with": [
+    "torch.cumsum",
+    "torch.mean",
+    "einops.reduce",
+    "torch.nansum"
+   ]
+  },
+  {
+   "id": "einops.einsum",
+   "hooks": [
+    {
+     "text": "matrix multiplication with named indices",
+     "type": "intent",
+     "example": "einops.einsum(m1, m2, \"i j, j k -> i k\")"
+    },
+    {
+     "text": "trace of a matrix with a pattern",
+     "type": "curriculum_use",
+     "example": "einops.einsum(mat, \"i i ->\")"
+    },
+    {
+     "text": "matrix vector product written as index notation",
+     "type": "curriculum_use",
+     "example": "einops.einsum(mat, vec, \"i j, j -> i\")"
+    },
+    {
+     "text": "dot product of two vectors",
+     "type": "maths",
+     "example": "einops.einsum(a, b, \"i, i ->\")"
+    },
+    {
+     "text": "outer product of two vectors",
+     "type": "maths",
+     "example": "einops.einsum(a, b, \"i, j -> i j\")"
+    },
+    {
+     "text": "einstein summation with tensors first then pattern",
+     "type": "contrast"
+    },
+    {
+     "text": "index notation contraction with multi letter axis names",
+     "type": "contrast"
+    },
+    {
+     "text": "batched dot product with each row of a matrix",
+     "type": "curriculum_use",
+     "example": "einops.einsum(normals, light, \"nt dims, dims -> nt\")"
+    },
+    {
+     "text": "contract shared dimensions between tensors",
+     "type": "maths"
+    },
+    {
+     "text": "attention scores from queries and keys",
+     "type": "intent",
+     "example": "einops.einsum(q, k, \"b sq h d, b sk h d -> b h sq sk\")"
+    }
+   ],
+   "confusable_with": [
+    "torch.einsum",
+    "torch.matmul",
+    "einops.reduce",
+    "torch.tensordot",
+    "torch.bmm"
+   ]
+  },
+  {
+   "id": "torch.Tensor.item",
+   "hooks": [
+    {
+     "text": "convert a one element tensor to a python number",
+     "type": "intent",
+     "example": "x.item()"
+    },
+    {
+     "text": "get a plain float out of a scalar tensor",
+     "type": "intent"
+    },
+    {
+     "text": "print a loss value without tensor wrapper",
+     "type": "intent",
+     "example": "loss.item()"
+    },
+    {
+     "text": "return total price as a python float",
+     "type": "curriculum_use",
+     "example": "return prices[items].sum().item()"
+    },
+    {
+     "text": "like tolist but for a single element",
+     "type": "contrast"
+    },
+    {
+     "text": "only works for tensors with exactly one element",
+     "type": "contrast"
+    }
+   ],
+   "confusable_with": [
+    "torch.Tensor.tolist",
+    "torch.Tensor.numpy",
+    "float",
+    "torch.Tensor.detach"
+   ]
+  },
+  {
+   "id": "torch.linalg.det",
+   "hooks": [
+    {
+     "text": "determinant of a matrix",
+     "type": "maths",
+     "example": "t.linalg.det(A)"
+    },
+    {
+     "text": "check if a matrix is singular before solving",
+     "type": "curriculum_use",
+     "example": "is_singular = t.linalg.det(mat).abs() < 1e-6"
+    },
+    {
+     "text": "batched determinants of many 3x3 matrices",
+     "type": "curriculum_use",
+     "example": "dets = t.linalg.det(mat)"
+    },
+    {
+     "text": "is the matrix invertible",
+     "type": "intent"
+    },
+    {
+     "text": "signed volume of parallelepiped",
+     "type": "maths"
+    },
+    {
+     "text": "single number from a square matrix not its inverse",
+     "type": "contrast"
+    }
+   ],
+   "confusable_with": [
+    "torch.linalg.solve",
+    "torch.linalg.inv",
+    "torch.linalg.slogdet",
+    "torch.linalg.matrix_rank"
+   ]
+  },
+  {
+   "id": "torch.abs",
+   "hooks": [
+    {
+     "text": "absolute value of each element",
+     "type": "intent",
+     "example": "x.abs()"
+    },
+    {
+     "text": "make negative numbers positive",
+     "type": "intent"
+    },
+    {
+     "text": "magnitude ignoring sign",
+     "type": "maths"
+    },
+    {
+     "text": "check determinant is close to zero",
+     "type": "curriculum_use",
+     "example": "dets.abs() < 1e-6"
+    },
+    {
+     "text": "max difference between two tensors",
+     "type": "curriculum_use",
+     "example": "(a - b).abs().max()"
+    },
+    {
+     "text": "|x| applied to every element",
+     "type": "code_idiom"
+    },
+    {
+     "text": "np.absolute equivalent in torch",
+     "type": "other_library"
+    }
+   ],
+   "confusable_with": [
+    "torch.norm",
+    "torch.sign",
+    "torch.square",
+    "torch.clamp"
+   ]
+  },
+  {
+   "id": "torch.eye",
+   "hooks": [
+    {
+     "text": "create an identity matrix",
+     "type": "intent",
+     "example": "t.eye(3)"
+    },
+    {
+     "text": "ones on the diagonal zeros elsewhere",
+     "type": "maths"
+    },
+    {
+     "text": "replace singular matrices with identity to avoid errors",
+     "type": "curriculum_use",
+     "example": "mat[is_singular] = t.eye(3)"
+    },
+    {
+     "text": "np.identity equivalent in torch",
+     "type": "other_library"
+    },
+    {
+     "text": "square matrix like zeros or ones but diagonal",
+     "type": "contrast"
+    },
+    {
+     "text": "kronecker delta matrix",
+     "type": "maths"
+    }
+   ],
+   "confusable_with": [
+    "torch.diag",
+    "torch.ones",
+    "torch.zeros",
+    "torch.diag_embed"
+   ]
+  },
+  {
+   "id": "torch.unbind",
+   "hooks": [
+    {
+     "text": "split a tensor into a tuple of slices along a dim",
+     "type": "intent",
+     "example": "O, D = rays.unbind(dim=1)"
+    },
+    {
+     "text": "unpack the last dimension into separate variables",
+     "type": "curriculum_use",
+     "example": "s, u, v = sol.unbind(-1)"
+    },
+    {
+     "text": "separate origin and direction from a rays tensor",
+     "type": "curriculum_use",
+     "example": "O, D = rays.unbind(dim=1)"
+    },
+    {
+     "text": "inverse of stacking tensors",
+     "type": "contrast"
+    },
+    {
+     "text": "removes the dimension unlike split or chunk",
+     "type": "contrast"
+    },
+    {
+     "text": "iterate over slices along an axis",
+     "type": "intent"
+    }
+   ],
+   "confusable_with": [
+    "torch.stack",
+    "torch.split",
+    "torch.chunk",
+    "torch.Tensor.select"
+   ]
+  },
+  {
+   "id": "torch.return_types.values",
+   "hooks": [
+    {
+     "text": "get just the values from a max with dim",
+     "type": "intent",
+     "example": "x.max(dim=-1).values"
+    },
+    {
+     "text": "max returns a named tuple how to get the numbers",
+     "type": "intent"
+    },
+    {
+     "text": "not the indices part of a max or min result",
+     "type": "contrast"
+    },
+    {
+     "text": "row max with keepdim for softmax subtraction",
+     "type": "curriculum_use",
+     "example": "matrix.max(dim=-1, keepdim=True).values"
+    },
+    {
+     "text": "first field of the result of topk sort or min",
+     "type": "intent",
+     "example": "x.topk(3).values"
+    },
+    {
+     "text": "named tuple field from a reduction with dim",
+     "type": "code_idiom"
+    }
+   ],
+   "confusable_with": [
+    "torch.return_types.indices",
+    "torch.amax",
+    "torch.max",
+    "torch.sort"
+   ]
+  },
+  {
+   "id": "torch.linspace",
+   "hooks": [
+    {
+     "text": "evenly spaced numbers between two endpoints",
+     "type": "intent",
+     "example": "t.linspace(-1, 1, 10)"
+    },
+    {
+     "text": "n points including both start and end",
+     "type": "intent"
+    },
+    {
+     "text": "specify number of steps instead of step size",
+     "type": "contrast"
+    },
+    {
+     "text": "generate pixel y coordinates from minus limit to limit",
+     "type": "curriculum_use",
+     "example": "t.linspace(-y_limit, y_limit, num_pixels)"
+    },
+    {
+     "text": "make a grid of rays across the screen",
+     "type": "curriculum_use"
+    },
+    {
+     "text": "uniform partition of an interval",
+     "type": "maths"
+    }
+   ],
+   "confusable_with": [
+    "torch.arange",
+    "torch.logspace",
+    "torch.meshgrid",
+    "numpy.linspace"
+   ]
+  },
+  {
+   "id": "torch.gather",
+   "hooks": [
+    {
+     "text": "pick one element per row using an index tensor",
+     "type": "intent",
+     "example": "matrix.gather(1, indexes)"
+    },
+    {
+     "text": "select the log prob of the correct class for each example",
+     "type": "curriculum_use",
+     "example": "logprobs.gather(1, indices)"
+    },
+    {
+     "text": "index along a dim with indices shaped like the output",
+     "type": "intent"
+    },
+    {
+     "text": "out[i][j] = input[i][index[i][j]]",
+     "type": "code_idiom"
+    },
+    {
+     "text": "np.take_along_axis equivalent in torch",
+     "type": "other_library"
+    },
+    {
+     "text": "unlike index_select indices differ per row",
+     "type": "contrast"
+    },
+    {
+     "text": "look up prices of items by index",
+     "type": "curriculum_use",
+     "example": "prices.gather(0, items)"
+    },
+    {
+     "text": "index tensor must have same number of dims as input",
+     "type": "contrast"
+    }
+   ],
+   "confusable_with": [
+    "torch.take_along_dim",
+    "torch.index_select",
+    "torch.Tensor.scatter",
+    "torch.take"
+   ]
+  },
+  {
+   "id": "torch.arange",
+   "hooks": [
+    {
+     "text": "range of integers as a tensor",
+     "type": "intent",
+     "example": "t.arange(3, 9)"
+    },
+    {
+     "text": "sequence from start to end exclusive with a step",
+     "type": "intent",
+     "example": "t.arange(0, 10, 2)"
+    },
+    {
+     "text": "python range but returns a tensor",
+     "type": "other_library"
+    },
+    {
+     "text": "index every row when pairing with another index tensor",
+     "type": "curriculum_use",
+     "example": "logits[0, t.arange(n), tokens]"
+    },
+    {
+     "text": "step size given rather than number of points",
+     "type": "contrast"
+    },
+    {
+     "text": "make numbers 1 to 6 then reshape into a grid",
+     "type": "curriculum_use",
+     "example": "einops.rearrange(t.arange(1, 7), \"(h w) -> h w\", h=2)"
+    }
+   ],
+   "confusable_with": [
+    "torch.linspace",
+    "torch.range",
+    "torch.tensor",
+    "numpy.arange"
+   ]
+  },
+  {
+   "id": "torch.Tensor.T",
+   "hooks": [
+    {
+     "text": "transpose a matrix",
+     "type": "intent",
+     "example": "x.T"
+    },
+    {
+     "text": "swap rows and columns quickly",
+     "type": "intent"
+    },
+    {
+     "text": "cosine similarity matrix of normalised rows",
+     "type": "curriculum_use",
+     "example": "m @ m.T"
+    },
+    {
+     "text": "matrix transpose superscript notation",
+     "type": "maths"
+    },
+    {
+     "text": "shortcut property for 2d transpose without calling a method",
+     "type": "contrast"
+    },
+    {
+     "text": "reverse all dimensions of a tensor",
+     "type": "intent"
+    }
+   ],
+   "confusable_with": [
+    "torch.Tensor.mT",
+    "torch.transpose",
+    "torch.Tensor.permute",
+    "einops.rearrange"
+   ]
+  },
+  {
+   "id": "torch.Tensor.ndim",
+   "hooks": [
+    {
+     "text": "number of dimensions of a tensor",
+     "type": "intent",
+     "example": "x.ndim"
+    },
+    {
+     "text": "check if tensor is 1d or 2d",
+     "type": "curriculum_use",
+     "example": "if probs.ndim == 1:"
+    },
+    {
+     "text": "tensor rank as an integer attribute",
+     "type": "maths"
+    },
+    {
+     "text": "length of the shape tuple",
+     "type": "contrast",
+     "example": "len(x.shape)"
+    },
+    {
+     "text": "count the axes not the elements",
+     "type": "contrast"
+    }
+   ],
+   "confusable_with": [
+    "torch.Tensor.dim",
+    "torch.Tensor.shape",
+    "torch.numel",
+    "torch.Tensor.size"
+   ]
+  },
+  {
+   "id": "torch.exp",
+   "hooks": [
+    {
+     "text": "e to the power of each element",
+     "type": "maths",
+     "example": "x.exp()"
+    },
+    {
+     "text": "exponential function elementwise",
+     "type": "intent"
+    },
+    {
+     "text": "exponentiate logits for softmax",
+     "type": "curriculum_use",
+     "example": "(matrix - C).exp()"
+    },
+    {
+     "text": "undo a log",
+     "type": "intent"
+    },
+    {
+     "text": "inverse of natural log",
+     "type": "contrast"
+    }
+   ],
+   "confusable_with": [
+    "torch.log",
+    "torch.softmax",
+    "torch.logsumexp",
+    "torch.pow",
+    "torch.expm1"
+   ]
+  },
+  {
+   "id": "torch.norm",
+   "hooks": [
+    {
+     "text": "length of a vector",
+     "type": "intent",
+     "example": "v.norm()"
+    },
+    {
+     "text": "euclidean l2 norm of each row",
+     "type": "maths",
+     "example": "matrix.norm(dim=1, keepdim=True)"
+    },
+    {
+     "text": "normalise rows to unit length",
+     "type": "curriculum_use",
+     "example": "matrix / matrix.norm(dim=1, keepdim=True)"
+    },
+    {
+     "text": "frobenius norm of a weight matrix",
+     "type": "maths",
+     "example": "W.norm()"
+    },
+    {
+     "text": "make triangle normals unit vectors",
+     "type": "curriculum_use",
+     "example": "normals /= normals.norm(dim=1, keepdim=True)"
+    },
+    {
+     "text": "deprecated older alternative to linalg.vector_norm",
+     "type": "contrast"
+    },
+    {
+     "text": "magnitude of a vector not absolute value per element",
+     "type": "contrast"
+    }
+   ],
+   "confusable_with": [
+    "torch.linalg.vector_norm",
+    "torch.linalg.norm",
+    "torch.nn.functional.normalize",
+    "torch.abs"
+   ]
+  },
+  {
+   "id": "torch.zeros",
+   "hooks": [
+    {
+     "text": "create a tensor filled with 0",
+     "type": "intent",
+     "example": "t.zeros((n, 2, 3))"
+    },
+    {
+     "text": "allocate an empty array of rays then fill it",
+     "type": "curriculum_use",
+     "example": "rays = t.zeros((num_pixels, 2, 3), dtype=t.float32)"
+    },
+    {
+     "text": "initialise bias to zero",
+     "type": "curriculum_use",
+     "example": "nn.Parameter(t.zeros(num_features))"
+    },
+    {
+     "text": "new tensor given a shape not another tensor",
+     "type": "contrast"
+    },
+    {
+     "text": "zero matrix or zero vector",
+     "type": "maths"
+    }
+   ],
+   "confusable_with": [
+    "torch.zeros_like",
+    "torch.ones",
+    "torch.empty",
+    "torch.full"
+   ]
+  },
+  {
+   "id": "torch.float32",
+   "hooks": [
+    {
+     "text": "dtype for 32 bit floats",
+     "type": "intent",
+     "example": "dtype=t.float32"
+    },
+    {
+     "text": "single precision floating point type",
+     "type": "maths"
+    },
+    {
+     "text": "default float dtype in pytorch",
+     "type": "intent"
+    },
+    {
+     "text": "convert pixel images to floats in a transform",
+     "type": "curriculum_use",
+     "example": "transforms.ToDtype(t.float32, scale=True)"
+    },
+    {
+     "text": "dtype argument when creating a zeros tensor",
+     "type": "curriculum_use"
+    },
+    {
+     "text": "same as torch.float",
+     "type": "contrast"
+    }
+   ],
+   "confusable_with": [
+    "torch.float",
+    "torch.float64",
+    "torch.Tensor.float",
+    "torch.float16",
+    "torch.bfloat16"
+   ]
+  },
+  {
+   "id": "torch.where",
+   "hooks": [
+    {
+     "text": "choose elements from two tensors based on a condition",
+     "type": "intent",
+     "example": "t.where(cond, a, b)"
+    },
+    {
+     "text": "if else elementwise on tensors",
+     "type": "intent"
+    },
+    {
+     "text": "replace negative values with zero using a mask",
+     "type": "curriculum_use",
+     "example": "t.where(x > 0, x, 0.0)"
+    },
+    {
+     "text": "set intensity to 0 where no hit",
+     "type": "curriculum_use",
+     "example": "t.where(dist.isfinite(), intensity, 0.0)"
+    },
+    {
+     "text": "ternary operator for tensors",
+     "type": "code_idiom",
+     "example": "cond ? a : b"
+    },
+    {
+     "text": "indices of true elements when given only condition",
+     "type": "intent",
+     "example": "t.where(mask)"
+    },
+    {
+     "text": "piecewise function definition",
+     "type": "maths"
+    }
+   ],
+   "confusable_with": [
+    "torch.masked_fill",
+    "torch.nonzero",
+    "torch.clamp",
+    "torch.Tensor.masked_fill_"
+   ]
+  },
+  {
+   "id": "torch.Tensor.cpu",
+   "hooks": [
+    {
+     "text": "move a tensor back from gpu",
+     "type": "intent",
+     "example": "x.cpu()"
+    },
+    {
+     "text": "bring results to host memory for plotting",
+     "type": "curriculum_use",
+     "example": "return intensity.cpu()"
+    },
+    {
+     "text": "need tensor on host before converting to numpy",
+     "type": "intent",
+     "example": "x.cpu().numpy()"
+    },
+    {
+     "text": "store activations off device to save gpu memory",
+     "type": "curriculum_use",
+     "example": "acts.cpu().float()"
+    },
+    {
+     "text": "shortcut for moving to host memory instead of passing a device",
+     "type": "contrast"
+    },
+    {
+     "text": "can't convert cuda tensor to numpy fix",
+     "type": "intent"
+    }
+   ],
+   "confusable_with": [
+    "torch.Tensor.to",
+    "torch.Tensor.cuda",
+    "torch.Tensor.numpy",
+    "torch.Tensor.detach"
+   ]
+  },
+  {
+   "id": "torch.cos",
+   "hooks": [
+    {
+     "text": "cosine of each element in radians",
+     "type": "maths",
+     "example": "t.cos(theta)"
+    },
+    {
+     "text": "rotation matrix about y axis entries",
+     "type": "curriculum_use",
+     "example": "[[t.cos(theta), 0.0, t.sin(theta)], ...]"
+    },
+    {
+     "text": "build fourier basis cosine terms",
+     "type": "curriculum_use",
+     "example": "t.cos(2 * t.pi * t.arange(p) * i / p)"
+    },
+    {
+     "text": "trig function for x coordinate on unit circle",
+     "type": "maths"
+    },
+    {
+     "text": "adjacent over hypotenuse",
+     "type": "maths"
+    }
+   ],
+   "confusable_with": [
+    "torch.sin",
+    "torch.nn.functional.cosine_similarity",
+    "torch.acos",
+    "math.cos"
+   ]
+  },
+  {
+   "id": "torch.sin",
+   "hooks": [
+    {
+     "text": "sine of each element in radians",
+     "type": "maths",
+     "example": "t.sin(theta)"
+    },
+    {
+     "text": "rotate camera with a rotation matrix",
+     "type": "curriculum_use",
+     "example": "[-t.sin(theta), 0.0, t.cos(theta)]"
+    },
+    {
+     "text": "build fourier basis sine terms",
+     "type": "curriculum_use",
+     "example": "t.sin(2 * t.pi * t.arange(p) * i / p)"
+    },
+    {
+     "text": "trig function for y coordinate on unit circle",
+     "type": "maths"
+    },
+    {
+     "text": "opposite over hypotenuse",
+     "type": "maths"
+    }
+   ],
+   "confusable_with": [
+    "torch.cos",
+    "torch.asin",
+    "math.sin"
+   ]
+  },
+  {
+   "id": "torch.std",
+   "hooks": [
+    {
+     "text": "standard deviation of a tensor",
+     "type": "maths",
+     "example": "x.std()"
+    },
+    {
+     "text": "spread of values along a dim",
+     "type": "intent",
+     "example": "x.std(dim=0)"
+    },
+    {
+     "text": "square root of variance",
+     "type": "contrast"
+    },
+    {
+     "text": "weekly standard deviation of temperatures",
+     "type": "curriculum_use",
+     "example": "einops.reduce(temps, \"(h 7) -> h\", t.std)"
+    },
+    {
+     "text": "unbiased sample standard deviation with correction",
+     "type": "maths",
+     "example": "x.std(correction=0)"
+    },
+    {
+     "text": "normalise by subtracting mean and dividing by spread",
+     "type": "intent"
+    }
+   ],
+   "confusable_with": [
+    "torch.var",
+    "torch.std_mean",
+    "torch.mean",
+    "torch.nn.functional.layer_norm"
+   ]
+  },
+  {
+   "id": "torch.all",
+   "hooks": [
+    {
+     "text": "check every element is true",
+     "type": "intent",
+     "example": "(x >= 0).all()"
+    },
+    {
+     "text": "assert all predictions match",
+     "type": "curriculum_use",
+     "example": "assert (a == b).all()"
+    },
+    {
+     "text": "logical and across a dimension",
+     "type": "maths",
+     "example": "mask.all(dim=-1)"
+    },
+    {
+     "text": "for all quantifier on a boolean tensor",
+     "type": "maths"
+    },
+    {
+     "text": "true only if none are false unlike any",
+     "type": "contrast"
+    },
+    {
+     "text": "compare rows elementwise and require full match",
+     "type": "curriculum_use",
+     "example": "(ngrams[:, :-1] == prefix).all(-1)"
+    }
+   ],
+   "confusable_with": [
+    "torch.any",
+    "torch.allclose",
+    "torch.equal",
+    "torch.isclose"
+   ]
+  },
+  {
+   "id": "torch.rand",
+   "hooks": [
+    {
+     "text": "random numbers uniformly between 0 and 1",
+     "type": "intent",
+     "example": "t.rand(3, 4)"
+    },
+    {
+     "text": "uniform random tensor of a given shape",
+     "type": "maths"
+    },
+    {
+     "text": "sample from a categorical distribution with cumulative probs",
+     "type": "curriculum_use",
+     "example": "t.rand(n, 1) > t.cumsum(probs, dim=0)[:-1]"
+    },
+    {
+     "text": "random weight init in a range",
+     "type": "curriculum_use",
+     "example": "2 * t.rand(out, in) - 1"
+    },
+    {
+     "text": "uniform not normal unlike randn",
+     "type": "contrast"
+    },
+    {
+     "text": "random points for a line segment",
+     "type": "curriculum_use",
+     "example": "L_1, L_2 = t.rand(2, 2)"
+    }
+   ],
+   "confusable_with": [
+    "torch.randn",
+    "torch.randint",
+    "torch.rand_like",
+    "torch.multinomial"
+   ]
+  },
+  {
+   "id": "torch.cumsum",
+   "hooks": [
+    {
+     "text": "running total along a dimension",
+     "type": "intent",
+     "example": "t.cumsum(x, dim=0)"
+    },
+    {
+     "text": "prefix sums of a tensor",
+     "type": "maths"
+    },
+    {
+     "text": "cumulative distribution from probabilities",
+     "type": "curriculum_use",
+     "example": "t.cumsum(probs, dim=0)"
+    },
+    {
+     "text": "altitude from height changes",
+     "type": "curriculum_use",
+     "example": "altitude = t.cumsum(change, -1)"
+    },
+    {
+     "text": "same length output unlike a sum reduction",
+     "type": "contrast"
+    },
+    {
+     "text": "y_i = x_1 + ... + x_i",
+     "type": "maths"
+    }
+   ],
+   "confusable_with": [
+    "torch.sum",
+    "torch.cumprod",
+    "torch.diff",
+    "torch.cummax"
+   ]
+  },
+  {
+   "id": "torch.mean",
+   "hooks": [
+    {
+     "text": "average of a tensor",
+     "type": "intent",
+     "example": "x.mean()"
+    },
+    {
+     "text": "average over several dims at once",
+     "type": "intent",
+     "example": "x.mean(dim=(0, 2, 3))"
+    },
+    {
+     "text": "accuracy from boolean predictions after casting to float",
+     "type": "curriculum_use",
+     "example": "(preds == labels).float().mean()"
+    },
+    {
+     "text": "batch norm statistics over batch height width",
+     "type": "curriculum_use",
+     "example": "x.mean(dim=(0, 2, 3))"
+    },
+    {
+     "text": "arithmetic mean expectation",
+     "type": "maths"
+    },
+    {
+     "text": "fails on integer tensors need floats",
+     "type": "contrast"
+    }
+   ],
+   "confusable_with": [
+    "torch.sum",
+    "torch.std",
+    "einops.reduce",
+    "torch.nanmean",
+    "torch.median"
+   ]
+  },
+  {
+   "id": "torch.Tensor.float",
+   "hooks": [
+    {
+     "text": "convert a boolean or int tensor to floats",
+     "type": "intent",
+     "example": "mask.float()"
+    },
+    {
+     "text": "cast to 32 bit before taking mean",
+     "type": "curriculum_use",
+     "example": "(a == b).float().mean()"
+    },
+    {
+     "text": "turn counts into probabilities after casting",
+     "type": "curriculum_use",
+     "example": "freqs.float() / freqs.sum()"
+    },
+    {
+     "text": "shorthand for to float32",
+     "type": "contrast"
+    },
+    {
+     "text": "astype(np.float32) equivalent in torch",
+     "type": "other_library"
+    },
+    {
+     "text": "fix mean not implemented for long error",
+     "type": "intent"
+    }
+   ],
+   "confusable_with": [
+    "torch.Tensor.to",
+    "torch.float32",
+    "torch.Tensor.double",
+    "torch.Tensor.half",
+    "torch.Tensor.type"
+   ]
+  },
+  {
+   "id": "torch.argmax",
+   "hooks": [
+    {
+     "text": "index of the largest value",
+     "type": "intent",
+     "example": "x.argmax()"
+    },
+    {
+     "text": "predicted class from logits",
+     "type": "curriculum_use",
+     "example": "logits.argmax(dim=1)"
+    },
+    {
+     "text": "which position has the highest score along a dim",
+     "type": "intent"
+    },
+    {
+     "text": "arg max position not the value itself",
+     "type": "contrast"
+    },
+    {
+     "text": "compute classification accuracy",
+     "type": "curriculum_use",
+     "example": "(scores.argmax(dim=1) == true_classes).float().mean()"
+    }
+   ],
+   "confusable_with": [
+    "torch.max",
+    "torch.argmin",
+    "torch.topk",
+    "torch.return_types.indices"
+   ]
+  },
+  {
+   "id": "torch.log",
+   "hooks": [
+    {
+     "text": "natural logarithm of each element",
+     "type": "maths",
+     "example": "t.log(x)"
+    },
+    {
+     "text": "ln of a tensor",
+     "type": "maths"
+    },
+    {
+     "text": "log of sum of exponentials",
+     "type": "curriculum_use",
+     "example": "C + t.log(t.sum(exps, dim=-1))"
+    },
+    {
+     "text": "log probabilities from probabilities",
+     "type": "intent"
+    },
+    {
+     "text": "base e not base 10 or 2",
+     "type": "contrast"
+    },
+    {
+     "text": "undo an exponential",
+     "type": "intent"
+    }
+   ],
+   "confusable_with": [
+    "torch.exp",
+    "torch.log_softmax",
+    "torch.logsumexp",
+    "torch.log1p",
+    "torch.log2"
+   ]
+  },
+  {
+   "id": "torch.any",
+   "hooks": [
+    {
+     "text": "check if at least one element is true",
+     "type": "intent",
+     "example": "mask.any()"
+    },
+    {
+     "text": "does the ray hit any triangle",
+     "type": "curriculum_use",
+     "example": "(hits).any(dim=-1)"
+    },
+    {
+     "text": "detect nan values in output",
+     "type": "curriculum_use",
+     "example": "if t.isnan(output).any():"
+    },
+    {
+     "text": "logical or across a dimension",
+     "type": "maths",
+     "example": "mask.any(dim=0)"
+    },
+    {
+     "text": "there exists quantifier on a boolean tensor",
+     "type": "maths"
+    },
+    {
+     "text": "true if one is true unlike all",
+     "type": "contrast"
+    }
+   ],
+   "confusable_with": [
+    "torch.all",
+    "torch.Tensor.nonzero",
+    "torch.isnan",
+    "torch.count_nonzero"
+   ]
+  },
+  {
+   "id": "torch.tensor",
+   "hooks": [
+    {
+     "text": "create a tensor from a python list",
+     "type": "intent",
+     "example": "t.tensor([1, 0.0, -0.5])"
+    },
+    {
+     "text": "convert list of lists to a tensor",
+     "type": "intent"
+    },
+    {
+     "text": "hardcode segment coordinates as a tensor",
+     "type": "curriculum_use",
+     "example": "segments = t.tensor([[[1.0, -12.0, 0.0], [1, -6, 0]]])"
+    },
+    {
+     "text": "np.array equivalent in torch",
+     "type": "other_library"
+    },
+    {
+     "text": "lowercase factory function that copies data",
+     "type": "contrast"
+    },
+    {
+     "text": "make a scalar tensor from a number",
+     "type": "intent",
+     "example": "t.tensor(0.5)"
+    }
+   ],
+   "confusable_with": [
+    "torch.Tensor",
+    "torch.as_tensor",
+    "torch.from_numpy",
+    "torch.zeros"
+   ]
+  },
+  {
+   "id": "torch.backends.mps.is_available",
+   "hooks": [
+    {
+     "text": "check if apple silicon gpu can be used",
+     "type": "intent"
+    },
+    {
+     "text": "detect metal on a mac",
+     "type": "intent"
+    },
+    {
+     "text": "pick mps device on macbook",
+     "type": "curriculum_use",
+     "example": "\"mps\" if t.backends.mps.is_available() else \"cpu\""
+    },
+    {
+     "text": "mac version of checking for cuda",
+     "type": "contrast"
+    }
+   ],
+   "confusable_with": [
+    "torch.cuda.is_available",
+    "torch.device",
+    "torch.backends.mps.is_built"
+   ]
+  },
+  {
+   "id": "torch.cuda.is_available",
+   "hooks": [
+    {
+     "text": "check if an nvidia gpu is available",
+     "type": "intent"
+    },
+    {
+     "text": "choose gpu if available else cpu",
+     "type": "curriculum_use",
+     "example": "\"cuda\" if t.cuda.is_available() else \"cpu\""
+    },
+    {
+     "text": "does pytorch see a gpu",
+     "type": "intent"
+    },
+    {
+     "text": "assert running on gpu",
+     "type": "curriculum_use",
+     "example": "assert t.cuda.is_available()"
+    },
+    {
+     "text": "nvidia check not the apple metal one",
+     "type": "contrast"
+    }
+   ],
+   "confusable_with": [
+    "torch.backends.mps.is_available",
+    "torch.cuda.device_count",
+    "torch.device"
+   ]
+  },
+  {
+   "id": "torch.isfinite",
+   "hooks": [
+    {
+     "text": "check values are not nan or infinite",
+     "type": "intent",
+     "example": "x.isfinite()"
+    },
+    {
+     "text": "mask out rays that hit nothing with infinite distance",
+     "type": "curriculum_use",
+     "example": "t.where(dist.isfinite(), intensity, 0.0)"
+    },
+    {
+     "text": "filter out inf before computing a quantile",
+     "type": "curriculum_use",
+     "example": "distances[distances.isfinite()]"
+    },
+    {
+     "text": "checks both nan and inf unlike isnan or isinf",
+     "type": "contrast"
+    }
+   ],
+   "confusable_with": [
+    "torch.isnan",
+    "torch.isinf",
+    "torch.nan_to_num",
+    "math.isfinite"
+   ]
+  },
+  {
+   "id": "torch.min",
+   "hooks": [
+    {
+     "text": "smallest value in a tensor",
+     "type": "intent",
+     "example": "x.min()"
+    },
+    {
+     "text": "closest triangle per ray with distance and index",
+     "type": "curriculum_use",
+     "example": "dists, idx = s.min(dim=-1)"
+    },
+    {
+     "text": "smallest along a dim with argmin returned too",
+     "type": "contrast"
+    },
+    {
+     "text": "elementwise minimum of two tensors",
+     "type": "intent",
+     "example": "t.min(a, b)"
+    },
+    {
+     "text": "np.amin equivalent in torch",
+     "type": "other_library"
+    },
+    {
+     "text": "minimum element of a set",
+     "type": "maths"
+    },
+    {
+     "text": "lowest value for axis range",
+     "type": "curriculum_use",
+     "example": "attribution_values.min().item()"
+    }
+   ],
+   "confusable_with": [
+    "torch.amin",
+    "torch.argmin",
+    "torch.minimum",
+    "torch.max",
+    "torch.clamp"
+   ]
+  },
+  {
+   "id": "torch.cross",
+   "hooks": [
+    {
+     "text": "vector product of two 3d vectors",
+     "type": "maths",
+     "example": "t.cross(a, b, dim=-1)"
+    },
+    {
+     "text": "surface normal of a triangle from two edges",
+     "type": "curriculum_use",
+     "example": "t.cross(tri[:, 2] - tri[:, 0], tri[:, 1] - tri[:, 0], dim=1)"
+    },
+    {
+     "text": "perpendicular vector to two vectors",
+     "type": "intent"
+    },
+    {
+     "text": "a x b vector result not a scalar dot",
+     "type": "contrast"
+    }
+   ],
+   "confusable_with": [
+    "torch.linalg.cross",
+    "torch.dot",
+    "einops.einsum",
+    "torch.outer"
+   ]
+  },
+  {
+   "id": "torch.inf",
+   "hooks": [
+    {
+     "text": "positive infinity constant for tensors",
+     "type": "intent",
+     "example": "t.inf"
+    },
+    {
+     "text": "fill missing intersections with infinite distance",
+     "type": "curriculum_use",
+     "example": "s[~intersects] = t.inf"
+    },
+    {
+     "text": "negative infinity padding for max pooling",
+     "type": "curriculum_use",
+     "example": "pad_value=-t.inf"
+    },
+    {
+     "text": "mask illegal moves with minus infinity",
+     "type": "curriculum_use",
+     "example": "t.where(legal, score, -t.inf)"
+    }
+   ],
+   "confusable_with": [
+    "math.inf",
+    "torch.nan",
+    "float('inf')",
+    "torch.finfo"
+   ]
+  }
+ ]
+}

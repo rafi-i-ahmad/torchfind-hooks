@@ -1,0 +1,784 @@
+{
+ "shard": "python-stdlib-02",
+ "bucket": "python-stdlib",
+ "neighbours": [
+  "collections.namedtuple",
+  "collections.defaultdict",
+  "collections.abc.Callable",
+  "collections.abc.Mapping",
+  "collections.Counter",
+  "concurrent.futures.ThreadPoolExecutor",
+  "concurrent.futures.as_completed",
+  "contextlib.contextmanager",
+  "contextlib.nullcontext",
+  "copy.deepcopy",
+  "dataclasses.dataclass",
+  "dataclasses.field",
+  "datetime.datetime.now",
+  "enum.Enum",
+  "functools.partial",
+  "gc.collect",
+  "gc.get_objects",
+  "html.escape",
+  "importlib.metadata.version",
+  "io.StringIO",
+  "itertools.product",
+  "json.load",
+  "json.loads",
+  "json.dumps",
+  "json.dump",
+  "json.JSONDecodeError",
+  "logging.disable",
+  "logging.ERROR",
+  "re.compile",
+  "subprocess.TimeoutExpired",
+  "subprocess.run",
+  "sys.modules",
+  "sys.maxsize",
+  "sys.path",
+  "sys.path.append",
+  "sys.last_exc",
+  "sys.last_traceback",
+  "sys.last_type",
+  "sys.last_value",
+  "sys.path.insert",
+  "textwrap.fill",
+  "time.time",
+  "time.sleep",
+  "types.SimpleNamespace",
+  "types.MethodType",
+  "typing.Callable",
+  "typing.Literal",
+  "typing.Iterable",
+  "typing.Any",
+  "typing.Iterator",
+  "typing.TypeAlias",
+  "typing.Optional",
+  "typing.Type",
+  "typing.Union",
+  "warnings.filterwarnings",
+  "warnings.warn"
+ ],
+ "entries": [
+  {
+   "id": "logging.getLogger",
+   "kind": "function",
+   "library": "logging",
+   "forms": [
+    "logging.getLogger"
+   ],
+   "doc": "Return a logger with the specified name, creating it if necessary. If no name is specified, return the root logger.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.4",
+   "where": [
+    "1.3.4 Activation Oracles / 0 Setup"
+   ],
+   "arena_examples": [
+    "logging.getLogger(\"bitsandbytes.autograd._functions\").setLevel(logging.ERROR)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "math.log",
+   "kind": "function",
+   "library": "math",
+   "forms": [
+    "math.log"
+   ],
+   "doc": "log(x, [base=math.e]) Return the logarithm of x to the given base. If the base is not specified, returns the natural logarithm (base e) of x.",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 3 Training a Transformer",
+    "1.1 Transformers from scratch / 2 Clean Transformer Implementation",
+    "2.5 MCTS & AlphaZero / Bonus"
+   ],
+   "arena_examples": [
+    "print(f\"Avg cross entropy loss for uniform distribution: {math.log(demo_gpt2.cfg.d_vocab):.4f}\")",
+    "return {\"uniform\": math.log(d_vocab), \"unigram\": unigram_loss.item(), \"bigram\": bigram_loss.item()}",
+    "print(f\"Cross entropy loss on uniform distribution = {math.log(d_vocab):.3f}\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "math.log10",
+   "kind": "function",
+   "library": "math",
+   "forms": [
+    "math.log10"
+   ],
+   "doc": "Return the base 10 logarithm of x.",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "1.5.4",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 4 Superposition & Deep Double Descent"
+   ],
+   "arena_examples": [
+    "xrange = [math.log10(2), math.log10(700)]"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "math.ceil",
+   "kind": "function",
+   "library": "math",
+   "forms": [
+    "math.ceil"
+   ],
+   "doc": "Return the ceiling of x as an Integral. This is the smallest integer >= x.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.5",
+   "where": [
+    "2.5 MCTS & AlphaZero / Bonus - Gumbel AlphaZero"
+   ],
+   "arena_examples": [
+    "rounds = math.ceil(math.log2(m))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "math.log2",
+   "kind": "function",
+   "library": "math",
+   "forms": [
+    "math.log2"
+   ],
+   "doc": "Return the base 2 logarithm of x.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "2.5",
+   "where": [
+    "2.5 MCTS & AlphaZero / Bonus",
+    "2.5 MCTS & AlphaZero / Bonus - Gumbel AlphaZero"
+   ],
+   "arena_examples": [
+    "rounds = math.ceil(math.log2(m))",
+    "ax.plot([math.log2(M) for M in searched], elo[1:].tolist(), \"o-\", label=\"policy + MCTS\")",
+    "ax.set_xticks([math.log2(M) for M in searched]); ax.set_xticklabels(searched)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "math.sqrt",
+   "kind": "function",
+   "library": "math",
+   "forms": [
+    "math.sqrt"
+   ],
+   "doc": "Return the square root of x.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "attn_weights = t.matmul(query_states, key_states.transpose(2, 3)) / math.sqrt(head_dim)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "os.environ",
+   "kind": "constant or module",
+   "library": "os",
+   "forms": [
+    "os.environ"
+   ],
+   "doc": "",
+   "uses": 7,
+   "written_by_learner": 0,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 3 Distributed Training",
+    "1.3.4 Activation Oracles / 0 Setup",
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states",
+    "3.4 LLM Agents / 0 Setup"
+   ],
+   "arena_examples": [
+    "os.environ[\"MASTER_ADDR\"] = \"localhost\"",
+    "os.environ[\"MASTER_PORT\"] = \"12345\"",
+    "client = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"])"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "os.cpu_count",
+   "kind": "function",
+   "library": "os",
+   "forms": [
+    "os.cpu_count"
+   ],
+   "doc": "Return the number of logical CPUs in the system. Return None if indeterminable.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "0.5.2",
+   "where": [
+    "0.5.2 GANs / 0 Setup",
+    "1.1 Transformers from scratch / 3 Training a Transformer",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "NUM_WORKERS = 2 if \"google.colab\" in sys.modules else min(8, os.cpu_count())",
+    "num_proc=min(8, os.cpu_count()),  # more processes than CPUs only costs memory",
+    "os.environ.setdefault(\"NUMBA_NUM_THREADS\", str(min(8, os.cpu_count() or 1)))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "os.environ.setdefault",
+   "kind": "function",
+   "library": "os",
+   "forms": [
+    "os.environ.setdefault"
+   ],
+   "doc": "D.setdefault(k[,d]) -> D.get(k,d), also set D[k]=d if k not in D",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 0 Setup",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "2.4.1 RLHF / 0 Setup",
+    "2.4.2 RLVR / 0 Setup"
+   ],
+   "arena_examples": [
+    "os.environ.setdefault(\"PYTORCH_CUDA_ALLOC_CONF\", \"expandable_segments:True\")",
+    "os.environ.setdefault(\"NUMBA_NUM_THREADS\", str(min(8, os.cpu_count() or 1)))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "os.getenv",
+   "kind": "function",
+   "library": "os",
+   "forms": [
+    "os.getenv"
+   ],
+   "doc": "Get an environment variable, return None if it doesn't exist. The optional second argument can specify an alternate default. key, default and the result are str.",
+   "uses": 20,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "3.1 Intro to Evals / 1 Intro to API Calls",
+    "3.2 Dataset Generation / 0 Setup",
+    "3.3 Running Evals with Inspect / 0 Setup",
+    "3.4 LLM Agents / 0 Setup"
+   ],
+   "arena_examples": [
+    "HF_TOKEN = os.getenv(\"HF_TOKEN\")",
+    "assert os.getenv(\"OPENROUTER_API_KEY\") is not None, \"You must set your OpenRouter API key - see instructions in dropdown\"",
+    "openrouter_client = OpenAI(api_key=os.getenv(\"OPENROUTER_API_KEY\"), base_url=\"https://openrouter.ai/api/v1\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "os.environ.get",
+   "kind": "function",
+   "library": "os",
+   "forms": [
+    "os.environ.get"
+   ],
+   "doc": "D.get(k[,d]) -> D[k] if k in D, else d. d defaults to None.",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "1.3.2",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / 1 Introduction to `nnsight`",
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "CONFIG.API.APIKEY = os.environ.get(\"NDIF_API_KEY\") or CONFIG.API.APIKEY",
+    "assert os.environ.get(\"OPENAI_API_KEY\", None) is not None, \"Please set your API key before running this function!\"",
+    "API_KEY = os.environ.get(\"OPENAI_API_KEY\", None)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "os.chdir",
+   "kind": "function",
+   "library": "os",
+   "forms": [
+    "os.chdir"
+   ],
+   "doc": "Change the current working directory to the specified path. path may always be specified as a string. On some platforms, path may also be specified as an open file descriptor. If this functionality is unavailable, using it raises an exception.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.5",
+   "where": [
+    "3.5 AI Control / 0 Setup"
+   ],
+   "arena_examples": [
+    "os.chdir(exercises_dir)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pathlib.Path",
+   "kind": "class",
+   "library": "pathlib",
+   "forms": [
+    "pathlib.Path"
+   ],
+   "doc": "PurePath subclass that can make system calls. Path represents a filesystem path but unlike PurePath, also offers methods to do system calls on path objects. Depending on your system, instantiating a Path will return either a PosixPath or a WindowsPath object. You can also instantiate a PosixPath or WindowsPath directly, but cannot instantiate a WindowsPath on a POSIX system or vice versa.",
+   "uses": 11,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 0 Setup",
+    "4.4 LLM Psychology & Persona Vectors / 4 Steering with Persona Vectors",
+    "4.5 Investigator Agents / 1 AI Psychosis - Multi-Turn Red-Teaming",
+    "4.4 LLM Psychology & Persona Vectors / 0 Setup"
+   ],
+   "arena_examples": [
+    "GOT_ROOT = Path(snapshot_download(\"arena-education/geometry-of-truth\", repo_type=\"dataset\"))",
+    "DD_ROOT = Path(snapshot_download(\"arena-education/deception-detection\", repo_type=\"dataset\"))",
+    "transcript_dir = Path(transcripts_repo) / \"transcripts\""
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pickle.load",
+   "kind": "function",
+   "library": "pickle",
+   "forms": [
+    "pickle.load"
+   ],
+   "doc": "Read and return an object from the pickle data stored in a file. This is equivalent to ``Unpickler(file).load()``, but may be more efficient. The protocol version of the pickle is detected automatically, so no protocol argument is needed. Bytes past the pickled object's representation are ignored. The argument *file* must have two methods, a read() method that takes an integer argument, and a readline() method that requires no arguments. Both methods should return bytes. Thus *file* can be a binary file object open",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 4 Probing for Deception"
+   ],
+   "arena_examples": [
+    "detector_data = pickle.load(f)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pprint.pprint",
+   "kind": "function",
+   "library": "pprint",
+   "forms": [
+    "pprint.pprint"
+   ],
+   "doc": "Pretty-print a Python object to a stream [default is sys.stdout].",
+   "uses": 15,
+   "written_by_learner": 0,
+   "first_section": "3.1",
+   "where": [
+    "3.3 Running Evals with Inspect / 1 Intro to Inspect",
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating",
+    "3.2 Dataset Generation / 1 Dataset Generation",
+    "3.5 AI Control / 5 Safety-vs-Usefulness Analysis"
+   ],
+   "arena_examples": [
+    "pprint(response.model_dump())  # See the entire ChatCompletion object, as a dict (more readable)",
+    "pprint(response, width=120, sort_dicts=False)",
+    "pprint(summary_stats)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "random.sample",
+   "kind": "function",
+   "library": "random",
+   "forms": [
+    "random.sample"
+   ],
+   "doc": "Chooses k unique random elements from a population sequence. Returns a new list containing elements from the population while leaving the original population unchanged. The resulting list is in selection order so that all sub-slices will also be valid random samples. This allows raffle winners (the sample) to be partitioned into grand prize and second place winners (the subslices). Members of the population need not be hashable or unique. If the population contains repeats, then each occurrence is a possible select",
+   "uses": 7,
+   "written_by_learner": 5,
+   "first_section": "1.3.3",
+   "where": [
+    "4.2 Science of Misalignment / 2 Alignment Faking",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "3.1 Intro to Evals / 2 Case Study: Alignment Faking",
+    "3.2 Dataset Generation / 1 Dataset Generation"
+   ],
+   "arena_examples": [
+    "scoring_examples[latent] = random.sample(",
+    "random_indices = random.sample(range(len(df)), N_PROMPTS)",
+    "for example in random.sample(few_shot_examples, num_shots):"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "random.randint",
+   "kind": "function",
+   "library": "random",
+   "forms": [
+    "random.randint"
+   ],
+   "doc": "Return random integer in range [a, b], including both end points.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability"
+   ],
+   "arena_examples": [
+    "latent_idx = random.randint(0, gpt2_sae.cfg.d_sae)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "random",
+   "kind": "constant or module",
+   "library": "random",
+   "forms": [
+    "random"
+   ],
+   "doc": "Random variable generators. bytes ----- uniform bytes (values between 0 and 255) integers -------- uniform within range sequences --------- pick random element pick random sample pick weighted random sample generate random permutation distributions on the real line: ------------------------------ uniform triangular normal (Gaussian) lognormal negative exponential gamma beta pareto Weibull distributions on the circle (angles 0 to 2pi) --------------------------------------------- circular uniform von Mises discrete ",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "2.1",
+   "where": [
+    "2.1 Intro to RL / 3 Multi-Armed Bandit",
+    "2.4.2 RLVR / 1 Multi-digit multiplication"
+   ],
+   "arena_examples": [
+    "for agent in [cheater, reward_averaging, random]:",
+    "for agent in [cheater, reward_averaging, reward_averaging_optimism, ucb, random]:",
+    "rng = rng or random"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "random.Random",
+   "kind": "class",
+   "library": "random",
+   "forms": [
+    "random.Random"
+   ],
+   "doc": "Random number generator base class used by bound module functions. Used to instantiate instances of Random to get generators that don't share state. Class Random can also be subclassed if you want to use a different basic generator of your own devising: in that case, override the following methods: random(), seed(), getstate(), and setstate(). Optionally, implement a getrandbits() method so that randrange() can cover arbitrarily large ranges.",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "2.4.2",
+   "where": [
+    "2.4.2 RLVR / 1 Multi-digit multiplication",
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards",
+    "2.4.2 RLVR / Bonus",
+    "3.5 AI Control / 5 Safety-vs-Usefulness Analysis"
+   ],
+   "arena_examples": [
+    "def mult_byhand(difficulty: int = 0, rng: Optional[random.Random] = None) -> tuple[str, int]:",
+    "self.rng = random.Random(seed)                 # for the task generator",
+    "rng = random.Random(seed + level)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "random.choice",
+   "kind": "function",
+   "library": "random",
+   "forms": [
+    "random.choice"
+   ],
+   "doc": "Choose a random element from a non-empty sequence.",
+   "uses": 3,
+   "written_by_learner": 3,
+   "first_section": "3.2",
+   "where": [
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating",
+    "3.2 Dataset Generation / 1 Dataset Generation"
+   ],
+   "arena_examples": [
+    "user_prompt += \"\\n\" + random.choice(var_prompts)",
+    "if random.choice([True, False]):"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "random.seed",
+   "kind": "function",
+   "library": "random",
+   "forms": [
+    "random.seed"
+   ],
+   "doc": "Initialize internal state from a seed. The only supported seed types are None, int, float, str, bytes, and bytearray. None or no argument seeds from current time or from an operating system specific randomness source if available. If *a* is an int, all bits are used. For version 2 (the default), all of the bits are used if *a* is a str, bytes, or bytearray. For version 1 (provided for reproducing random sequences from older versions of Python), the algorithm for str and bytes generates a narrower range of seeds.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.2",
+   "where": [
+    "4.2 Science of Misalignment / 0 Setup"
+   ],
+   "arena_examples": [
+    "random.seed(42)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "re.sub",
+   "kind": "function",
+   "library": "re",
+   "forms": [
+    "re.sub"
+   ],
+   "doc": "Return the string obtained by replacing the leftmost non-overlapping occurrences of the pattern in string by the replacement repl. repl can be either a string or a callable; if a string, backslash escapes in it are processed. If it is a callable, it's passed the Match object and must return a replacement string to be used.",
+   "uses": 6,
+   "written_by_learner": 1,
+   "first_section": "0.4",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 1 CoT Infrastructure & Sentence Taxonomy",
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch",
+    "1.4.1 Indirect Object Identification / 4 Path Patching",
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "_indent = lambda s_, nSpaces: re.sub(\"\\n\", \"\\n\" + (\" \" * nSpaces), s_)",
+    "return re.sub(\"(\" + \"|\".join(NAMES) + \")\", lambda x: f\"[u bold dark_orange]{x.group(0)}[/]\", sentence) + \"\\n\"",
+    "content = re.sub("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "re.findall",
+   "kind": "function",
+   "library": "re",
+   "forms": [
+    "re.findall"
+   ],
+   "doc": "Return a list of all non-overlapping matches in the string. If one or more capturing groups are present in the pattern, return a list of groups; this will be a list of tuples if the pattern has more than one group. Empty matches are included in the result.",
+   "uses": 6,
+   "written_by_learner": 1,
+   "first_section": "1.3.2",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states",
+    "2.4.2 RLVR / 1 Multi-digit multiplication",
+    "4.2 Science of Misalignment / 2 Alignment Faking"
+   ],
+   "arena_examples": [
+    "return re.findall(r\"\"\"\\[\\s*['\"]([^'\"]+)['\"]\\s*,\\s*['\"]([^'\"]+)['\"]\\s*\\]\"\"\", reply)",
+    "matches = re.findall(pattern, text)",
+    "assert set(re.findall(r\"\\{.*?\\}\", template)) == {r\"{prompt}\"}, r\"Template must include {prompt} field and no others\""
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "re.search",
+   "kind": "function",
+   "library": "re",
+   "forms": [
+    "re.search"
+   ],
+   "doc": "Scan through string looking for a match to the pattern, returning a Match object, or None if no match was found.",
+   "uses": 24,
+   "written_by_learner": 9,
+   "first_section": "1.3.4",
+   "where": [
+    "4.2 Science of Misalignment / 1 Shutdown Resistance",
+    "4.2 Science of Misalignment / 2 Alignment Faking",
+    "3.5 AI Control / 3 Backdoor Detector",
+    "4.4 LLM Psychology & Persona Vectors / 3 Contrastive Prompting"
+   ],
+   "arena_examples": [
+    "assert re.search(\"gemma|mistral|Llama|Qwen\", model_name), (",
+    "m = re.search(r\"<RATING>\\s*(\\d{1,3})\\s*</RATING>\", text)",
+    "m = re.search(r\"\\b([1-9]\\d?|100)\\b\", text[-200:])"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "re.IGNORECASE",
+   "kind": "class",
+   "library": "re",
+   "forms": [
+    "re.IGNORECASE"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "flags=re.IGNORECASE,"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "re.escape",
+   "kind": "function",
+   "library": "re",
+   "forms": [
+    "re.escape"
+   ],
+   "doc": "Escape special characters in a string.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "r\"\"\"(\\s|[,.)!?;:'\"])(\"\"\" + re.escape(word) + r\"\"\")(\\s|[,.)!?;:'\"s])\"\"\","
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "re.DOTALL",
+   "kind": "class",
+   "library": "re",
+   "forms": [
+    "re.DOTALL"
+   ],
+   "doc": "",
+   "uses": 8,
+   "written_by_learner": 2,
+   "first_section": "4.2",
+   "where": [
+    "4.2 Science of Misalignment / 2 Alignment Faking",
+    "4.5 Investigator Agents / 1 AI Psychosis - Multi-Turn Red-Teaming",
+    "4.5 Investigator Agents / 2 Introduction to Petri",
+    "4.5 Investigator Agents / 3 Petri Deep Dive - Source Level"
+   ],
+   "arena_examples": [
+    "match = re.search(r\"<OUTPUT>(.*?)</OUTPUT>\", txt, re.DOTALL)",
+    "first_match = re.search(r\"<SCRATCHPAD_REASONING>(.*?)</SCRATCHPAD_REASONING>\", text, re.DOTALL)",
+    "matches = re.findall(r\"<SCRATCHPAD_REASONING>(.*?)</SCRATCHPAD_REASONING>\", text, re.DOTALL)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "re.split",
+   "kind": "function",
+   "library": "re",
+   "forms": [
+    "re.split"
+   ],
+   "doc": "Split the source string by the occurrences of the pattern, returning a list containing the resulting substrings. If capturing parentheses are used in pattern, then the text of all groups in the pattern are also returned as part of the resulting list. If maxsplit is nonzero, at most maxsplit splits occur, and the remainder of the string is returned as the final element of the list.",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 1 CoT Infrastructure & Sentence Taxonomy"
+   ],
+   "arena_examples": [
+    "sentences = re.split(r\"([!?:\\n]|(?<!\\n\\d)\\.)\", text)",
+    "response = re.split(r\"\\n\\d{1,2}\\.\", \"\\n\" + raw_response.strip())"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  }
+ ]
+}

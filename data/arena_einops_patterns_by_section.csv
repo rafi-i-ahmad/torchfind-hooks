@@ -1,0 +1,183 @@
+section,section_title,subsection,heading,exercise,function,pattern,uses,solution_uses
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einops,einops operations & broadcasting,einops.rearrange,(h w) -> h w,2,2
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einops,einops operations & broadcasting,einops.reduce,(h 7) -> h,2,2
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einops,einops operations & broadcasting,einops.reduce,(w 7) -> w,2,2
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einops,einops operations & broadcasting,einops.repeat,w -> (w 7),3,3
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einops,einops operations & broadcasting,einops.rearrange,n -> n 1,2,2
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einops,einops operations & broadcasting,einops.rearrange,n 1 -> n,1,1
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einops,einops operations (match images),einops.rearrange,b c h w -> c (b h) w,1,1
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einops,einops operations (match images),einops.repeat,c h w -> c (2 h) w,1,1
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einops,einops operations (match images),einops.repeat,b c h w -> c (b h) (2 w),1,1
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einops,einops operations (match images),einops.repeat,c h w -> c (h 2) w,1,1
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einops,einops operations (match images),einops.rearrange,c h w -> h (c w),1,1
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einops,einops operations (match images),einops.rearrange,(b1 b2) c h w -> c (b1 h) (b2 w),1,1
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einops,einops operations (match images),einops.rearrange,c h w -> c w h,1,1
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einops,einops operations (match images),einops.reduce,(b1 b2) c (h h2) (w w2) -> c (b1 h) (b2 w),1,1
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einsum,einsum,einops.einsum,i i ->,1,1
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einsum,einsum,einops.einsum,"i j, j -> i",1,1
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einsum,einsum,einops.einsum,"i j, j k -> i k",1,1
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einsum,einsum,einops.einsum,"i, i ->",1,1
+0.0,Prerequisites,"2 Einops, Einsum & Tensor Manipulation",Einsum,einsum,einops.einsum,"i, j -> i j",1,1
+0.1,Ray Tracing,2 Batched Operations,2D Rays,implement make_rays_2d,einops.repeat,y -> (y z),1,1
+0.1,Ray Tracing,2 Batched Operations,2D Rays,implement make_rays_2d,einops.repeat,z -> (y z),1,1
+0.1,Ray Tracing,2 Batched Operations,Batched Ray-Segment Intersection,implement intersect_rays_1d,einops.repeat,nrays p d -> nrays nsegments p d,1,1
+0.1,Ray Tracing,2 Batched Operations,Batched Ray-Segment Intersection,implement intersect_rays_1d,einops.repeat,nsegments p d -> nrays nsegments p d,1,1
+0.1,Ray Tracing,3 Triangles,Mesh Rendering,implement raytrace_mesh,einops.repeat,NT pts dims -> pts NR NT dims,1,1
+0.1,Ray Tracing,3 Triangles,Mesh Rendering,implement raytrace_mesh,einops.repeat,NR pts dims -> pts NR NT dims,1,1
+0.1,Ray Tracing,3 Triangles,Mesh Rendering,implement raytrace_mesh,einops.reduce,NR NT -> NR,1,1
+0.1,Ray Tracing,3 Triangles,Single-Triangle Rendering,implement raytrace_triangle,einops.repeat,pts dims -> pts NR dims,1,1
+0.1,Ray Tracing,4 Video & Lighting,,add lighting,einops.repeat,NT pts dims -> pts NR NT dims,1,1
+0.1,Ray Tracing,4 Video & Lighting,,add lighting,einops.repeat,NR pts dims -> pts NR NT dims,1,1
+0.1,Ray Tracing,4 Video & Lighting,,add lighting,einops.einsum,"nt dims, dims -> nt",1,1
+0.1,Ray Tracing,4 Video & Lighting,,add lighting,einops.rearrange,frames (y z) -> frames y z,1,0
+0.1,Ray Tracing,4 Video & Lighting,,rotation matrix,einops.rearrange,frames (y z) -> frames y z,1,0
+0.1,Ray Tracing,4 Video & Lighting,,use GPUs,einops.repeat,NT pts dims -> pts NR NT dims,1,1
+0.1,Ray Tracing,4 Video & Lighting,,use GPUs,einops.repeat,NR pts dims -> pts NR NT dims,1,1
+0.1,Ray Tracing,4 Video & Lighting,,use GPUs,einops.reduce,NR NT -> NR,1,1
+0.1,Ray Tracing,4 Video & Lighting,,use GPUs,einops.rearrange,frames (y z) -> frames y z,1,0
+0.2,CNNs & ResNets,1 Making your own modules,Linear,implement Linear,einops.einsum,"... in_feats, out_feats in_feats -> ... out_feats",1,1
+0.2,CNNs & ResNets,4 ResNets,BatchNorm2d,implement BatchNorm2d,einops.rearrange,channels -> 1 channels 1 1,1,1
+0.2,CNNs & ResNets,Bonus - Convolutions From Scratch,Full convolutions,implement 1D convolutions,einops.einsum,"b ic ow kw, oc ic kw -> b oc ow",1,1
+0.2,CNNs & ResNets,Bonus - Convolutions From Scratch,Full convolutions,implement 2D convolutions,einops.einsum,"b ic oh ow kh kw, oc ic kh kw -> b oc oh ow",1,1
+0.2,CNNs & ResNets,Bonus - Convolutions From Scratch,conv1d minimal,implement minimal 1D conv (part 1),einops.einsum,"ow kw, kw -> ow",1,1
+0.2,CNNs & ResNets,Bonus - Convolutions From Scratch,conv1d minimal,implement minimal 1D conv (part 2),einops.einsum,"b ic ow kw, oc ic kw -> b oc ow",1,1
+0.2,CNNs & ResNets,Bonus - Convolutions From Scratch,conv2d minimal,implement 2D minimal convolutions,einops.einsum,"b ic oh ow kh kw, oc ic kh kw -> b oc oh ow",1,1
+0.5.1,VAEs,1 Autoencoders & VAEs,Autoencoders,implement autoencoder,einops.layers.torch.Rearrange,b c h w -> b (c h w),1,1
+0.5.1,VAEs,1 Autoencoders & VAEs,Autoencoders,implement autoencoder,einops.layers.torch.Rearrange,b (c h w) -> b c h w,1,1
+0.5.1,VAEs,1 Autoencoders & VAEs,Building a VAE,build your VAE,einops.layers.torch.Rearrange,b c h w -> b (c h w),1,1
+0.5.1,VAEs,1 Autoencoders & VAEs,Building a VAE,build your VAE,einops.layers.torch.Rearrange,b (n latent_dim) -> n b latent_dim,1,1
+0.5.1,VAEs,1 Autoencoders & VAEs,Building a VAE,build your VAE,einops.layers.torch.Rearrange,b (c h w) -> b c h w,1,1
+0.5.1,VAEs,Bonus - Transposed Convolutions,Transposed convolutions,1D transposed convolutions,einops.rearrange,i o w -> o i w,1,1
+0.5.1,VAEs,Bonus - Transposed Convolutions,Transposed convolutions,2D transposed convolutions,einops.rearrange,i o h w -> o i h w,1,1
+0.5.1,VAEs,Bonus - Transposed Convolutions,Transposed convolutions,minimal 1D transposed convolutions,einops.rearrange,i o w -> o i w,1,1
+0.5.2,GANs,1 GANs,GANs,building your GAN,einops.layers.torch.Rearrange,b (ic h w) -> b ic h w,1,1
+0.5.2,GANs,1 GANs,GANs,building your GAN,einops.layers.torch.Rearrange,b c h w -> b (c h w),1,1
+1.1,Transformers from scratch,2 Clean Transformer Implementation,Actual Code!,implement Attention,einops.einsum,"batch posn d_model, nheads d_model d_head -> batch posn nheads d_head",3,3
+1.1,Transformers from scratch,2 Clean Transformer Implementation,Actual Code!,implement Attention,einops.einsum,"batch posn_Q nheads d_head, batch posn_K nheads d_head -> batch nheads posn_Q posn_K",1,1
+1.1,Transformers from scratch,2 Clean Transformer Implementation,Actual Code!,implement Attention,einops.einsum,"batch posn_K nheads d_head, batch nheads posn_Q posn_K -> batch posn_Q nheads d_head",1,1
+1.1,Transformers from scratch,2 Clean Transformer Implementation,Actual Code!,implement Attention,einops.einsum,"batch posn_Q nheads d_head, nheads d_head d_model -> batch posn_Q d_model",1,1
+1.1,Transformers from scratch,2 Clean Transformer Implementation,Actual Code!,implement MLP,einops.einsum,"batch position d_model, d_model d_mlp -> batch position d_mlp",1,1
+1.1,Transformers from scratch,2 Clean Transformer Implementation,Actual Code!,implement MLP,einops.einsum,"batch position d_mlp, d_mlp d_model -> batch position d_model",1,1
+1.1,Transformers from scratch,2 Clean Transformer Implementation,Actual Code!,implement PosEmbed,einops.repeat,seq d_model -> batch seq d_model,1,1
+1.1,Transformers from scratch,2 Clean Transformer Implementation,Actual Code!,implement Unembed,einops.einsum,"batch posn d_model, d_model d_vocab -> batch posn d_vocab",1,1
+1.1,Transformers from scratch,4 Sampling from a Transformer,Beam search,implement beam_search,einops.repeat,b -> b k,1,1
+1.1,Transformers from scratch,4 Sampling from a Transformer,Beam search,implement beam_search,einops.repeat,b s -> b k s,1,1
+1.2,Intro to Mechanistic Interpretability: TransformerLens & induction circuits,1 TransformerLens: Introduction,Caching all Activations,verify activations,einops.einsum,"seqQ n h, seqK n h -> n seqQ seqK",1,1
+1.2,Intro to Mechanistic Interpretability: TransformerLens & induction circuits,2 Finding induction heads,Checking for the induction capability,plot per-token loss on repeated sequence,eindex.eindex,b s [b s+1],1,0
+1.2,Intro to Mechanistic Interpretability: TransformerLens & induction circuits,3 TransformerLens: Hooks,Building interpretability tools,build logit attribution tool,einops.einsum,"emb seq, seq emb -> seq",1,1
+1.2,Intro to Mechanistic Interpretability: TransformerLens & induction circuits,3 TransformerLens: Hooks,Building interpretability tools,build logit attribution tool,einops.einsum,"emb seq, seq nhead emb -> seq nhead",2,2
+1.2,Intro to Mechanistic Interpretability: TransformerLens & induction circuits,3 TransformerLens: Hooks,Hooks: Accessing Activations,calculate induction scores with hooks,einops.reduce,batch head_index position -> head_index,1,1
+1.2,Intro to Mechanistic Interpretability: TransformerLens & induction circuits,4 Reverse-engineering induction circuits,[1] OV copying circuit,compute effective circuit,einops.rearrange,head d_head d_model -> (head d_head) d_model,1,1
+1.2,Intro to Mechanistic Interpretability: TransformerLens & induction circuits,4 Reverse-engineering induction circuits,[1] OV copying circuit,compute effective circuit,einops.rearrange,head d_model d_head -> d_model (head d_head),1,1
+1.2,Intro to Mechanistic Interpretability: TransformerLens & induction circuits,4 Reverse-engineering induction circuits,[3] K-composition circuit,analyse the relative importance,einops.einsum,"n seq d_model, d_model d_head -> n seq d_head",2,2
+1.2,Intro to Mechanistic Interpretability: TransformerLens & induction circuits,4 Reverse-engineering induction circuits,[3] K-composition circuit,decompose attention scores,einops.einsum,"q_comp q_pos d_head, k_comp k_pos d_head -> q_comp k_comp q_pos k_pos",1,1
+1.2,Intro to Mechanistic Interpretability: TransformerLens & induction circuits,4 Reverse-engineering induction circuits,[3] K-composition circuit,decompose attention scores,einops.reduce,query_decomp key_decomp query_pos key_pos -> query_decomp key_decomp,1,0
+1.2,Intro to Mechanistic Interpretability: TransformerLens & induction circuits,4 Reverse-engineering induction circuits,[3] K-composition circuit,decompose attention scores,einops.rearrange,q_comp k_comp q_token k_token -> (q_comp q_token) (k_comp k_token),1,0
+1.3.1,Linear Probes,5 Attention Probes for High-Stakes Detection,Making it effective,implement attention_probe_forward,einops.einsum,"b s d, d n -> b s n",1,1
+1.3.1,Linear Probes,5 Attention Probes for High-Stakes Detection,Making it effective,implement attention_probe_forward,einops.einsum,"b s n, b s d -> b n d",1,1
+1.3.1,Linear Probes,5 Attention Probes for High-Stakes Detection,Making it effective,implement attention_probe_forward,einops.einsum,"b h, h one -> b one",1,1
+1.3.2,Function Vectors & Model Steering,3 Function Vectors,Extracting & using FVs,implement calculate_fn_vectors_and_intervene,einops.rearrange,(layers heads) batch -> layers heads batch,1,1
+1.3.3,Interpretability with SAEs,1 Intro to SAE Interpretability,Attention SAEs,derive attention DFA,einops.rearrange,k n src -> k src n 1,1,1
+1.3.3,Interpretability with SAEs,1 Intro to SAE Interpretability,Finding latents for features,find name mover features with DLA,einops.einsum,"batch d_sae, d_sae nheads_x_dhead, nheads_x_dhead d_model -> batch d_sae d_model",1,1
+1.3.3,Interpretability with SAEs,1 Intro to SAE Interpretability,Finding latents for features,identify name mover heads,einops.rearrange,feats (n_heads d_head) -> feats n_heads d_head,1,1
+1.3.3,Interpretability with SAEs,1 Intro to SAE Interpretability,Replicating SAE dashboards,find max activating examples,einops.repeat,k -> k buffer,2,0
+1.4.1,Indirect Object Identification,2 Logit Attribution,Direct Logit Attribution,,einops.einsum,"batch d_model, batch d_model ->",1,0
+1.4.1,Indirect Object Identification,2 Logit Attribution,Head Attribution,,einops.rearrange,(layer head) ... -> layer head ...,1,0
+1.4.1,Indirect Object Identification,2 Logit Attribution,Logit Lens,implement residual_stack_to_logit_diff,einops.einsum,"... batch d_model, batch d_model -> ...",1,1
+1.4.1,Indirect Object Identification,5 Full Replication: Minimal Circuits and more,Minimal Circuit,constructing the minimal circuit,einops.reduce,batch seq head d_head -> seq head d_head,1,1
+1.4.1,Indirect Object Identification,Bonus / exploring anomalies,Backup name mover heads,,einops.rearrange,(layer head) batch d_model -> layer head batch d_model,2,0
+1.4.2,SAE Circuits,latents alive in one but not both: 8</pre>,,get token-to-latent gradients,einops.einsum,"... seq d_model, ... seq -> ... seq d_model",1,1
+1.4.2,SAE Circuits,latents alive in one but not both: 8</pre>,,get token-to-latent gradients,einops.rearrange,d_sae_nonzero batch seq -> batch seq d_sae_nonzero,1,1
+1.4.2,SAE Circuits,2 Transcoders,Introduction,,einops.repeat,k -> k buffer,2,0
+1.4.2,SAE Circuits,3 Attribution graphs,"Adjacency matrices: normalisation, influence, and pruning",implement prune_edges,einops.rearrange,dst src -> (dst src),1,1
+1.4.2,SAE Circuits,Bonus,Manual attribution graphs,implement compute_adjacency_matrix_manual,einops.einsum,"n_src d_model, d_model -> n_src",1,1
+1.4.2,SAE Circuits,Bonus,Manual attribution graphs,"implement map_through_ln, map_through_attn, map_through_mlp",einops.einsum,"... src d_model, n_heads d_model d_head -> ... src n_heads d_head",1,1
+1.4.2,SAE Circuits,Bonus,Manual attribution graphs,"implement map_through_ln, map_through_attn, map_through_mlp",einops.einsum,"... src n_heads d_head, n_heads dest src -> ... dest n_heads d_head",1,1
+1.4.2,SAE Circuits,Bonus,Manual attribution graphs,"implement map_through_ln, map_through_attn, map_through_mlp",einops.einsum,"... dest n_heads d_head, n_heads d_head d_model -> ... dest d_model",1,1
+1.5.1,Balanced Bracket Classifier,1 Bracket classifier,Tokenizer,,einops.rearrange,b sK -> b 1 1 sK,1,0
+1.5.1,Balanced Bracket Classifier,2 Moving backwards,Moving back to the residual stream,get the pre_final_ln_dir,einops.rearrange,batch seq d_model -> (batch seq) d_model,2,2
+1.5.1,Balanced Bracket Classifier,2 Moving backwards,Writing the residual stream as a sum of terms,breaking down the residual stream by component,einops.einsum,"batch seq heads d_head, heads d_head emb -> heads batch seq emb",1,1
+1.5.1,Balanced Bracket Classifier,2 Moving backwards,Writing the residual stream as a sum of terms,compute output in unbalanced direction for each component,einops.einsum,"comp batch d_model, d_model -> comp batch",1,1
+1.5.1,Balanced Bracket Classifier,3 Understanding the total elevation circuit,Attention pattern of the responsible head,compute component magnitudes,einops.einsum,"comp batch emb, emb -> comp batch",1,1
+1.5.1,Balanced Bracket Classifier,3 Understanding the total elevation circuit,Attention pattern of the responsible head,get output by neuron,einops.einsum,"... neuron, neuron d_model -> ... neuron d_model",1,1
+1.5.1,Balanced Bracket Classifier,3 Understanding the total elevation circuit,Attention pattern of the responsible head,get output by neuron,einops.einsum,"batch neuron d_model, d_model -> batch neuron",1,1
+1.5.1,Balanced Bracket Classifier,3 Understanding the total elevation circuit,Understanding how the open-proportion is calculated - Head 0.0,cosine similarity of input directions (optional),einops.einsum,"d_model, d_model d_mlp -> d_mlp",1,1
+1.5.2,Grokking and Modular Arithmetic,1 Periodicity & Fourier basis,Fourier Transforms,Implementing the 2D Fourier Transform,einops.einsum,"px py ..., i px, j py -> i j ...",1,1
+1.5.2,Grokking and Modular Arithmetic,1 Periodicity & Fourier basis,Functional form,,einops.rearrange,(x y) head seq -> x y head seq,1,0
+1.5.2,Grokking and Modular Arithmetic,1 Periodicity & Fourier basis,Functional form,,einops.rearrange,(x y) d_mlp -> x y d_mlp,2,0
+1.5.2,Grokking and Modular Arithmetic,2 Circuits & Feature Analysis,Understanding Logit Computation,,einops.reduce,y x neuron -> y x,1,0
+1.5.2,Grokking and Modular Arithmetic,2 Circuits & Feature Analysis,Understanding Logit Computation,,einops.rearrange,(x y) z -> x y z,1,0
+1.5.2,Grokking and Modular Arithmetic,2 Circuits & Feature Analysis,Understanding Logit Computation,,einops.reduce,y x z -> y x,1,0
+1.5.2,Grokking and Modular Arithmetic,2 Circuits & Feature Analysis,Understanding neuron activations,,einops.reduce,batch_y batch_x neuron -> batch_y batch_x,1,0
+1.5.2,Grokking and Modular Arithmetic,2 Circuits & Feature Analysis,Understanding neuron activations,find neuron clusters,einops.reduce,x_coeff y_coeff neuron -> neuron,1,1
+1.5.2,Grokking and Modular Arithmetic,2 Circuits & Feature Analysis,Understanding neuron activations,find neuron clusters,einops.reduce,freq x_coeff y_coeff neuron -> freq neuron,1,1
+1.5.2,Grokking and Modular Arithmetic,2 Circuits & Feature Analysis,Understanding neuron activations,validate neuron clusters,einops.einsum,"n ..., n -> ...",1,1
+1.5.2,Grokking and Modular Arithmetic,2 Circuits & Feature Analysis,Understanding neuron activations,validate neuron clusters,einops.einsum,"..., n -> n ...",1,1
+1.5.2,Grokking and Modular Arithmetic,3 Analysis During Training,Development of commutativity,,einops.reduce,batch head pos -> head pos,1,0
+1.5.2,Grokking and Modular Arithmetic,3 Analysis During Training,Development of computing trig components,,einops.reduce,xy index -> 1 index,1,0
+1.5.2,Grokking and Modular Arithmetic,3 Analysis During Training,Development of computing trig components,,einops.reduce,xy index -> index,1,0
+1.5.2,Grokking and Modular Arithmetic,3 Analysis During Training,Development of computing trig components,,einops.reduce,epoch index -> epoch,1,0
+1.5.2,Grokking and Modular Arithmetic,3 Analysis During Training,Development of neuron activations,,einops.rearrange,(x y) neuron -> x y neuron,1,0
+1.5.2,Grokking and Modular Arithmetic,3 Analysis During Training,Development of neuron activations,,einops.reduce,x y neuron -> neuron,3,0
+1.5.2,Grokking and Modular Arithmetic,3 Analysis During Training,Development of neuron activations,,einops.reduce,freq x y neuron -> neuron,1,0
+1.5.2,Grokking and Modular Arithmetic,3 Analysis During Training,Development of squared sum of the weights,,einops.reduce,epoch param -> epoch,1,0
+1.5.2,Grokking and Modular Arithmetic,3 Analysis During Training,Development of the embedding,define fourier_embed,einops.reduce,fourier_component d_model -> fourier_component,1,1
+1.5.3,OthelloGPT,1 Model Setup & Linear Probes,Intervening with the probe,define the apply_scale function,einops.repeat,d -> b d,1,0
+1.5.3,OthelloGPT,1 Model Setup & Linear Probes,Using the probe,,einops.einsum,"d_model, d_model row col options -> options row col",1,0
+1.5.3,OthelloGPT,1 Model Setup & Linear Probes,Using the probe,,einops.einsum,"game move d_model, d_model row col options -> game move row col options",1,0
+1.5.3,OthelloGPT,1 Model Setup & Linear Probes,Using the probe,,einops.reduce,game move row col -> row col,3,0
+1.5.3,OthelloGPT,1 Model Setup & Linear Probes,Using the probe,calculate probe cosine similarities,einops.rearrange,parity d_model rows cols -> d_model (parity rows cols),1,1
+1.5.3,OthelloGPT,1 Model Setup & Linear Probes,Using the probe,calculate probe cosine similarities,einops.einsum,"d_model mode_row_col_1, d_model mode_row_col_2 -> mode_row_col_1 mode_row_col_2",1,1
+1.5.3,OthelloGPT,2 Looking for modular circuits,Probing Across Layers,compute attn and mlp contributions,einops.einsum,"layers d_model, d_model rows cols -> layers rows cols",2,2
+1.5.3,OthelloGPT,2 Looking for modular circuits,Probing Across Layers,compute attn and mlp contributions,einops.einsum,"layer d_model, d_model rows cols -> layer rows cols",1,1
+1.5.3,OthelloGPT,2 Looking for modular circuits,Reading off neuron weights,calculate neuron input weights,einops.einsum,"d_model, d_model row col -> row col",2,2
+1.5.3,OthelloGPT,4 Training a Probe,,fill in the missing code below,einops.einsum,"batch pos d_model, d_model rows cols options -> batch pos rows cols options",1,1
+1.5.3,OthelloGPT,4 Training a Probe,,fill in the missing code below,eindex.eindex,game pos row col [game pos row col],1,1
+1.5.3,OthelloGPT,4 Training a Probe,,fill in the missing code below,einops.reduce,game pos row col -> row col,1,1
+1.5.3,OthelloGPT,4 Training a Probe,,fill in the missing code below,einops.rearrange,(batch_idx game_idx) -> batch_idx game_idx,1,0
+1.5.3,OthelloGPT,4 Training a Probe,,fill in the missing code below,einops.einsum,"game move d_model, d_model row col options -> game move row col options",1,0
+1.5.3,OthelloGPT,4 Training a Probe,,fill in the missing code below,einops.reduce,game move row col -> row col,3,0
+1.5.3,OthelloGPT,4 Training a Probe,,train all 3 modes at once (bonus),einops.einsum,"game pos d_model, mode d_model rows cols options -> mode game pos rows cols options",1,1
+1.5.3,OthelloGPT,4 Training a Probe,,train all 3 modes at once (bonus),eindex.eindex,mode game pos row col [game pos row col],1,1
+1.5.3,OthelloGPT,4 Training a Probe,,train all 3 modes at once (bonus),einops.reduce,game pos row col -> row col,3,3
+1.5.3,OthelloGPT,4 Training a Probe,,train all 3 modes at once (bonus),einops.einsum,"game move d_model, mode d_model row col options -> mode game move row col options",1,0
+1.5.3,OthelloGPT,4 Training a Probe,,train all 3 modes at once (bonus),einops.reduce,mode game move row col -> mode row col,3,0
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,1 TMS: Superposition in a Nonprivileged Basis,Superposition with correlation,implement generate_correlated_batch,einops.repeat,batch instances features -> batch instances (features pair),1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,1 TMS: Superposition in a Nonprivileged Basis,Superposition with correlation,implement generate_correlated_batch,einops.rearrange,... feat pair -> ... (feat pair),1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,1 TMS: Superposition in a Nonprivileged Basis,Toy Model setup,implement forward,einops.einsum,"... inst feats, inst hidden feats -> ... inst hidden",1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,1 TMS: Superposition in a Nonprivileged Basis,Toy Model setup,implement forward,einops.einsum,"... inst hidden, inst hidden feats -> ... inst feats",1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,1 TMS: Superposition in a Nonprivileged Basis,Training our model,implement calculate_loss,einops.reduce,batch inst feats -> inst,1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,1 TMS: Superposition in a Nonprivileged Basis,Training our model,interpret these diagrams,einops.einsum,"batch instances features, instances hidden features -> instances hidden batch",1,0
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,2 TMS: Superposition in a Privileged Basis,Computation in superposition,implement NeuronComputationModel,einops.einsum,"... inst feats, inst d_hidden feats -> ... inst d_hidden",1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,2 TMS: Superposition in a Privileged Basis,Computation in superposition,implement NeuronComputationModel,einops.einsum,"... inst d_hidden, inst feats d_hidden -> ... inst feats",1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,2 TMS: Superposition in a Privileged Basis,Computation in superposition,implement NeuronComputationModel,einops.reduce,batch inst feats -> inst,1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,2 TMS: Superposition in a Privileged Basis,Introduction,implement NeuronModel,einops.einsum,"... inst feats, inst d_hidden feats -> ... inst d_hidden",1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,2 TMS: Superposition in a Privileged Basis,Introduction,implement NeuronModel,einops.einsum,"... inst d_hidden, inst d_hidden feats -> ... inst feats",1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,3 Feature Geometry,Dimensionality,compute dimensionality,einops.einsum,"i h f1, i h f2 -> i f1 f2",1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,4 Superposition & Deep Double Descent,,,einops.reduce,... batch d_hidden -> ... batch,1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,4 Superposition & Deep Double Descent,,,einops.einsum,"... batch_i d_hidden, ... batch_j d_hidden -> ... batch_i batch_j",1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,4 Superposition & Deep Double Descent,,,einops.reduce,... batch_i batch_j -> ... batch_i,1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,4 Superposition & Deep Double Descent,,,einops.reduce,batch inst feats -> batch inst,1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,4 Superposition & Deep Double Descent,,,einops.einsum,"batch features, hidden features -> hidden batch",1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,5 Sparse Autoencoders in Toy Models,,implement forward,einops.einsum,"batch inst d_in, inst d_in d_sae -> batch inst d_sae",1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,5 Sparse Autoencoders in Toy Models,,implement forward,einops.einsum,"batch inst d_sae, inst d_sae d_in -> batch inst d_in",1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,5 Sparse Autoencoders in Toy Models,,implement generate_batch,einops.einsum,"batch inst feats, inst d_in feats -> batch inst d_in",1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,5 Sparse Autoencoders in Toy Models,Gated & JumpReLU SAEs,demonstrate advantage of Gated models,einops.repeat,batch d_in -> batch inst d_in,1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,5 Sparse Autoencoders in Toy Models,Gated & JumpReLU SAEs,implement Gated SAEs,einops.einsum,"batch inst d_in, inst d_in d_sae -> batch inst d_sae",2,2
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,5 Sparse Autoencoders in Toy Models,Gated & JumpReLU SAEs,implement Gated SAEs,einops.einsum,"batch inst d_sae, inst d_sae d_in -> batch inst d_in",2,2
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,5 Sparse Autoencoders in Toy Models,Gated & JumpReLU SAEs,implement JumpReLU SAEs,einops.einsum,"batch inst d_in, inst d_in d_sae -> batch inst d_sae",1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,5 Sparse Autoencoders in Toy Models,Gated & JumpReLU SAEs,implement JumpReLU SAEs,einops.einsum,"batch inst d_sae, inst d_sae d_in -> batch inst d_in",1,1
+1.5.4,Toy Models of Superposition & Sparse Autoencoders,5 Sparse Autoencoders in Toy Models,Training your SAE,,einops.rearrange,batch inst d_in -> inst d_in batch,1,0
+2.1,Intro to RL,1 Planning,Exact Policy Evaluation,implement policy_eval_exact,einops.einsum,"s s_next, s s_next -> s",1,1
+2.1,Intro to RL,1 Planning,Policy Evaluation,implement policy_eval_numerical,einops.reduce,s s_next -> s,1,1
+2.1,Intro to RL,1 Planning,Policy Improvement,implement policy_improvement,einops.einsum,"s a s_next, s a s_next -> s a",1,1
+2.4.1,RLHF,1 RLHF via GRPO,Sampling from a language model,implement logits_to_logprobs,eindex.eindex,b s [b s+1] -> b s,1,1
+2.4.1,RLHF,2 LoRA,Low-Rank Adaptation,implement LoRALinear,einops.einsum,"... d_in, d_in rank -> ... rank",1,1
+2.4.1,RLHF,2 LoRA,Low-Rank Adaptation,implement LoRALinear,einops.einsum,"... rank, rank d_out -> ... d_out",1,1
+2.4.1,RLHF,2 LoRA,Low-Rank Adaptation,implement LoRALinear,einops.einsum,"d_in rank, rank d_out -> d_out d_in",2,2
+2.4.2,RLVR,2 GRPO with verifiable rewards,,implement generation_logprobs,eindex.eindex,b s [b s] -> b s,1,1
+2.4.2,RLVR,2 GRPO with verifiable rewards,,implement generation_logprobs,einops.rearrange,n_prompts num_rollouts seq -> (n_prompts num_rollouts) seq,1,0
+2.4.2,RLVR,2 GRPO with verifiable rewards,,implement generation_logprobs,einops.repeat,n_prompts prefix_len -> (n_prompts num_rollouts) prefix_len,1,0
+2.4.2,RLVR,2 GRPO with verifiable rewards,,implement generation_logprobs,einops.rearrange,n_prompts num_rollouts -> (n_prompts num_rollouts),1,0
+2.4.2,RLVR,Bonus,Logprobs memory-time tradeoff,memory-efficient log-probs (optional),eindex.eindex,b s [b s] -> b s,1,1
+4.3,Interpreting Reasoning: Thought Anchors,2 Black-box Analysis,Semantic Similarity in Resampling,,einops.einsum,"chunk d, chunk resample d -> chunk resample",1,0

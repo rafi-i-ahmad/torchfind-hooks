@@ -1,0 +1,818 @@
+{
+ "shard": "numpy-01",
+ "bucket": "numpy",
+ "neighbours": [
+  "numpy.float64",
+  "numpy.generic",
+  "numpy.maximum",
+  "numpy.ndarray.astype",
+  "numpy.negative",
+  "numpy.ones_like",
+  "numpy.random.uniform",
+  "numpy.zeros_like",
+  "numpy.mean",
+  "numpy.percentile",
+  "numpy.random.shuffle",
+  "numpy.std",
+  "numpy.unravel_index",
+  "numpy.cumsum",
+  "numpy.stack",
+  "numpy.int32",
+  "numpy.where",
+  "numpy.cos",
+  "numpy.max",
+  "numpy.copy",
+  "numpy.ndarray.T",
+  "numpy.random.Generator.integers",
+  "numpy.random.Generator.random",
+  "numpy.abs",
+  "numpy.array_equal",
+  "numpy.eye",
+  "numpy.full",
+  "numpy.linalg.solve",
+  "numpy.ndarray.item",
+  "numpy.random.Generator",
+  "numpy.random.SeedSequence",
+  "numpy.random.SeedSequence.spawn",
+  "numpy.random.default_rng",
+  "numpy.random.randint",
+  "numpy.random.Generator.permutation",
+  "numpy.prod",
+  "numpy.concatenate",
+  "numpy.pad",
+  "numpy.log2",
+  "numpy.modf",
+  "numpy.ndarray.tolist",
+  "numpy.random.binomial",
+  "numpy.linalg.norm",
+  "numpy.argmin",
+  "numpy.dot",
+  "numpy.linspace",
+  "numpy.nan",
+  "numpy.nanmean",
+  "numpy.triu_indices_from",
+  "numpy.isnan",
+  "numpy.all",
+  "numpy.diff",
+  "numpy.ndarray.shape",
+  "numpy.nanstd",
+  "numpy.vstack",
+  "numpy.argpartition",
+  "numpy.corrcoef",
+  "numpy.triu"
+ ],
+ "entries": [
+  {
+   "id": "numpy.ndarray",
+   "kind": "constant or module",
+   "library": "numpy",
+   "forms": [
+    "numpy.ndarray"
+   ],
+   "doc": "ndarray(shape, dtype=np.float64, buffer=None, offset=0, strides=None, order=None) An array object represents a multidimensional, homogeneous array of fixed-size items. An associated data-type object describes the format of each element in the array (its byte-order, how many bytes it occupies in memory, whether it is an integer, a floating point number, or something else, etc.) Arrays should be constructed using `array`, `zeros` or `empty` (refer to the See Also section below). The parameters given here refer to a l",
+   "uses": 46,
+   "written_by_learner": 3,
+   "first_section": "0.0",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation",
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis",
+    "4.1 Emergent Misalignment / 4 Phase Transitions"
+   ],
+   "arena_examples": [
+    "def einsum_trace(mat: np.ndarray):",
+    "def einsum_mv(mat: np.ndarray, vec: np.ndarray):",
+    "def einsum_mm(mat1: np.ndarray, mat2: np.ndarray):"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.load",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.load"
+   ],
+   "doc": "Load arrays or pickled objects from ``.npy``, ``.npz`` or pickled files.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "0.0",
+   "where": [
+    "1.5.3 OthelloGPT / 1 Model Setup & Linear Probes",
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "arr = np.load(section_dir / \"numbers.npy\")",
+    "board_seqs_id = t.from_numpy(np.load(board_seqs_id_path)).long()",
+    "board_seqs_square = t.from_numpy(np.load(board_seqs_square_path)).long()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.sqrt",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.sqrt"
+   ],
+   "doc": "sqrt(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature]) Return the non-negative square-root of an array, element-wise.",
+   "uses": 11,
+   "written_by_learner": 6,
+   "first_section": "0.2",
+   "where": [
+    "1.5.2 Grokking and Modular Arithmetic / 2 Circuits & Feature Analysis",
+    "1.5.3 OthelloGPT / 4 Training a Probe",
+    "0.2 CNNs & ResNets / 1 Making your own modules",
+    "0.2 CNNs & ResNets / 3 Convolutions"
+   ],
+   "arena_examples": [
+    "sf = 1 / np.sqrt(in_features)",
+    "sf = 1 / np.sqrt(in_channels * kernel_width * kernel_height)",
+    "nn.init.kaiming_uniform_(W, a=np.sqrt(5))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.pi",
+   "kind": "constant or module",
+   "library": "numpy",
+   "forms": [
+    "numpy.pi"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 1 Optimizers",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 1 TMS: Superposition in a Nonprivileged Basis"
+   ],
+   "arena_examples": [
+    "norm = 1 / (2 * np.pi * x_sig * y_sig)",
+    "return np.cos(0.5 * np.pi * step / (steps - 1))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.random.choice",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.random.choice"
+   ],
+   "doc": "choice(a, size=None, replace=True, p=None) Generates a random sample from a given 1-D array",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "0.3",
+   "where": [
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states",
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases"
+   ],
+   "arena_examples": [
+    "indices = np.random.choice(len(cifar_trainset), n_inputs).tolist()",
+    "random_pairs = np.random.choice(len(self.word_pairs), n_prepended + 1, replace=False)",
+    "random_orders = np.random.choice([1, -1], n_prepended + 1)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.random.seed",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.random.seed"
+   ],
+   "doc": "seed(seed=None) Reseed the singleton RandomState instance. Notes ----- This is a convenience, legacy function that exists to support older code that uses the singleton RandomState. Best practice is to use a dedicated ``Generator`` instance rather than the random variate generation methods exposed directly in the random module.",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "0.3",
+   "where": [
+    "0.3 Optimization & Hyperparameters / 2 Weights and Biases",
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states"
+   ],
+   "arena_examples": [
+    "np.random.seed(seed)",
+    "np.random.seed(42)",
+    "np.random.seed(seed + n)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.zeros",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.zeros"
+   ],
+   "doc": "zeros(shape, dtype=None, order='C', *, device=None, like=None) Return a new array of given shape and type, filled with zeros.",
+   "uses": 19,
+   "written_by_learner": 8,
+   "first_section": "0.4",
+   "where": [
+    "2.1 Intro to RL / 2 Learning",
+    "2.1 Intro to RL / 3 Multi-Armed Bandit",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "2.1 Intro to RL / 1 Planning"
+   ],
+   "arena_examples": [
+    "return Tensor(np.zeros(shape))",
+    "comp_scores_baseline = np.zeros(n_samples)",
+    "states = np.zeros((n_games, n_moves, 8, 8), dtype=np.int32)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.array",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.array"
+   ],
+   "doc": "array(object, dtype=None, *, copy=True, order='K', subok=False, ndmin=0, ndmax=0, like=None) Create an array.",
+   "uses": 30,
+   "written_by_learner": 6,
+   "first_section": "0.4",
+   "where": [
+    "2.1 Intro to RL / 2 Learning",
+    "2.1 Intro to RL / 3 Multi-Armed Bandit",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "2.1 Intro to RL / 1 Planning"
+   ],
+   "arena_examples": [
+    "y = np.array(y)",
+    "x = np.array(x)",
+    "self.array = array if isinstance(array, Arr) else np.array(array)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.argmax",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.argmax",
+    "numpy.ndarray.argmax"
+   ],
+   "doc": "Returns the indices of the maximum values along an axis.",
+   "uses": 12,
+   "written_by_learner": 4,
+   "first_section": "0.4",
+   "where": [
+    "2.1 Intro to RL / 3 Multi-Armed Bandit",
+    "2.1 Intro to RL / 2 Learning",
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch",
+    "1.3.1 Linear Probes / 1 Setup & visualizing truth representations"
+   ],
+   "arena_examples": [
+    "result = np.argmax(x, axis=dim)",
+    "best_layer = all_layers[int(np.argmax(sweep_results[\"test_acc\"]))]",
+    "self.best_arm = int(np.argmax(self.arm_reward_means))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.log",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.log"
+   ],
+   "doc": "log(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature]) Natural logarithm, element-wise. The natural logarithm `log` is the inverse of the exponential function, so that `log(exp(x)) = x`. The natural logarithm is logarithm in base `e`.",
+   "uses": 8,
+   "written_by_learner": 4,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd",
+    "0.4 Build Your Own Backpropagation Framework / 1 Introduction to backprop",
+    "2.1 Intro to RL / 3 Multi-Armed Bandit",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "e = np.log(c)",
+    "g = np.log(f)",
+    "BACK_FUNCS.add_back_func(np.log, 0, log_back)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.arange",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.arange"
+   ],
+   "doc": "arange([start,] stop[, step,], dtype=None, *, device=None, like=None) Return evenly spaced values within a given interval. ``arange`` can be called with a varying number of positional arguments: * ``arange(stop)``: Values are generated within the half-open interval ``[0, stop)`` (in other words, the interval including `start` but excluding `stop`). * ``arange(start, stop)``: Values are generated within the half-open interval ``[start, stop)``. * ``arange(start, stop, step)`` Values are generated within the half-ope",
+   "uses": 10,
+   "written_by_learner": 2,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd",
+    "1.4.2 SAE Circuits / 2 Transcoders",
+    "1.5.2 Grokking and Modular Arithmetic / 1 Periodicity & Fourier basis",
+    "1.5.3 OthelloGPT / 4 Training a Probe"
+   ],
+   "arena_examples": [
+    "return Tensor(np.arange(start, end, step=step))",
+    "live_latents = np.arange(len(log_sparsity))[to_numpy(log_sparsity > -4)]",
+    "x=np.arange(5000) * 10,"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.random.rand",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.random.rand"
+   ],
+   "doc": "rand(d0, d1, ..., dn) Random values in a given shape.",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "self.weight = Parameter(Tensor(sf * (2 * np.random.rand(out_features, in_features) - 1)))",
+    "self.bias = Parameter(Tensor(sf * (2 * np.random.rand(out_features) - 1))) if bias else None"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.subtract",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.subtract"
+   ],
+   "doc": "subtract(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature]) Subtract arguments, element-wise.",
+   "uses": 6,
+   "written_by_learner": 2,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch",
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis"
+   ],
+   "arena_examples": [
+    "subtract = wrap_forward_fn(np.subtract)",
+    "BACK_FUNCS.add_back_func(np.subtract, 0, lambda grad_out, out, x, y: unbroadcast(grad_out, x))",
+    "BACK_FUNCS.add_back_func(np.subtract, 1, lambda grad_out, out, x, y: unbroadcast(-grad_out, y))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.sum",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.sum"
+   ],
+   "doc": "Sum of array elements over a given axis.",
+   "uses": 4,
+   "written_by_learner": 2,
+   "first_section": "0.4",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd",
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "return np.asarray(np.sum(x, axis=dim, keepdims=keepdim))",
+    "per_row = np.sum(~np.isnan(mat), axis=1)",
+    "return np.sum(p * np.log((p + eps) / (q + eps)))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.true_divide",
+   "kind": "constant or module",
+   "library": "numpy",
+   "forms": [
+    "numpy.true_divide"
+   ],
+   "doc": "divide(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature]) Divide arguments element-wise.",
+   "uses": 3,
+   "written_by_learner": 2,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "true_divide = wrap_forward_fn(np.true_divide)",
+    "BACK_FUNCS.add_back_func(np.true_divide, 0, lambda grad_out, out, x, y: unbroadcast(grad_out / y, x))",
+    "BACK_FUNCS.add_back_func(np.true_divide, 1, lambda grad_out, out, x, y: unbroadcast(grad_out * (-x / y**2), y))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.add",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.add"
+   ],
+   "doc": "add(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature]) Add arguments element-wise.",
+   "uses": 4,
+   "written_by_learner": 1,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "add = wrap_forward_fn(np.add)",
+    "BACK_FUNCS.add_back_func(np.add, 0, lambda grad_out, out, x, y: unbroadcast(grad_out, x))",
+    "BACK_FUNCS.add_back_func(np.add, 1, lambda grad_out, out, x, y: unbroadcast(grad_out, y))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.argsort",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.argsort"
+   ],
+   "doc": "Returns the indices that would sort an array. Perform an indirect sort along the given axis using the algorithm specified by the `kind` keyword. It returns an array of indices of the same shape as `a` that index data along the given axis in sorted order.",
+   "uses": 5,
+   "written_by_learner": 1,
+   "first_section": "0.4",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "return np.transpose(grad_out, np.argsort([ax % x.ndim for ax in axes]))",
+    "top_3_no_control = valid_indices[np.argsort(vert_scores_no_control[valid_mask])[-3:][::-1]]",
+    "top_3_with_control = valid_indices[np.argsort(vert_scores_with_control[valid_mask])[-3:][::-1]]"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.broadcast_to",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.broadcast_to"
+   ],
+   "doc": "Broadcast an array to a new shape.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "return np.broadcast_to(grad_out, x.shape)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.exp",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.exp"
+   ],
+   "doc": "exp(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature]) Calculate the exponential of all elements in the input array.",
+   "uses": 3,
+   "written_by_learner": 1,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "exp = wrap_forward_fn(np.exp)",
+    "BACK_FUNCS.add_back_func(np.exp, 0, exp_back)",
+    "exp_x = np.exp(x - np.max(x))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.expand_dims",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.expand_dims"
+   ],
+   "doc": "Expand the shape of an array. Insert a new axis that will appear at the `axis` position in the expanded array shape.",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "grad_out = np.expand_dims(grad_out, dim)",
+    "return np.expand_dims(result, axis=([] if dim is None else dim))"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.float32",
+   "kind": "constant or module",
+   "library": "numpy",
+   "forms": [
+    "numpy.float32"
+   ],
+   "doc": "Single-precision floating-point number type, compatible with C ``float``. :Character code: ``'f'`` :Canonical name: `numpy.single` :Alias on this platform (Linux x86_64): `numpy.float32`: 32-bit-precision floating-point number type: sign bit, 8 bits exponent, 23 bits mantissa.",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd",
+    "2.1 Intro to RL / 2 Learning"
+   ],
+   "arena_examples": [
+    "self.array = self.array.astype(np.float32)",
+    "self.e = np.zeros((self.num_states, self.num_actions), dtype=np.float32)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.multiply",
+   "kind": "constant or module",
+   "library": "numpy",
+   "forms": [
+    "numpy.multiply"
+   ],
+   "doc": "multiply(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature]) Multiply arguments element-wise.",
+   "uses": 4,
+   "written_by_learner": 1,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd"
+   ],
+   "arena_examples": [
+    "BACK_FUNCS.add_back_func(np.multiply, 0, multiply_back0)",
+    "BACK_FUNCS.add_back_func(np.multiply, 1, multiply_back1)",
+    "out.recipe = Recipe(np.multiply, (arg_a, arg_b), {}, parents)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.reshape",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.ndarray.reshape",
+    "numpy.reshape"
+   ],
+   "doc": "Returns a reshaped ndarray without changing data.",
+   "uses": 7,
+   "written_by_learner": 1,
+   "first_section": "0.4",
+   "where": [
+    "2.1 Intro to RL / 2 Learning",
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "V = agent.Q.max(axis=-1).reshape(4, 12)",
+    "pi = agent.Q.argmax(axis=-1).reshape(4, 12)",
+    "V = Q.max(axis=-1).reshape(4, 12)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.transpose",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.transpose"
+   ],
+   "doc": "Returns an array with axes transposed. For a 1-D array, this returns an unchanged view of the original array, as a transposed vector is simply the same vector. To convert a 1-D array into a 2-D column vector, an additional dimension must be added, e.g., ``np.atleast_2d(a).T`` achieves this, as does ``a[:, np.newaxis]``. For a 2-D array, this is the standard matrix transpose. For an n-D array, if axes are given, their order indicates how the axes are permuted (see Examples). If axes are not provided, then ``transpos",
+   "uses": 3,
+   "written_by_learner": 1,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "return np.transpose(grad_out, np.argsort([ax % x.ndim for ax in axes]))",
+    "BACK_FUNCS.add_back_func(np.transpose, 0, permute_back)",
+    "permute = wrap_forward_fn(np.transpose)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.add.at",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.add.at"
+   ],
+   "doc": "at(a, indices, b=None, /) Performs unbuffered in place operation on operand 'a' for elements specified by 'indices'. For addition ufunc, this method is equivalent to ``a[indices] += b``, except that results are accumulated for elements that are indexed more than once. For example, ``a[[0,0]] += 1`` will only increment the first element once because of buffering, whereas ``add.at(a, [0,0], 1)`` will increment the first element twice.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "np.add.at(new_grad_out, coerce_index(index), grad_out)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.allclose",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.allclose"
+   ],
+   "doc": "Returns True if two arrays are element-wise equal within a tolerance. The tolerance values are positive, typically very small numbers. The relative difference (`rtol` * abs(`b`)) and the absolute difference `atol` are added together to compare against the absolute difference between `a` and `b`.",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "assert a.grad is not None and np.allclose(a.grad.array, [2.0, 3.0, 4.0, 5.0])",
+    "assert b.grad is not None and np.allclose(b.grad.array, [2.0, 4.0, 6.0, 8.0])",
+    "if a.grad is not None and np.allclose(a.grad.array, [2.0, 3.0, 4.0, 5.0]):"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.asarray",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.asarray"
+   ],
+   "doc": "asarray(a, dtype=None, order=None, *, device=None, copy=None, like=None) Convert the input to an array.",
+   "uses": 6,
+   "written_by_learner": 0,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch",
+    "0.4 Build Your Own Backpropagation Framework / 1 Introduction to backprop",
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd"
+   ],
+   "arena_examples": [
+    "broadcasted = np.asarray(broadcasted)",
+    "return np.asarray(broadcasted)",
+    "return np.asarray(np.sum(x, axis=dim, keepdims=keepdim))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.empty",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.empty"
+   ],
+   "doc": "empty(shape, dtype=None, order='C', *, device=None, like=None) Return a new array of given shape and type, without initializing entries.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd"
+   ],
+   "arena_examples": [
+    "return Tensor(np.empty(shape))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.equal",
+   "kind": "constant or module",
+   "library": "numpy",
+   "forms": [
+    "numpy.equal"
+   ],
+   "doc": "equal(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature]) Return (x1 == x2) element-wise.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd"
+   ],
+   "arena_examples": [
+    "eq = wrap_forward_fn(np.equal, is_differentiable=False)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  }
+ ]
+}

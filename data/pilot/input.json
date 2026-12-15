@@ -1,0 +1,900 @@
+{
+ "scope": "Library symbols a learner has to write themselves in ARENA sections 0.0 (Prerequisites: einops, einsum, tensor manipulation) and 0.1 (Ray Tracing: batched tensor operations).",
+ "docs_from": "PyTorch 2.15 and einops 0.8.2 docstrings, truncated; numpy docstrings from numpy 2.5.3",
+ "entries": [
+  {
+   "id": "torch.Tensor.shape",
+   "forms": [
+    "torch.Tensor.shape"
+   ],
+   "doc": "shape() -> torch.Size Returns the size of the self tensor. Alias for size. See also Tensor.size.",
+   "uses_in_these_sections": 23,
+   "written_by_learner": 18,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation",
+    "0.1 Ray Tracing / 2 Batched Operations",
+    "0.1 Ray Tracing / 3 Triangles",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "assert true_classes.max() < scores.shape[1]",
+    "assert items.max() < prices.shape[0]",
+    "assert indexes.shape[0] <= matrix.shape[0]"
+   ]
+  },
+  {
+   "id": "einops.repeat",
+   "forms": [
+    "einops.repeat"
+   ],
+   "doc": "einops.repeat allows reordering elements and repeating them in arbitrary combinations. This operation includes functionality of repeat, tile, and broadcast functions. Examples for repeat operation: ```python # a grayscale image (of shape height x width) >>> image = np.random.randn(30, 40) # change it to RGB format by repeating in each channel >>> repeat(image, 'h w -> h w c', c=3).shape (30, 40, 3) # repeat image 2 times along height (vertical axis) >>> repeat(image, 'h w -> (repeat h) w', repeat=2).shape (60, 40) ",
+   "uses_in_these_sections": 17,
+   "written_by_learner": 17,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation",
+    "0.1 Ray Tracing / 2 Batched Operations",
+    "0.1 Ray Tracing / 3 Triangles",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "arr2 = einops.repeat(arr[0], \"c h w -> c (2 h) w\")",
+    "arr3 = einops.repeat(arr[0:2], \"b c h w -> c (b h) (2 w)\")",
+    "arr4 = einops.repeat(arr[0], \"c h w -> c (h 2) w\")"
+   ],
+   "arena_patterns": [
+    "w -> (w 7)",
+    "c h w -> c (2 h) w",
+    "b c h w -> c (b h) (2 w)",
+    "c h w -> c (h 2) w",
+    "y -> (y z)",
+    "z -> (y z)",
+    "nrays p d -> nrays nsegments p d",
+    "nsegments p d -> nrays nsegments p d",
+    "NT pts dims -> pts NR NT dims",
+    "NR pts dims -> pts NR NT dims",
+    "pts dims -> pts NR dims"
+   ]
+  },
+  {
+   "id": "torch.Tensor",
+   "forms": [
+    "torch.Tensor"
+   ],
+   "doc": "",
+   "uses_in_these_sections": 38,
+   "written_by_learner": 15,
+   "where": [
+    "0.1 Ray Tracing / 3 Triangles",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "def rearrange_1() -> Tensor:",
+    "def rearrange_2() -> Tensor:",
+    "def temperatures_average(temps: Tensor) -> Tensor:"
+   ]
+  },
+  {
+   "id": "jaxtyping.Float",
+   "forms": [
+    "jaxtyping.Float"
+   ],
+   "doc": "",
+   "uses_in_these_sections": 37,
+   "written_by_learner": 15,
+   "where": [
+    "0.1 Ray Tracing / 3 Triangles",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "def intersect_ray_1d(ray: Float[Tensor, \"points dims\"], segment: Float[Tensor, \"points dims\"]) -> bool:",
+    "rays: Float[Tensor, \"nrays 2 3\"], segments: Float[Tensor, \"nsegments 2 3\"]",
+    "def make_rays_2d(num_pixels_y: int, num_pixels_z: int, y_limit: float, z_limit: float) -> Float[Tensor, \"nrays 2 3\"]:"
+   ]
+  },
+  {
+   "id": "einops.rearrange",
+   "forms": [
+    "einops.rearrange"
+   ],
+   "doc": "einops.rearrange is a reader-friendly smart element reordering for multidimensional tensors. This operation includes functionality of transpose (axes permutation), reshape (view), squeeze, unsqueeze, stack, concatenate and other operations.",
+   "uses_in_these_sections": 9,
+   "written_by_learner": 9,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "arr1 = einops.rearrange(arr, \"b c h w -> c (b h) w\")",
+    "arr5 = einops.rearrange(arr[0], \"c h w -> h (c w)\")",
+    "arr6 = einops.rearrange(arr, \"(b1 b2) c h w -> c (b1 h) (b2 w)\", b1=2)"
+   ],
+   "arena_patterns": [
+    "(h w) -> h w",
+    "n -> n 1",
+    "n 1 -> n",
+    "b c h w -> c (b h) w",
+    "c h w -> h (c w)",
+    "(b1 b2) c h w -> c (b1 h) (b2 w)",
+    "c h w -> c w h",
+    "frames (y z) -> frames y z"
+   ]
+  },
+  {
+   "id": "torch.Tensor.size",
+   "forms": [
+    "torch.Tensor.size"
+   ],
+   "doc": "size(dim=None) -> torch.Size or int Returns the size of the self tensor. If ``dim`` is not specified, the returned value is a torch.Size, a subclass of tuple. If ``dim`` is specified, returns an int holding the size of that dimension.",
+   "uses_in_these_sections": 9,
+   "written_by_learner": 9,
+   "where": [
+    "0.1 Ray Tracing / 2 Batched Operations",
+    "0.1 Ray Tracing / 3 Triangles",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "NR = rays.size(0)",
+    "NS = segments.size(0)",
+    "NT = triangles.size(0)"
+   ]
+  },
+  {
+   "id": "einops.reduce",
+   "forms": [
+    "einops.reduce"
+   ],
+   "doc": "einops.reduce combines rearrangement and reduction using reader-friendly notation. Some examples: ```python >>> x = np.random.randn(100, 32, 64) # perform max-reduction on the first axis # Axis t does not appear on RHS - thus we reduced over t >>> y = reduce(x, 't b c -> b c', 'max') # same as previous, but using verbose names for axes >>> y = reduce(x, 'time batch channel -> batch channel', 'max') # let's pretend now that x is a batch of images # with 4 dims: batch=10, height=20, width=30, channel=40 >>> x = np.ra",
+   "uses_in_these_sections": 7,
+   "written_by_learner": 7,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation",
+    "0.1 Ray Tracing / 3 Triangles",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "arr8 = einops.reduce(arr, \"(b1 b2) c (h h2) (w w2) -> c (b1 h) (b2 w)\", \"max\", h2=2, w2=2, b1=2)",
+    "return einops.reduce(temps, \"(h 7) -> h\", \"mean\")",
+    "avg = einops.reduce(temps, \"(w 7) -> w\", \"mean\")"
+   ],
+   "arena_patterns": [
+    "(h 7) -> h",
+    "(w 7) -> w",
+    "(b1 b2) c (h h2) (w w2) -> c (b1 h) (b2 w)",
+    "NR NT -> NR"
+   ]
+  },
+  {
+   "id": "torch.stack",
+   "forms": [
+    "torch.stack"
+   ],
+   "doc": "stack(tensors, dim=0, *, out=None) -> Tensor Concatenates a sequence of tensors along a new dimension. All tensors need to be of the same size. .. seealso:: torch.cat concatenates the given sequence along an existing dimension.",
+   "uses_in_these_sections": 11,
+   "written_by_learner": 7,
+   "where": [
+    "0.1 Ray Tracing / 1 Rays & Segments",
+    "0.1 Ray Tracing / 2 Batched Operations",
+    "0.1 Ray Tracing / 3 Triangles",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "mat = t.stack([D, L_1 - L_2], dim=-1)",
+    "s, u, v = t.linalg.solve(t.stack([-D, B - A, C - A], dim=-1), O - A)",
+    "mat: Float[Tensor, \"NR 3 3\"] = t.stack([-D, B - A, C - A], dim=-1)"
+   ]
+  },
+  {
+   "id": "torch.linalg.solve",
+   "forms": [
+    "torch.linalg.solve"
+   ],
+   "doc": "",
+   "uses_in_these_sections": 7,
+   "written_by_learner": 7,
+   "where": [
+    "0.1 Ray Tracing / 1 Rays & Segments",
+    "0.1 Ray Tracing / 2 Batched Operations",
+    "0.1 Ray Tracing / 3 Triangles",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "sol = t.linalg.solve(mat, vec)",
+    "s, u, v = t.linalg.solve(t.stack([-D, B - A, C - A], dim=-1), O - A)",
+    "sol: Float[Tensor, \"NR 3\"] = t.linalg.solve(mat, vec)"
+   ]
+  },
+  {
+   "id": "torch.Tensor.to",
+   "forms": [
+    "torch.Tensor.to"
+   ],
+   "doc": "to(*args, **kwargs) -> Tensor Performs Tensor dtype and/or device conversion. A torch.dtype and torch.device are inferred from the arguments of ``self.to(*args, **kwargs)``. .. note:: If the ``self`` Tensor already has the correct torch.dtype and torch.device, then ``self`` is returned. Otherwise, the returned tensor is a copy of ``self`` with the desired torch.dtype and torch.device. .. note:: If ``self`` requires gradients (``requires_grad=True``) but the target ``dtype`` specified is an integer type, the returne",
+   "uses_in_these_sections": 7,
+   "written_by_learner": 7,
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "triangles = triangles.to(device)",
+    "rays = rays.to(device)",
+    "mat[is_singular] = t.eye(3).to(device)"
+   ]
+  },
+  {
+   "id": "torch.max",
+   "forms": [
+    "torch.Tensor.max",
+    "torch.max"
+   ],
+   "doc": "max(input, *, out=None) -> Tensor Returns the maximum value of all elements in the ``input`` tensor. .. note:: The difference between ``max``/``min`` and ``amax``/``amin`` is: - ``amax``/``amin`` supports reducing on multiple dimensions, - ``amax``/``amin`` does not return indices. Both ``amax``/``amin`` evenly distribute gradients between equal values when there are multiple input elements with the same minimum or maximum value. For ``max``/``min``: - If reduce over all dimensions(no dim specified), gradients even",
+   "uses_in_these_sections": 9,
+   "written_by_learner": 6,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "assert true_classes.max() < scores.shape[1]",
+    "assert items.max() < prices.shape[0]",
+    "C = matrix.max(dim=-1).values"
+   ]
+  },
+  {
+   "id": "torch.sum",
+   "forms": [
+    "torch.Tensor.sum",
+    "torch.sum"
+   ],
+   "doc": "sum(input, *, dtype=None) -> Tensor Returns the sum of all elements in the input tensor.",
+   "uses_in_these_sections": 7,
+   "written_by_learner": 7,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "assert abs(probs.sum() - 1.0) < 0.001",
+    "return (t.rand(n, 1) > t.cumsum(probs, dim=0)[:-1]).sum(dim=-1)",
+    "return prices[items].sum().item()"
+   ]
+  },
+  {
+   "id": "einops.einsum",
+   "forms": [
+    "einops.einsum"
+   ],
+   "doc": "einops.einsum calls einsum operations with einops-style named axes indexing, computing tensor products with an arbitrary number of tensors. Unlike typical einsum syntax, here you must pass tensors first, and then the pattern. Also, note that rearrange operations such as `\"(batch chan) out\"`, or singleton axes `()`, are not currently supported.",
+   "uses_in_these_sections": 6,
+   "written_by_learner": 6,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "return einops.einsum(mat, \"i i ->\")",
+    "return einops.einsum(mat, vec, \"i j, j -> i\")",
+    "return einops.einsum(mat1, mat2, \"i j, j k -> i k\")"
+   ],
+   "arena_patterns": [
+    "i i ->",
+    "i j, j -> i",
+    "i j, j k -> i k",
+    "i, i ->",
+    "i, j -> i j",
+    "nt dims, dims -> nt"
+   ]
+  },
+  {
+   "id": "torch.Tensor.item",
+   "forms": [
+    "torch.Tensor.item"
+   ],
+   "doc": "item() -> number Returns the value of this tensor as a standard Python number. This only works for tensors with one element. For other cases, see Tensor.tolist. This operation is not differentiable.",
+   "uses_in_these_sections": 5,
+   "written_by_learner": 5,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation",
+    "0.1 Ray Tracing / 1 Rays & Segments",
+    "0.1 Ray Tracing / 3 Triangles"
+   ],
+   "arena_examples": [
+    "return prices[items].sum().item()",
+    "return prices.gather(0, items).sum().item()",
+    "u = sol[0].item()"
+   ]
+  },
+  {
+   "id": "torch.linalg.det",
+   "forms": [
+    "torch.linalg.det"
+   ],
+   "doc": "",
+   "uses_in_these_sections": 5,
+   "written_by_learner": 5,
+   "where": [
+    "0.1 Ray Tracing / 2 Batched Operations",
+    "0.1 Ray Tracing / 3 Triangles",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "dets = t.linalg.det(mat)",
+    "dets: Float[Tensor, \"NR\"] = t.linalg.det(mat)",
+    "dets: Float[Tensor, \"NR NT\"] = t.linalg.det(mat)"
+   ]
+  },
+  {
+   "id": "torch.abs",
+   "forms": [
+    "torch.Tensor.abs",
+    "torch.abs"
+   ],
+   "doc": "abs(input: Tensor, *, out: Optional[Tensor]) -> Tensor Computes the absolute value of each element in input. .. math:: \\text_ = |\\text_|",
+   "uses_in_these_sections": 5,
+   "written_by_learner": 5,
+   "where": [
+    "0.1 Ray Tracing / 2 Batched Operations",
+    "0.1 Ray Tracing / 3 Triangles",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "is_singular = dets.abs() < 1e-6",
+    "is_overlapping_mask = (rows == rows[0]) & ((cols - cols[0]).abs() <= buffer)",
+    "print(f\"Max difference in logits: {(logits_with_hooks - logits_original).abs().max().item():.6f}\")"
+   ]
+  },
+  {
+   "id": "torch.eye",
+   "forms": [
+    "torch.eye"
+   ],
+   "doc": "eye(n, m=None, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False) -> Tensor Returns a 2-D tensor with ones on the diagonal and zeros elsewhere.",
+   "uses_in_these_sections": 5,
+   "written_by_learner": 5,
+   "where": [
+    "0.1 Ray Tracing / 2 Batched Operations",
+    "0.1 Ray Tracing / 3 Triangles",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "mat[is_singular] = t.eye(2)",
+    "mat[is_singular] = t.eye(3)",
+    "mat[is_singular] = t.eye(3).to(device)"
+   ]
+  },
+  {
+   "id": "torch.unbind",
+   "forms": [
+    "torch.Tensor.unbind",
+    "torch.unbind"
+   ],
+   "doc": "unbind(input, dim=0) -> seq Removes a tensor dimension. Returns a tuple of all slices along a given dimension, already without it.",
+   "uses_in_these_sections": 5,
+   "written_by_learner": 5,
+   "where": [
+    "0.1 Ray Tracing / 3 Triangles",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "O, D = rays.unbind(dim=1)",
+    "s, u, v = sol.unbind(dim=-1)",
+    "s, u, v = sol.unbind(-1)"
+   ]
+  },
+  {
+   "id": "torch.return_types.values",
+   "forms": [
+    "torch.return_types.values"
+   ],
+   "doc": "",
+   "uses_in_these_sections": 3,
+   "written_by_learner": 3,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "C = matrix.max(dim=-1).values",
+    "exp = (matrix - matrix.max(dim=-1, keepdim=True).values).exp()",
+    "C = matrix.max(dim=1, keepdim=True).values"
+   ]
+  },
+  {
+   "id": "torch.linspace",
+   "forms": [
+    "torch.linspace"
+   ],
+   "doc": "linspace(start, end, steps, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False) -> Tensor Creates a one-dimensional tensor of size steps whose values are evenly spaced from start to end, inclusive. That is, the value are: .. math:: (\\text, \\text + \\frac{\\text - \\text}{\\text - 1}, \\ldots, \\text + (\\text - 2) * \\frac{\\text - \\text}{\\text - 1}, \\text)",
+   "uses_in_these_sections": 3,
+   "written_by_learner": 3,
+   "where": [
+    "0.1 Ray Tracing / 1 Rays & Segments",
+    "0.1 Ray Tracing / 2 Batched Operations"
+   ],
+   "arena_examples": [
+    "t.linspace(-y_limit, y_limit, num_pixels, out=rays[:, 1, 1])",
+    "ygrid = t.linspace(-y_limit, y_limit, num_pixels_y)",
+    "zgrid = t.linspace(-z_limit, z_limit, num_pixels_z)"
+   ]
+  },
+  {
+   "id": "torch.gather",
+   "forms": [
+    "torch.Tensor.gather",
+    "torch.gather"
+   ],
+   "doc": "gather(input, dim, index, *, sparse_grad=False, out=None) -> Tensor Gathers values along an axis specified by `dim`. For a 3-D tensor the output is specified by:: out[i][j][k] = input[index[i][j][k]][j][k] # if dim == 0 out[i][j][k] = input[i][index[i][j][k]][k] # if dim == 1 out[i][j][k] = input[i][j][index[i][j][k]] # if dim == 2 input and index must have the same number of dimensions. It is also required that ``index.size(d) <= input.size(d)`` for all dimensions ``d != dim``. out will have the same shape as inde",
+   "uses_in_these_sections": 3,
+   "written_by_learner": 2,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "out = matrix.gather(1, indexes)",
+    "return prices.gather(0, items).sum().item()",
+    "pred_at_index = logprobs.gather(1, indices)"
+   ]
+  },
+  {
+   "id": "torch.arange",
+   "forms": [
+    "torch.arange"
+   ],
+   "doc": "arange(start=0, end, step=1, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False) -> Tensor Returns a 1-D tensor of size \\left\\lceil \\frac{\\text - \\text}{\\text} \\right\\rceil with values from the interval ``[start, end)`` taken with common difference step beginning from `start`. Note: When using floating-point dtypes (especially reduced precision types like ``bfloat16``), the results may be affected by floating-point rounding behavior. Some values in the sequence might not be exactly repr",
+   "uses_in_these_sections": 2,
+   "written_by_learner": 2,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "return einops.rearrange(t.arange(3, 9), \"(h w) -> h w\", h=3, w=2)",
+    "return einops.rearrange(t.arange(1, 7), \"(h w) -> h w\", h=2, w=3)",
+    "correct_token_logits = logits[0, t.arange(len(tokens[0]) - 1), tokens[0, 1:]]"
+   ]
+  },
+  {
+   "id": "torch.Tensor.T",
+   "forms": [
+    "torch.Tensor.T"
+   ],
+   "doc": "Returns a view of this tensor with its dimensions reversed. If ``n`` is the number of dimensions in ``x``, ``x.T`` is equivalent to ``x.permute(n-1, n-2, ..., 0)``. .. warning:: The use of Tensor.T on tensors of dimension other than 2 to reverse their shape is deprecated and it will throw an error in a future release. Consider .Tensor.mT to transpose batches of matrices or `x.permute(*torch.arange(x.ndim - 1, -1, -1))` to reverse the dimensions of a tensor.",
+   "uses_in_these_sections": 2,
+   "written_by_learner": 2,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "return matrix_normalized @ matrix_normalized.T",
+    "return matrix[tuple(coords.T)]",
+    "return grad_out @ y.T"
+   ]
+  },
+  {
+   "id": "torch.Tensor.ndim",
+   "forms": [
+    "torch.Tensor.ndim"
+   ],
+   "doc": "Alias for Tensor.dim()",
+   "uses_in_these_sections": 2,
+   "written_by_learner": 2,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "assert matrix.ndim == indexes.ndim",
+    "if probs.ndim == 1:",
+    "if self.array.ndim == 0:"
+   ]
+  },
+  {
+   "id": "torch.exp",
+   "forms": [
+    "torch.Tensor.exp",
+    "torch.exp"
+   ],
+   "doc": "exp(input, *, out=None) -> Tensor Returns a new tensor with the exponential of the elements of the input tensor input. .. math:: y_ = e^{x_}",
+   "uses_in_these_sections": 3,
+   "written_by_learner": 3,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "exp = (matrix - matrix.max(dim=-1, keepdim=True).values).exp()",
+    "return matrix - C - (matrix - C).exp().sum(dim=1, keepdim=True).log()",
+    "logprobs = logits - logits.exp().sum(-1, keepdim=True).log()"
+   ]
+  },
+  {
+   "id": "torch.norm",
+   "forms": [
+    "torch.Tensor.norm",
+    "torch.norm"
+   ],
+   "doc": "Returns the matrix norm or vector norm of a given tensor. .. warning:: torch.norm is deprecated and may be removed in a future PyTorch release. Its documentation and behavior may be incorrect, and it is no longer actively maintained. Use torch.linalg.vector_norm when computing vector norms and torch.linalg.matrix_norm when computing matrix norms. For a function with a similar behavior as this one see torch.linalg.norm. Note, however, the signature for these functions is slightly different than the signature for ``t",
+   "uses_in_these_sections": 2,
+   "written_by_learner": 2,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation",
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "row_norms = matrix.norm(dim=1, keepdim=True)  # keepdim=True",
+    "normals /= normals.norm(dim=1, keepdim=True)",
+    "return W_ABs.norm() / (W_As.norm() * W_Bs.norm())"
+   ]
+  },
+  {
+   "id": "torch.zeros",
+   "forms": [
+    "torch.zeros"
+   ],
+   "doc": "zeros(*size, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False) -> Tensor Returns a tensor filled with the scalar value `0`, with the shape defined by the variable argument size.",
+   "uses_in_these_sections": 2,
+   "written_by_learner": 2,
+   "where": [
+    "0.1 Ray Tracing / 1 Rays & Segments",
+    "0.1 Ray Tracing / 2 Batched Operations"
+   ],
+   "arena_examples": [
+    "rays = t.zeros((num_pixels, 2, 3), dtype=t.float32)",
+    "rays = t.zeros((n_pixels, 2, 3), dtype=t.float32)",
+    "self.bias = nn.Parameter(t.zeros(num_features))"
+   ]
+  },
+  {
+   "id": "torch.float32",
+   "forms": [
+    "torch.float32"
+   ],
+   "doc": "",
+   "uses_in_these_sections": 2,
+   "written_by_learner": 2,
+   "where": [
+    "0.1 Ray Tracing / 1 Rays & Segments",
+    "0.1 Ray Tracing / 2 Batched Operations"
+   ],
+   "arena_examples": [
+    "rays = t.zeros((num_pixels, 2, 3), dtype=t.float32)",
+    "rays = t.zeros((n_pixels, 2, 3), dtype=t.float32)",
+    "transforms.ToDtype(t.float32, scale=True),"
+   ]
+  },
+  {
+   "id": "torch.where",
+   "forms": [
+    "torch.where"
+   ],
+   "doc": "where(condition, input, other, *, out=None) -> Tensor Return a tensor of elements selected from either input or other, depending on condition. The operation is defined as: .. math:: \\text_i = \\begin \\text_i & \\text{if } \\text_i \\\\ \\text_i & \\text \\\\ \\end",
+   "uses_in_these_sections": 2,
+   "written_by_learner": 2,
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "intensity_per_triangle_signed = t.where(intensity_per_triangle > 0, intensity_per_triangle, 0.0)",
+    "intensity = t.where(closest_distances.isfinite(), intensity, 0.0)",
+    "logprobs[range(batch), ngram_end_tokens] = t.where("
+   ]
+  },
+  {
+   "id": "torch.Tensor.cpu",
+   "forms": [
+    "torch.Tensor.cpu"
+   ],
+   "doc": "cpu(memory_format=torch.preserve_format) -> Tensor Returns a copy of this object in CPU memory. If this object is already in CPU memory, then no copy is performed and the original object is returned.",
+   "uses_in_these_sections": 2,
+   "written_by_learner": 2,
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "return einops.reduce(s, \"NR NT -> NR\", \"min\").cpu()",
+    "return intensity.cpu()",
+    "all_acts[layer].append(acts.cpu().float())"
+   ]
+  },
+  {
+   "id": "torch.cos",
+   "forms": [
+    "torch.cos"
+   ],
+   "doc": "cos(input, *, out=None) -> Tensor Returns a new tensor with the cosine of the elements of input given in radians. .. math:: \\text_ = \\cos(\\text_)",
+   "uses_in_these_sections": 2,
+   "written_by_learner": 2,
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "[t.cos(theta), 0.0, t.sin(theta)],",
+    "[-t.sin(theta), 0.0, t.cos(theta)],",
+    "fourier_basis[2 * i - 1] = t.cos(2 * t.pi * t.arange(p) * i / p)"
+   ]
+  },
+  {
+   "id": "torch.sin",
+   "forms": [
+    "torch.sin"
+   ],
+   "doc": "sin(input, *, out=None) -> Tensor Returns a new tensor with the sine of the elements in the input tensor, where each value in this input tensor is in radians. .. math:: \\text_ = \\sin(\\text_)",
+   "uses_in_these_sections": 2,
+   "written_by_learner": 2,
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "[t.cos(theta), 0.0, t.sin(theta)],",
+    "[-t.sin(theta), 0.0, t.cos(theta)],",
+    "fourier_basis[2 * i] = t.sin(2 * t.pi * t.arange(p) * i / p)"
+   ]
+  },
+  {
+   "id": "torch.std",
+   "forms": [
+    "torch.std"
+   ],
+   "doc": "std(input, dim=None, *, correction=1, keepdim=False, out=None) -> Tensor Calculates the standard deviation over the dimensions specified by dim. dim can be a single dimension, list of dimensions, or ``None`` to reduce over all dimensions. The standard deviation (\\sigma) is calculated as .. math:: \\sigma = \\sqrt{\\frac{1}{\\max(0,~N - \\delta N)}\\sum_{i=0}^{N-1}(x_i-\\bar)^2} where x is the sample set of elements, \\bar is the sample mean, N is the number of samples and \\delta N is the correction.",
+   "uses_in_these_sections": 1,
+   "written_by_learner": 1,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "std = einops.reduce(temps, \"(h 7) -> h\", t.std)",
+    "decomposed_scores, \"query_decomp key_decomp query_pos key_pos -> query_decomp key_decomp\", t.std"
+   ]
+  },
+  {
+   "id": "torch.all",
+   "forms": [
+    "torch.Tensor.all",
+    "torch.all"
+   ],
+   "doc": "all(input: Tensor, *, out=None) -> Tensor Tests if all elements in input evaluate to `True`. .. note:: This function matches the behaviour of NumPy in returning output of dtype `bool` for all supported dtypes except `uint8`. For `uint8` the dtype of output is `uint8` itself.",
+   "uses_in_these_sections": 1,
+   "written_by_learner": 1,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "assert (probs >= 0).all()",
+    "assert (my_predictions == pretrained_predictions).all()",
+    "ngrams_are_repeated = (ngrams[:, :-1] == last_ngram_prefix).all(-1)  # (batch,)"
+   ]
+  },
+  {
+   "id": "torch.rand",
+   "forms": [
+    "torch.rand"
+   ],
+   "doc": "rand(*size, *, generator=None, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False, pin_memory=False) -> Tensor",
+   "uses_in_these_sections": 1,
+   "written_by_learner": 1,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "return (t.rand(n, 1) > t.cumsum(probs, dim=0)[:-1]).sum(dim=-1)",
+    "L_1, L_2 = t.rand(2, 2)",
+    "weight = sf * (2 * t.rand(out_features, in_features) - 1)"
+   ]
+  },
+  {
+   "id": "torch.cumsum",
+   "forms": [
+    "torch.cumsum"
+   ],
+   "doc": "cumsum(input, dim, *, dtype=None, out=None) -> Tensor Returns the cumulative sum of elements of input in the dimension dim. For example, if input is a vector of size N, the result will also be a vector of size N, with elements. .. math:: y_i = x_1 + x_2 + x_3 + \\dots + x_i",
+   "uses_in_these_sections": 1,
+   "written_by_learner": 1,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "return (t.rand(n, 1) > t.cumsum(probs, dim=0)[:-1]).sum(dim=-1)",
+    "altitude = t.cumsum(change, -1)"
+   ]
+  },
+  {
+   "id": "torch.mean",
+   "forms": [
+    "torch.Tensor.mean",
+    "torch.mean"
+   ],
+   "doc": "mean(input, *, dtype=None) -> Tensor .. note:: If the `input` tensor is empty, ``torch.mean()`` returns ``nan``. This behavior is consistent with NumPy and follows the definition that the mean over an empty set is undefined. Returns the mean value of all elements in the input tensor. Input must be floating point or complex.",
+   "uses_in_these_sections": 1,
+   "written_by_learner": 1,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "return (scores.argmax(dim=1) == true_classes).float().mean()",
+    "mean = x.mean(dim=(0, 2, 3))",
+    "kl_div_loss = (0.5 * (mu**2 + t.exp(2 * logsigma) - 1) - logsigma).mean() * self.args.beta_kl"
+   ]
+  },
+  {
+   "id": "torch.Tensor.float",
+   "forms": [
+    "torch.Tensor.float"
+   ],
+   "doc": "float(memory_format=torch.preserve_format) -> Tensor ``self.float()`` is equivalent to ``self.to(torch.float32)``. See to.",
+   "uses_in_these_sections": 1,
+   "written_by_learner": 1,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "return (scores.argmax(dim=1) == true_classes).float().mean()",
+    "probs = freqs.float() / freqs.sum()",
+    "total += (t.argmax(AB_slice, dim=1) == indices).float().sum().item()"
+   ]
+  },
+  {
+   "id": "torch.argmax",
+   "forms": [
+    "torch.Tensor.argmax",
+    "torch.argmax"
+   ],
+   "doc": "argmax(input) -> LongTensor Returns the indices of the maximum value of all elements in the input tensor. This is the second value returned by torch.max. See its documentation for the exact semantics of this method. .. note:: If there are multiple maximal values then the indices of the first maximal value are returned.",
+   "uses_in_these_sections": 1,
+   "written_by_learner": 1,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "return (scores.argmax(dim=1) == true_classes).float().mean()",
+    "total_correct += (logits.argmax(dim=1) == labels).sum().item()",
+    "b = a.argmax()"
+   ]
+  },
+  {
+   "id": "torch.log",
+   "forms": [
+    "torch.Tensor.log",
+    "torch.log"
+   ],
+   "doc": "log(input, *, out=None) -> Tensor Returns a new tensor with the natural logarithm of the elements of input. .. math:: y_ = \\log_ (x_)",
+   "uses_in_these_sections": 2,
+   "written_by_learner": 2,
+   "where": [
+    "0.0 Prerequisites / 2 Einops, Einsum & Tensor Manipulation"
+   ],
+   "arena_examples": [
+    "return C + t.log(t.sum(exps, dim=-1))",
+    "self.log_theta = nn.Parameter(t.full((cfg.n_inst, cfg.d_sae), t.log(t.tensor(THETA_INIT))))",
+    "self.log_theta.data[dead_latents_mask] = t.log(t.tensor(THETA_INIT))"
+   ]
+  },
+  {
+   "id": "torch.any",
+   "forms": [
+    "torch.Tensor.any",
+    "torch.any"
+   ],
+   "doc": "any(input: Tensor, *, out: Optional[Tensor]) -> Tensor Tests if any element in input evaluates to `True`. .. note:: This function matches the behaviour of NumPy in returning output of dtype `bool` for all supported dtypes except `uint8`. For `uint8` the dtype of output is `uint8` itself.",
+   "uses_in_these_sections": 1,
+   "written_by_learner": 1,
+   "where": [
+    "0.1 Ray Tracing / 2 Batched Operations"
+   ],
+   "arena_examples": [
+    "return ((u >= 0) & (v >= 0) & (v <= 1) & ~is_singular).any(dim=-1)",
+    "if t.isnan(output).any():",
+    "alive_latents = (acts[:, s2_pos] > 0.0).any(dim=0).nonzero().squeeze().tolist()"
+   ]
+  },
+  {
+   "id": "torch.tensor",
+   "forms": [
+    "torch.tensor"
+   ],
+   "doc": "tensor(data, *, dtype=None, device=None, requires_grad=False, pin_memory=False) -> Tensor Constructs a tensor with no autograd history (also known as a \"leaf tensor\", see :doc:`/notes/autograd`) by copying data. .. warning:: When working with tensors prefer using torch.Tensor.clone, torch.Tensor.detach, and torch.Tensor.requires_grad_ for readability. Letting `t` be a tensor, ``torch.tensor(t)`` is equivalent to ``t.detach().clone()``, and ``torch.tensor(t, requires_grad=True)`` is equivalent to ``t.detach().clone(",
+   "uses_in_these_sections": 4,
+   "written_by_learner": 1,
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "segments = t.tensor(",
+    "A = t.tensor([1, 0.0, -0.5])",
+    "B = t.tensor([1, -0.5, 0.0])"
+   ]
+  },
+  {
+   "id": "torch.backends.mps.is_available",
+   "forms": [
+    "torch.backends.mps.is_available"
+   ],
+   "doc": "",
+   "uses_in_these_sections": 2,
+   "written_by_learner": 1,
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "device = \"cuda\" if t.cuda.is_available() else \"mps\" if t.backends.mps.is_available() else \"cpu\"",
+    "device = t.device(\"mps\" if t.backends.mps.is_available() else \"cuda\" if t.cuda.is_available() else \"cpu\")",
+    "device = torch.device(\"mps\" if torch.backends.mps.is_available() else \"cuda\" if torch.cuda.is_available() else \"cpu\")"
+   ]
+  },
+  {
+   "id": "torch.cuda.is_available",
+   "forms": [
+    "torch.cuda.is_available"
+   ],
+   "doc": "",
+   "uses_in_these_sections": 2,
+   "written_by_learner": 1,
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "device = \"cuda\" if t.cuda.is_available() else \"mps\" if t.backends.mps.is_available() else \"cpu\"",
+    "device = t.device(\"mps\" if t.backends.mps.is_available() else \"cuda\" if t.cuda.is_available() else \"cpu\")",
+    "assert t.cuda.is_available()"
+   ]
+  },
+  {
+   "id": "torch.isfinite",
+   "forms": [
+    "torch.Tensor.isfinite",
+    "torch.isfinite"
+   ],
+   "doc": "isfinite(input) -> Tensor Returns a new tensor with boolean elements representing if each element is `finite` or not. Real values are finite when they are not NaN, negative infinity, or infinity. Complex values are finite when both their real and imaginary parts are finite.",
+   "uses_in_these_sections": 2,
+   "written_by_learner": 1,
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "zmax=distances[distances.isfinite()].quantile(0.99).item(),",
+    "intensity = t.where(closest_distances.isfinite(), intensity, 0.0)"
+   ]
+  },
+  {
+   "id": "torch.min",
+   "forms": [
+    "torch.Tensor.min",
+    "torch.min"
+   ],
+   "doc": "min(input, *, out=None) -> Tensor Returns the minimum value of all elements in the input tensor. .. note:: The difference between ``max``/``min`` and ``amax``/``amin`` is: - ``amax``/``amin`` supports reducing on multiple dimensions, - ``amax``/``amin`` does not return indices. Both ``amax``/``amin`` evenly distribute gradients between equal values when there are multiple input elements with the same minimum or maximum value. For ``max``/``min``: - If reduce over all dimensions(no dim specified), gradients evenly d",
+   "uses_in_these_sections": 1,
+   "written_by_learner": 1,
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "closest_distances, closest_triangles_for_each_ray = s.min(dim=-1)  # both shape [NR]",
+    "x0=attribution_values.min().item(),",
+    "y0=attribution_values.min().item(),"
+   ]
+  },
+  {
+   "id": "torch.cross",
+   "forms": [
+    "torch.cross"
+   ],
+   "doc": "cross(input, other, dim=None, *, out=None) -> Tensor Returns the cross product of vectors in dimension dim of input and other. Supports input of float, double, cfloat and cdouble dtypes. Also supports batches of vectors, for which it computes the product along the dimension dim. In this case, the output has the same batch dimensions as the inputs. .. warning:: If dim is not given, it defaults to the first dimension found with the size 3. Note that this might be unexpected. This behavior is deprecated and will be ch",
+   "uses_in_these_sections": 1,
+   "written_by_learner": 1,
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "normals = t.cross(triangles[:, 2] - triangles[:, 0], triangles[:, 1] - triangles[:, 0], dim=1)  # shape [NT dims]"
+   ]
+  },
+  {
+   "id": "torch.inf",
+   "forms": [
+    "torch.inf"
+   ],
+   "doc": "",
+   "uses_in_these_sections": 1,
+   "written_by_learner": 1,
+   "where": [
+    "0.1 Ray Tracing / 4 Video & Lighting"
+   ],
+   "arena_examples": [
+    "s[~intersects] = t.inf",
+    "x_padded = pad2d(x, left=padding_w, right=padding_w, top=padding_h, bottom=padding_h, pad_value=-t.inf)",
+    "legal_score = t.where(node.legal, puct_score, -t.inf)"
+   ]
+  }
+ ]
+}

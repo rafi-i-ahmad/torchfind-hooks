@@ -1,0 +1,765 @@
+{
+ "shard": "numpy-03",
+ "bucket": "numpy",
+ "neighbours": [
+  "numpy.ndarray",
+  "numpy.load",
+  "numpy.sqrt",
+  "numpy.pi",
+  "numpy.random.choice",
+  "numpy.random.seed",
+  "numpy.zeros",
+  "numpy.array",
+  "numpy.argmax",
+  "numpy.log",
+  "numpy.arange",
+  "numpy.random.rand",
+  "numpy.subtract",
+  "numpy.sum",
+  "numpy.true_divide",
+  "numpy.add",
+  "numpy.argsort",
+  "numpy.broadcast_to",
+  "numpy.exp",
+  "numpy.expand_dims",
+  "numpy.float32",
+  "numpy.multiply",
+  "numpy.reshape",
+  "numpy.transpose",
+  "numpy.add.at",
+  "numpy.allclose",
+  "numpy.asarray",
+  "numpy.empty",
+  "numpy.equal",
+  "numpy.float64",
+  "numpy.generic",
+  "numpy.maximum",
+  "numpy.ndarray.astype",
+  "numpy.negative",
+  "numpy.ones_like",
+  "numpy.random.uniform",
+  "numpy.zeros_like",
+  "numpy.mean",
+  "numpy.percentile",
+  "numpy.random.shuffle",
+  "numpy.std",
+  "numpy.unravel_index",
+  "numpy.cumsum",
+  "numpy.stack",
+  "numpy.int32",
+  "numpy.where",
+  "numpy.cos",
+  "numpy.max",
+  "numpy.copy",
+  "numpy.ndarray.T",
+  "numpy.random.Generator.integers",
+  "numpy.random.Generator.random",
+  "numpy.abs",
+  "numpy.array_equal",
+  "numpy.eye",
+  "numpy.full",
+  "numpy.linalg.solve",
+  "numpy.ndarray.item"
+ ],
+ "entries": [
+  {
+   "id": "numpy.random.Generator",
+   "kind": "class",
+   "library": "numpy",
+   "forms": [
+    "numpy.random.Generator"
+   ],
+   "doc": "Container for the BitGenerators. `Generator` exposes a number of methods for generating random numbers drawn from a variety of probability distributions. In addition to the distribution-specific arguments, each method takes a keyword argument `size` that defaults to ``None``. If `size` is ``None``, then a single value is generated and returned. If `size` is an integer, then a 1-D array filled with generated values is returned. If `size` is a tuple, then an array with that shape is filled and returned. The function ",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "2.1",
+   "where": [
+    "2.3 PPO / 1 Setting up our agent",
+    "2.1 Intro to RL / 2 Learning",
+    "2.1 Intro to RL / 3 Multi-Armed Bandit"
+   ],
+   "arena_examples": [
+    "rng: np.random.Generator",
+    "def get_minibatch_indices(rng: Generator, batch_size: int, minibatch_size: int) -> list[np.ndarray]:",
+    "rng: Generator"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.random.SeedSequence",
+   "kind": "class",
+   "library": "numpy",
+   "forms": [
+    "numpy.random.SeedSequence"
+   ],
+   "doc": "SeedSequence mixes sources of entropy in a reproducible way to set the initial state for independent and very probably non-overlapping BitGenerators. Once the SeedSequence is instantiated, you can call the `generate_state` method to get an appropriately sized seed. Calling `spawn(n) <spawn>` will create ``n`` SeedSequences that can be used to seed independent BitGenerators, i.e. for different threads.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.1",
+   "where": [
+    "2.1 Intro to RL / 2 Learning",
+    "2.1 Intro to RL / 3 Multi-Armed Bandit"
+   ],
+   "arena_examples": [
+    "self.rng = np.random.default_rng(np.random.SeedSequence(seed).spawn(1)[0])"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.random.SeedSequence.spawn",
+   "kind": "method",
+   "library": "numpy",
+   "forms": [
+    "numpy.random.SeedSequence.spawn"
+   ],
+   "doc": "spawn(n_children) Spawn a number of child `SeedSequence` s by extending the `spawn_key`. See seedsequence-spawn for additional notes on spawning children.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.1",
+   "where": [
+    "2.1 Intro to RL / 2 Learning",
+    "2.1 Intro to RL / 3 Multi-Armed Bandit"
+   ],
+   "arena_examples": [
+    "self.rng = np.random.default_rng(np.random.SeedSequence(seed).spawn(1)[0])"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.random.default_rng",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.random.default_rng"
+   ],
+   "doc": "default_rng(seed=None) Construct a new Generator with the default BitGenerator (PCG64).",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "2.1",
+   "where": [
+    "2.1 Intro to RL / 3 Multi-Armed Bandit",
+    "2.1 Intro to RL / 2 Learning",
+    "2.3 PPO / 1 Setting up our agent",
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "self.rng = np.random.default_rng(np.random.SeedSequence(seed).spawn(1)[0])",
+    "base_rng = np.random.default_rng(base_seed)",
+    "self.rng = np.random.default_rng(seed)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.random.randint",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.random.randint"
+   ],
+   "doc": "randint(low, high=None, size=None, dtype=int) Return random integers from `low` (inclusive) to `high` (exclusive). Return random integers from the \"discrete uniform\" distribution of the specified dtype in the \"half-open\" interval [`low`, `high`). If `high` is None (the default), then results are from [0, `low`).",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.1",
+   "where": [
+    "2.1 Intro to RL / 1 Planning"
+   ],
+   "arena_examples": [
+    "pi_random = np.random.randint(0, norvig.num_actions, (norvig.num_states,))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.random.Generator.permutation",
+   "kind": "method",
+   "library": "numpy",
+   "forms": [
+    "numpy.random.Generator.permutation"
+   ],
+   "doc": "permutation(x, axis=0) Randomly permute a sequence, or return a permuted range.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "2.3",
+   "where": [
+    "2.3 PPO / 1 Setting up our agent"
+   ],
+   "arena_examples": [
+    "indices = rng.permutation(batch_size).reshape(num_minibatches, minibatch_size)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.prod",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.prod"
+   ],
+   "doc": "Return the product of array elements over a given axis.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.3",
+   "where": [
+    "2.3 PPO / 1 Setting up our agent",
+    "2.4.2 RLVR / Bonus"
+   ],
+   "arena_examples": [
+    "self.action_dim = int(np.prod(space.shape)) if isinstance(space, gym.spaces.Box) else None  # continuous",
+    "return 1.0 - float(np.prod(1.0 - k / np.arange(n - c + 1, n + 1)))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.concatenate",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.concatenate"
+   ],
+   "doc": "Join a sequence of arrays along an existing axis. .. versionadded:: 2.0 ``numpy.concat`` added as a shorthand for ``numpy.concatenate``.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "2.3.2",
+   "where": [
+    "2.3.2 Goal Misgeneralisation / Bonus"
+   ],
+   "arena_examples": [
+    "np.concatenate(",
+    "image = np.concatenate(rows, axis=0)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.pad",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.pad"
+   ],
+   "doc": "Pad an array.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.3.2",
+   "where": [
+    "2.3.2 Goal Misgeneralisation / Bonus"
+   ],
+   "arena_examples": [
+    "[np.pad(kc.render(bank.env.reset()[i]), ((2, 2), (2, 2), (0, 0)), constant_values=255) for i in range(3)],"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.log2",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.log2"
+   ],
+   "doc": "log2(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature]) Base-2 logarithm of `x`.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.4.2",
+   "where": [
+    "2.4.2 RLVR / Bonus"
+   ],
+   "arena_examples": [
+    "ks = [2**i for i in range(int(np.log2(n_samples)) + 1)]"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.modf",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.modf"
+   ],
+   "doc": "modf(x[, out1, out2], / [, out=(None, None)], *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature]) Return the fractional and integral parts of an array, element-wise. The fractional and integral parts are negative if the given number is negative.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.4.2",
+   "where": [
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "eps, n = np.modf(self.difficulty)  # returns (fractional, integer) parts of self.difficulty"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.ndarray.tolist",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.ndarray.tolist"
+   ],
+   "doc": "a.tolist() Return the array as an ``a.ndim``-levels deep nested list of Python scalars. Return a copy of the array data as a (nested) Python list. Data items are converted to the nearest compatible builtin Python type, via the `~numpy.ndarray.item` method. If ``a.ndim`` is 0, then since the depth of the nested list is 0, it will not be a list at all, but a simple Python scalar.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "2.4.2",
+   "where": [
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "self.levels = self.sample_levels(n).tolist()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.random.binomial",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.random.binomial"
+   ],
+   "doc": "binomial(n, p, size=None) Draw samples from a binomial distribution. Samples are drawn from a binomial distribution with specified parameters, n trials and p probability of success where n an integer >= 0 and p is in the interval [0,1]. (n may be input as a float, but it is truncated to an integer in use)",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "3.2",
+   "where": [
+    "3.2 Dataset Generation / 1 Dataset Generation"
+   ],
+   "arena_examples": [
+    "if np.random.binomial(1, p_var):"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.linalg.norm",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.linalg.norm"
+   ],
+   "doc": "Matrix or vector norm. This function is able to return one of eight different matrix norms, or one of an infinite number of vector norms (described below), depending on the value of the ``ord`` parameter.",
+   "uses": 4,
+   "written_by_learner": 4,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions",
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis"
+   ],
+   "arena_examples": [
+    "prev_norm = np.linalg.norm(adapted_prev)",
+    "next_norm = np.linalg.norm(adapted_next)",
+    "target_norm = target_embedding / (np.linalg.norm(target_embedding) + 1e-8)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.argmin",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.argmin"
+   ],
+   "doc": "Returns the indices of the minimum values along an axis.",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "min_idx = np.argmin(cos_sims)",
+    "low_idx = valid_indices[np.argmin(valid_scores)]"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.dot",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.dot"
+   ],
+   "doc": "dot(a, b, out=None) Dot product of two arrays. Specifically, - If both `a` and `b` are 1-D arrays, it is inner product of vectors (without complex conjugation). - If both `a` and `b` are 2-D arrays, it is matrix multiplication, but using matmul or ``a @ b`` is preferred. - If either `a` or `b` is 0-D (scalar), it is equivalent to multiply and using ``numpy.multiply(a, b)`` or ``a * b`` is preferred. - If `a` is an N-D array and `b` is a 1-D array, it is a sum product over the last axis of `a` and `b`. - If `a` is a",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions"
+   ],
+   "arena_examples": [
+    "cos_sim = np.dot(adapted_prev, adapted_next) / (prev_norm * next_norm)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.linspace",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.linspace"
+   ],
+   "doc": "Return evenly spaced numbers over a specified interval. Returns `num` evenly spaced samples, calculated over the interval [`start`, `stop`]. The endpoint of the interval can optionally be excluded. .. versionchanged:: 1.20.0 Values are rounded towards ``-inf`` instead of ``0`` when an integer ``dtype`` is specified. The old behavior can still be obtained with ``np.linspace(start, stop, num).astype(np.int_)``",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.1",
+   "where": [
+    "4.1 Emergent Misalignment / 3 Activation Steering"
+   ],
+   "arena_examples": [
+    "coefficients = (0.2 * np.linspace(0.0, 1.0, num=21) ** 2).tolist()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.nan",
+   "kind": "constant or module",
+   "library": "numpy",
+   "forms": [
+    "numpy.nan"
+   ],
+   "doc": "",
+   "uses": 7,
+   "written_by_learner": 6,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "mat[np.triu_indices_from(mat, k=1)] = np.nan",
+    "mat[np.triu_indices_from(mat, k=-proximity_ignore + 1)] = np.nan",
+    "vert_scores.append(np.nan)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.nanmean",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.nanmean"
+   ],
+   "doc": "Compute the arithmetic mean along the specified axis, ignoring NaNs. Returns the average of the array elements. The average is taken over the flattened array by default, otherwise over the specified axis. `float64` intermediate and return values are used for integer inputs. For all-NaN slices, NaN is returned and a `RuntimeWarning` is raised.",
+   "uses": 7,
+   "written_by_learner": 4,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "vert_scores.append(np.nanmean(future_attention))",
+    "vert_scores = (vert_scores - np.nanmean(vert_scores)) / np.nanstd(vert_scores)",
+    "receiver_scores = np.nanmean(all_vert_scores, axis=0)  # Average over heads"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.triu_indices_from",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.triu_indices_from"
+   ],
+   "doc": "Return the indices for the upper-triangle of arr. See `triu_indices` for full details.",
+   "uses": 4,
+   "written_by_learner": 4,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "mat[np.triu_indices_from(mat, k=1)] = np.nan",
+    "mat[np.triu_indices_from(mat, k=-proximity_ignore + 1)] = np.nan"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.isnan",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.isnan"
+   ],
+   "doc": "isnan(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature]) Test element-wise for NaN and return result as a boolean array.",
+   "uses": 10,
+   "written_by_learner": 3,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "4.3 Interpreting Reasoning: Thought Anchors / 4 Thought Branches: Safety Applications"
+   ],
+   "arena_examples": [
+    "if len(future_attention) == 0 or np.all(np.isnan(future_attention)):",
+    "per_row = np.sum(~np.isnan(mat), axis=1)",
+    "valid_mask = ~np.isnan(vert_scores_no_control) & ~np.isnan(vert_scores_with_control)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.all",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.all"
+   ],
+   "doc": "Test whether all array elements along a given axis evaluate to True.",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "if len(future_attention) == 0 or np.all(np.isnan(future_attention)):"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.diff",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.diff"
+   ],
+   "doc": "Calculate the n-th discrete difference along the given axis. The first difference is given by ``out[i] = a[i+1] - a[i]`` along the given axis, higher differences are calculated by using `diff` recursively.",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis"
+   ],
+   "arena_examples": [
+    "return np.diff(probabilities).tolist()"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.ndarray.shape",
+   "kind": "constant or module",
+   "library": "numpy",
+   "forms": [
+    "numpy.ndarray.shape"
+   ],
+   "doc": "Tuple of array dimensions. The shape property is usually used to get the current shape of an array, but may also be used to reshape the array in-place by assigning a tuple of array dimensions to it. As with `numpy.reshape`, one of the new shape dimensions can be -1, in which case its value is inferred from the size of the array and the remaining dimensions. Reshaping an array in-place will fail if a copy is required.",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "n = avg_attention_matrix.shape[0]"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.nanstd",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.nanstd"
+   ],
+   "doc": "Compute the standard deviation along the specified axis, while ignoring NaNs. Returns the standard deviation, a measure of the spread of a distribution, of the non-NaN array elements. The standard deviation is computed for the flattened array by default, otherwise over the specified axis. For all-NaN slices or slices with zero degrees of freedom, NaN is returned and a `RuntimeWarning` is raised.",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "vert_scores = (vert_scores - np.nanmean(vert_scores)) / np.nanstd(vert_scores)",
+    "print(f\"Std score: {np.nanstd(receiver_scores):.4f}\")"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.vstack",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.vstack"
+   ],
+   "doc": "Stack arrays in sequence vertically (row wise). This is equivalent to concatenation along the first axis after 1-D arrays of shape `(N,)` have been reshaped to `(1,N)`. Rebuilds arrays divided by `vsplit`. This function makes most sense for arrays with up to 3 dimensions. For instance, for pixel-data with a height (first axis), width (second axis), and r/g/b channels (third axis). The functions `concatenate`, `stack` and `block` provide more general stacking and concatenation operations.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis"
+   ],
+   "arena_examples": [
+    "all_embeddings = np.vstack(valid_embeddings)"
+   ],
+   "tier": 1,
+   "hook_budget": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "numpy.argpartition",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.argpartition"
+   ],
+   "doc": "Perform an indirect partition along the given axis using the algorithm specified by the `kind` keyword. It returns an array of indices of the same shape as `a` that index data along the given axis in partitioned order.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "top_k_in_valid = np.argpartition(valid_kurts, -top_k)[-top_k:]"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.corrcoef",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.corrcoef"
+   ],
+   "doc": "Return Pearson product-moment correlation coefficients. Please refer to the documentation for `cov` for more detail. The relationship between the correlation coefficient matrix, `R`, and the covariance matrix, `C`, is",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis"
+   ],
+   "arena_examples": [
+    "f\"Correlation between methods: {np.corrcoef(vert_scores_no_control[valid_mask], vert_scores_with_control[valid_mask])[0, 1]:.3f}\"",
+    "corr = np.corrcoef(projections, risk_scores)[0, 1]"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "numpy.triu",
+   "kind": "function",
+   "library": "numpy",
+   "forms": [
+    "numpy.triu"
+   ],
+   "doc": "Upper triangle of an array. Return a copy of an array with the elements below the `k`-th diagonal zeroed. For arrays with ``ndim`` exceeding 2, `triu` will apply to the final two axes. Please refer to the documentation for `tril` for further details.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "4.3",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "mask = np.triu(np.ones_like(importance_matrix, dtype=bool))",
+    "upper_triangle_sum = np.triu(attention_matrix, k=1).sum()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  }
+ ]
+}

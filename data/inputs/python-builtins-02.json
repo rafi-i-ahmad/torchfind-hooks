@@ -1,0 +1,948 @@
+{
+ "shard": "python-builtins-02",
+ "bucket": "python-builtins",
+ "neighbours": [
+  "builtins.len",
+  "builtins.int",
+  "builtins.tuple",
+  "builtins.float",
+  "builtins.abs",
+  "builtins.list.append",
+  "builtins.range",
+  "builtins.str",
+  "builtins.zip",
+  "builtins.enumerate",
+  "builtins.bool",
+  "builtins.RuntimeError",
+  "builtins.print",
+  "builtins.list",
+  "builtins.dict",
+  "builtins.isinstance",
+  "builtins.str.join",
+  "builtins.dict.items",
+  "builtins.min",
+  "builtins.super",
+  "builtins.dict.values",
+  "builtins.ValueError",
+  "builtins.getattr",
+  "builtins.IndexError",
+  "builtins.list.clear",
+  "builtins.open",
+  "builtins.dict.keys",
+  "builtins.set",
+  "builtins.map",
+  "builtins.next",
+  "builtins.repr",
+  "builtins.sum",
+  "builtins.str.startswith",
+  "builtins.list.copy",
+  "builtins.divmod",
+  "builtins.str.isdigit",
+  "builtins.dir",
+  "builtins.dict.get",
+  "builtins.str.lower",
+  "builtins.str.lstrip",
+  "builtins.str.splitlines",
+  "builtins.hasattr",
+  "builtins.str.removesuffix",
+  "builtins.reversed",
+  "builtins.list.count",
+  "builtins.dict.fromkeys",
+  "builtins.compile",
+  "builtins.chr",
+  "builtins.list.index",
+  "builtins.ord",
+  "builtins.str.title",
+  "builtins.str.rfind",
+  "builtins.AttributeError",
+  "builtins.FileNotFoundError",
+  "builtins.str.upper",
+  "builtins.list.sort",
+  "builtins.callable",
+  "builtins.object",
+  "builtins.str.find",
+  "builtins.round",
+  "builtins.set.union",
+  "builtins.locals"
+ ],
+ "entries": [
+  {
+   "id": "builtins.list.remove",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.list.remove"
+   ],
+   "doc": "Remove first occurrence of value. Raises ValueError if the value is not present.",
+   "uses": 19,
+   "written_by_learner": 8,
+   "first_section": "0.4",
+   "where": [
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis",
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "4.1 Emergent Misalignment / 3 Activation Steering",
+    "1.3.4 Activation Oracles / 2 Implementing oracle components"
+   ],
+   "arena_examples": [
+    "temp.remove(cur)",
+    "hook.remove()",
+    "self.hook.remove()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.any",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.any"
+   ],
+   "doc": "Return True if bool(x) is True for any x in the iterable. If the iterable is empty, return False.",
+   "uses": 15,
+   "written_by_learner": 5,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd",
+    "4.2 Science of Misalignment / 2 Alignment Faking",
+    "4.3 Interpreting Reasoning: Thought Anchors / 1 CoT Infrastructure & Sentence Taxonomy",
+    "4.5 Investigator Agents / 2 Introduction to Petri"
+   ],
+   "arena_examples": [
+    "requires_grad = grad_tracking_enabled and any([isinstance(x, Tensor) and x.requires_grad for x in (a, b)])",
+    "and any([(isinstance(a, Tensor) and a.requires_grad) for a in args])",
+    "self.is_active = any(self.toks_are_active)  # this is what we predict in the scoring phase"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.list.pop",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.list.pop"
+   ],
+   "doc": "Remove and return item at index (default last). Raises IndexError if list is empty or index is out of range.",
+   "uses": 13,
+   "written_by_learner": 4,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch",
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd",
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability"
+   ],
+   "arena_examples": [
+    "outgrad = grads.pop(node)",
+    "self._modules.pop(key, None)",
+    "self._parameters.pop(key, None)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.property",
+   "kind": "constant or module",
+   "library": "builtins",
+   "forms": [
+    "builtins.property"
+   ],
+   "doc": "Property attribute. fget function to be used for getting an attribute value fset function to be used for setting an attribute value fdel function to be used for del'ing an attribute doc docstring Typical use is to define a managed attribute x: class C(object): def getx(self): return self._x def setx(self, value): self._x = value def delx(self): del self._x x = property(getx, setx, delx, \"I'm the 'x' property.\") Decorators make defining new properties or modifying existing ones easy: class C(object): @property def x",
+   "uses": 29,
+   "written_by_learner": 2,
+   "first_section": "0.4",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "2.2.1 DQN / 1 Q-Network & Replay Buffer",
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "@property"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.slice",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.slice"
+   ],
+   "doc": "slice(stop) slice(start, stop[, step]) Create a slice object. This is used for extended slicing (e.g. a[0:10:2]).",
+   "uses": 6,
+   "written_by_learner": 1,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch",
+    "1.3.2 Function Vectors & Model Steering / 2 Task-encoding hidden states",
+    "1.4.2 SAE Circuits / 4 Exploring circuits & interventions",
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "Index = int | slice | None | Arr | Tensor | tuple[int | slice | None | Arr | Tensor, ...]",
+    "def __getitem__(self, idx: int | slice):",
+    "open_pos = slice(seq_len - 1, None, None)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.ImportError",
+   "kind": "class",
+   "library": "builtins",
+   "forms": [
+    "builtins.ImportError"
+   ],
+   "doc": "Import can't find module, or can't find name in module.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch",
+    "0.5.2 GANs / 1 GANs"
+   ],
+   "arena_examples": [
+    "except ImportError:",
+    "except ImportError as e:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.NotImplementedError",
+   "kind": "class",
+   "library": "builtins",
+   "forms": [
+    "builtins.NotImplementedError"
+   ],
+   "doc": "Method or function hasn't been implemented yet.",
+   "uses": 15,
+   "written_by_learner": 0,
+   "first_section": "0.4",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 1 TMS: Superposition in a Nonprivileged Basis",
+    "0.4 Build Your Own Backpropagation Framework / 3 Training on MNIST from scratch"
+   ],
+   "arena_examples": [
+    "raise NotImplementedError(\"Subclasses must implement forward!\")",
+    "raise NotImplementedError()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.TypeError",
+   "kind": "class",
+   "library": "builtins",
+   "forms": [
+    "builtins.TypeError"
+   ],
+   "doc": "Inappropriate argument type.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "0.4",
+   "where": [
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd",
+    "4.2 Science of Misalignment / 1 Shutdown Resistance",
+    "4.3 Interpreting Reasoning: Thought Anchors / 4 Thought Branches: Safety Applications"
+   ],
+   "arena_examples": [
+    "raise TypeError",
+    "except (json.JSONDecodeError, TypeError):",
+    "except (TypeError, ValueError):"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.id",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.id"
+   ],
+   "doc": "Return the identity of an object. This is guaranteed to be unique among simultaneously existing objects. (CPython uses the object's memory address.)",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "0.4",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "0.4 Build Your Own Backpropagation Framework / 2 Autograd"
+   ],
+   "arena_examples": [
+    "return id(self)",
+    "data = [[id, path, release.neuronpedia_id[id]] for id, path in release.saes_map.items()]"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.iter",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.iter"
+   ],
+   "doc": "iter(iterable) -> iterator iter(callable, sentinel) -> iterator Get an iterator from an object. In the first form, the argument must supply its own iterator, or be a sequence. In the second form, the callable is called until it returns the sentinel.",
+   "uses": 7,
+   "written_by_learner": 3,
+   "first_section": "0.5.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions",
+    "0.5.2 GANs / 1 GANs",
+    "0.5.1 VAEs / 1 Autoencoders & VAEs",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability"
+   ],
+   "arena_examples": [
+    "x = next(iter(DataLoader(trainset_mnist, batch_size=25)))[0]",
+    "x = next(iter(DataLoader(trainset_celeb, batch_size=25)))[0]",
+    "img_batch = self.trainset.transform(next(iter(self.trainloader))[0])"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.dict.update",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.dict.update"
+   ],
+   "doc": "D.update([E, ]**F) -> None. Update D from mapping/iterable E and F. If E is present and has a .keys() method, then does: for k in E.keys(): D[k] = E[k] If E is present and lacks a .keys() method, then does: for k, v in E: D[k] = v In either case, this is followed by: for k in F: D[k] = F[k]",
+   "uses": 15,
+   "written_by_learner": 2,
+   "first_section": "0.5.1",
+   "where": [
+    "0.5.2 GANs / 1 GANs",
+    "0.5.1 VAEs / 1 Autoencoders & VAEs",
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards",
+    "1.5.3 OthelloGPT / 1 Model Setup & Linear Probes"
+   ],
+   "arena_examples": [
+    "self.plot.update()  # advance the progress bar by one batch",
+    "self.plot.update()",
+    "fid.update(prep(dataset.transform(imgs.to(device))), real=True)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.list.insert",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.list.insert"
+   ],
+   "doc": "Insert object before index.",
+   "uses": 5,
+   "written_by_learner": 4,
+   "first_section": "0.5.2",
+   "where": [
+    "0.5.2 GANs / 1 GANs",
+    "3.3 Running Evals with Inspect / 1 Intro to Inspect",
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating"
+   ],
+   "arena_examples": [
+    "conv_layer.insert(1, nn.BatchNorm2d(c_out))",
+    "input.insert(0, ChatMessageSystem(content=record[\"system\"]))",
+    "state.messages.insert(last_system_message_idx + 1, ChatMessageSystem(content=system_message))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.type",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.type"
+   ],
+   "doc": "type(object) -> the object's type type(name, bases, dict, **kwds) -> a new type",
+   "uses": 12,
+   "written_by_learner": 2,
+   "first_section": "0.5.2",
+   "where": [
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 1 TransformerLens: Introduction",
+    "0.5.2 GANs / 1 GANs",
+    "1.3.1 Linear Probes / 2 Training & comparing probes",
+    "2.1 Intro to RL / 2 Learning"
+   ],
+   "arena_examples": [
+    "is_conv_transpose = isinstance(module, nn.ConvTranspose2d) or type(module).__name__ == \"ConvTranspose2d\"",
+    "print(type(gpt2_logits), type(gpt2_cache))",
+    "print(type(gpt2_cache))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.sorted",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.sorted"
+   ],
+   "doc": "Return a new list containing all items from the iterable in ascending order. A custom key function can be supplied to customize the sort order, and the reverse flag can be set to request the result in descending order.",
+   "uses": 38,
+   "written_by_learner": 21,
+   "first_section": "1.1",
+   "where": [
+    "3.5 AI Control / 4 Red/Blue Team Protocols",
+    "4.3 Interpreting Reasoning: Thought Anchors / 4 Thought Branches: Safety Applications",
+    "4.1 Emergent Misalignment / 4 Phase Transitions",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability"
+   ],
+   "arena_examples": [
+    "sorted_vocab = sorted(list(reference_gpt2.tokenizer.vocab.items()), key=lambda n: n[1])",
+    "sorted(metadata_rows, key=lambda x: x[0]),",
+    "return sorted(data, key=lambda x: x[0], reverse=True)[:k]"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.max",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.max"
+   ],
+   "doc": "max(iterable, *[, default=obj, key=func]) -> value max(arg1, arg2, *args, *[, key=func]) -> value With a single iterable argument, return its biggest item. The default keyword-only argument specifies an object to return if the provided iterable is empty. With two or more positional arguments, return the largest argument.",
+   "uses": 38,
+   "written_by_learner": 20,
+   "first_section": "1.1",
+   "where": [
+    "3.5 AI Control / 4 Red/Blue Team Protocols",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "1.3.1 Linear Probes / 1 Setup & visualizing truth representations",
+    "1.4.1 Indirect Object Identification / 4 Path Patching"
+   ],
+   "arena_examples": [
+    "n_keep = max(n_keep, min_tokens_to_keep)",
+    "stop_at_layer=max(layers) + 1,",
+    "print(f\"\\nBest layer by test accuracy: {best_layer} ({max(sweep_results['test_acc']):.3f})\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.list.extend",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.list.extend"
+   ],
+   "doc": "Extend list by appending elements from the iterable.",
+   "uses": 41,
+   "written_by_learner": 19,
+   "first_section": "1.1",
+   "where": [
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 4 Superposition & Deep Double Descent",
+    "1.5.2 Grokking and Modular Arithmetic / 3 Analysis During Training",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models"
+   ],
+   "arena_examples": [
+    "final_logprobs_and_completions.extend(best_beams_terminated.logprobs_and_completions)",
+    "final_logprobs_and_completions.extend(best_beams.logprobs_and_completions)",
+    "all_positive_acts.extend(acts[acts > 0].cpu().tolist())"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.encode",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.encode"
+   ],
+   "doc": "Encode the string using the codec registered for encoding. encoding The encoding in which to encode the string. errors The error handling scheme to use for encoding errors. The default is 'strict' meaning that encoding errors raise a UnicodeEncodeError. Other possible values are 'ignore', 'replace' and 'xmlcharrefreplace' as well as any other name registered with codecs.register_error that can handle UnicodeEncodeErrors.",
+   "uses": 9,
+   "written_by_learner": 3,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis"
+   ],
+   "arena_examples": [
+    "assert tokenizer.encode(\"Hello\")[0] == tokenizer.bos_token_id, (",
+    "input_ids = tokenizer.encode(prompt, return_tensors=\"pt\").to(device)",
+    "input_ids = tokenizer.encode(bieber_prompt, return_tensors=\"pt\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.all",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.all"
+   ],
+   "doc": "Return True if bool(x) is True for all values x in the iterable. If the iterable is empty, return True.",
+   "uses": 12,
+   "written_by_learner": 2,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer",
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "assert all(\"I was\" in completion.removeprefix(prompt) for _, completion in new_beams.logprobs_and_completions), (",
+    "assert all(\"I was\" not in completion.removeprefix(prompt) for _, completion in new_beams.logprobs_and_completions), (",
+    "assert all(pred.strip().isdigit() for pred in predictions_list), ("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.staticmethod",
+   "kind": "constant or module",
+   "library": "builtins",
+   "forms": [
+    "builtins.staticmethod"
+   ],
+   "doc": "Convert a function to be a static method. A static method does not receive an implicit first argument. To declare a static method, use this idiom: class C: @staticmethod def f(arg1, arg2, argN): ... It can be called either on the class (e.g. C.f()) or on an instance (e.g. C().f()). Both the class and the instance are ignored, and neither is passed implicitly as the first argument to the method. Static methods in Python are similar to those found in Java or C++. For a more advanced concept, see the classmethod built",
+   "uses": 17,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "1.3.1 Linear Probes / 2 Training & comparing probes",
+    "2.1 Intro to RL / 2 Learning"
+   ],
+   "arena_examples": [
+    "@staticmethod"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.removeprefix",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.removeprefix"
+   ],
+   "doc": "Return a str with the given prefix string removed if present. If the string starts with the prefix string, return string[len(prefix):]. Otherwise, return a copy of the original string.",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "assert all(\"I was\" in completion.removeprefix(prompt) for _, completion in new_beams.logprobs_and_completions), (",
+    "assert all(\"I was\" not in completion.removeprefix(prompt) for _, completion in new_beams.logprobs_and_completions), (",
+    "output_split = output.removeprefix(prompt_decoded).split('\"')[0].strip().rstrip(\".\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.endswith",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.endswith"
+   ],
+   "doc": "Return True if the string ends with the specified suffix, False otherwise. suffix A string or a tuple of strings to try. start Optional start position. Default: start of the string. end Optional stop position. Default: end of the string.",
+   "uses": 12,
+   "written_by_learner": 8,
+   "first_section": "1.2",
+   "where": [
+    "1.4.1 Indirect Object Identification / 5 Full Replication: Minimal Circuits and more",
+    "1.4.1 Indirect Object Identification / 4 Path Patching",
+    "1.5.3 OthelloGPT / 4 Training a Probe",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 3 TransformerLens: Hooks"
+   ],
+   "arena_examples": [
+    "pattern_hook_names_filter = lambda name: name.endswith(\"pattern\")",
+    "assert stmt.rstrip().endswith(\".\"), f\"Statement doesn't end with period: {stmt!r}\"",
+    "z_name_filter = lambda name: name.endswith(\"z\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.strip",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.strip"
+   ],
+   "doc": "Return a copy of the string with leading and trailing whitespace removed. If chars is given and not None, remove characters in chars instead.",
+   "uses": 61,
+   "written_by_learner": 25,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "4.2 Science of Misalignment / 1 Shutdown Resistance",
+    "4.3 Interpreting Reasoning: Thought Anchors / 1 CoT Infrastructure & Sentence Taxonomy",
+    "4.5 Investigator Agents / 3 Petri Deep Dive - Source Level"
+   ],
+   "arena_examples": [
+    "print(f\"[Baseline] {baseline_text2.strip()}\\n\")",
+    "print(f\"[coef={coef:+.1f}, -> more {direction}] {steered_text2.strip()}\\n\")",
+    "return f\"{', '.join([f'({x}, {y})' for x, y in self[:-1]])}, {self.x[-1]} ->\".strip(\", \")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.split",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.split"
+   ],
+   "doc": "Return a list of the substrings in the string, using sep as the separator string. sep The separator used to split the string. When set to None (the default value), will split on any whitespace character (including \\n \\r \\t \\f and spaces) and will discard empty strings from the result. maxsplit Maximum number of splits. -1 (the default value) means no limit. Splitting starts at the front of the string and works to the end. Note, str.split() is mainly useful for data that has been intentionally delimited. With natura",
+   "uses": 40,
+   "written_by_learner": 14,
+   "first_section": "1.3.1",
+   "where": [
+    "4.1 Emergent Misalignment / 4 Phase Transitions",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "4.2 Science of Misalignment / 1 Shutdown Resistance",
+    "4.5 Investigator Agents / 3 Petri Deep Dive - Source Level"
+   ],
+   "arena_examples": [
+    "words = fact.split(\" \")",
+    "ANTONYM_PAIRS = [line.split() for line in f.readlines()]",
+    "COUNTRY_CAPITAL_PAIRS = [line.split() for line in f.readlines()]"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.Exception",
+   "kind": "class",
+   "library": "builtins",
+   "forms": [
+    "builtins.Exception"
+   ],
+   "doc": "Common base class for all non-exit exceptions.",
+   "uses": 44,
+   "written_by_learner": 11,
+   "first_section": "1.3.1",
+   "where": [
+    "4.2 Science of Misalignment / 2 Alignment Faking",
+    "4.1 Emergent Misalignment / 2 Quantifying Misalignment",
+    "4.5 Investigator Agents / 2 Introduction to Petri",
+    "4.3 Interpreting Reasoning: Thought Anchors / 1 CoT Infrastructure & Sentence Taxonomy"
+   ],
+   "arena_examples": [
+    "except Exception as e:",
+    "class EarlyStopException(Exception):",
+    "except Exception:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.capitalize",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.capitalize"
+   ],
+   "doc": "Return a capitalized version of the string. More specifically, make the first character have upper case and the rest lower case.",
+   "uses": 5,
+   "written_by_learner": 2,
+   "first_section": "1.3.1",
+   "where": [
+    "1.4.1 Indirect Object Identification / 5 Full Replication: Minimal Circuits and more",
+    "1.3.1 Linear Probes / 3 Causal interventions",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models",
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis"
+   ],
+   "arena_examples": [
+    "name=f\"{subset.capitalize()} statements\",",
+    "f\"{head_type.capitalize()} token attention prob.<br>on sequences of random tokens\"",
+    "colors = [CIRCUIT_reversed[head].capitalize() + \" head\" for head in minimality_scores.keys()]"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.rstrip",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.rstrip"
+   ],
+   "doc": "Return a copy of the string with trailing whitespace removed. If chars is given and not None, remove characters in chars instead.",
+   "uses": 7,
+   "written_by_learner": 2,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "1.3.4 Activation Oracles / 2 Implementing oracle components",
+    "1.3.1 Linear Probes / 1 Setup & visualizing truth representations",
+    "4.4 LLM Psychology & Persona Vectors / 1 Mapping Persona Space"
+   ],
+   "arena_examples": [
+    "assert stmt.rstrip().endswith(\".\"), f\"Statement doesn't end with period: {stmt!r}\"",
+    "return explanation.split(\"activates on\")[-1].rstrip(\".\").strip()",
+    "predictions_split = predictions.strip().rstrip(\".\").replace(\"and\", \",\").split(\",\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.classmethod",
+   "kind": "constant or module",
+   "library": "builtins",
+   "forms": [
+    "builtins.classmethod"
+   ],
+   "doc": "Convert a function to be a class method. A class method receives the class as implicit first argument, just like an instance method receives the instance. To declare a class method, use this idiom: class C: @classmethod def f(cls, arg1, arg2, argN): ... It can be called either on the class (e.g. C.f()) or on an instance (e.g. C().f()). The instance is ignored except for its class. If a class method is called for a derived class, the derived class object is passed as the implied first argument. Class methods are dif",
+   "uses": 6,
+   "written_by_learner": 1,
+   "first_section": "1.3.1",
+   "where": [
+    "1.4.2 SAE Circuits / 1 Latent Gradients",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 4 Superposition & Deep Double Descent",
+    "2.4.2 RLVR / 2 GRPO with verifiable rewards"
+   ],
+   "arena_examples": [
+    "@classmethod"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.NameError",
+   "kind": "class",
+   "library": "builtins",
+   "forms": [
+    "builtins.NameError"
+   ],
+   "doc": "Name not found globally.",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications",
+    "1.4.2 SAE Circuits / Bonus"
+   ],
+   "arena_examples": [
+    "except NameError:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.globals",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.globals"
+   ],
+   "doc": "Return the dictionary containing the current scope's global variables. NOTE: Updates to this dictionary *will* affect name lookups in the current global scope and vice-versa.",
+   "uses": 18,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "1.4.2 SAE Circuits / 4 Exploring circuits & interventions",
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis",
+    "1.3.1 Linear Probes / 4 Probing for Deception"
+   ],
+   "arena_examples": [
+    "if \"instruct_model\" in globals():",
+    "if \"model_70b\" in globals():  # free the 70B model from section 4's bonus",
+    "if LOW_GPU_MEM and \"instruct_model\" in globals():  # section 4's model is 8-bit: free it, use 16-bit layers here"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.format",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.format"
+   ],
+   "doc": "Return a formatted version of the string, using substitutions from args and kwargs. The substitutions are identified by braces ('{' and '}').",
+   "uses": 41,
+   "written_by_learner": 16,
+   "first_section": "1.3.2",
+   "where": [
+    "4.2 Science of Misalignment / 2 Alignment Faking",
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "1.5.2 Grokking and Modular Arithmetic / 2 Circuits & Feature Analysis",
+    "3.2 Dataset Generation / 1 Dataset Generation"
+   ],
+   "arena_examples": [
+    "prompt = prompt_template.format(x=word)",
+    "return \"{{{0!r}: {1!r}, ...}}\".format(*next(iter(value.items()))) if isinstance(value, dict) and value else repr(value)",
+    "prompt_template.format(A=names[i], B=names[1 - i], S=names[j]) for i, j in itertools.product(range(2), range(2))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.str.replace",
+   "kind": "function",
+   "library": "builtins",
+   "forms": [
+    "builtins.str.replace"
+   ],
+   "doc": "Return a copy with all occurrences of substring old replaced by new. count Maximum number of occurrences to replace. -1 (the default value) means replace all occurrences. If the optional argument count is given, only the first count occurrences are replaced.",
+   "uses": 37,
+   "written_by_learner": 7,
+   "first_section": "1.3.2",
+   "where": [
+    "4.5 Investigator Agents / 2 Introduction to Petri",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "4.5 Investigator Agents / 1 AI Psychosis - Multi-Turn Red-Teaming"
+   ],
+   "arena_examples": [
+    "str_tokens = [s.replace(\"Ġ\", \" \") for s in str_tokens]",
+    "correct_completion_first_token = model.tokenizer.tokenize(correct_completion)[0].replace(\"Ġ\", \" \")",
+    "correct_completion_first_token = tokenizer.tokenize(correct_completion)[0].replace(\"Ġ\", \" \")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "builtins.input",
+   "kind": "constant or module",
+   "library": "builtins",
+   "forms": [
+    "builtins.input"
+   ],
+   "doc": "Read a string from standard input. The trailing newline is stripped. The prompt string, if given, is printed to standard output without a trailing newline before reading input. If the user hits EOF (*nix: Ctrl-D, Windows: Ctrl-Z+Return), raise EOFError. On *nix systems, readline is used if available.",
+   "uses": 9,
+   "written_by_learner": 6,
+   "first_section": "1.3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 1 Intro to Inspect",
+    "3.3 Running Evals with Inspect / 3 Writing Tasks and Evaluating",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models"
+   ],
+   "arena_examples": [
+    "metric(model(input)).backward()",
+    "return n * (input ** (n - 1)) * grad_output, None",
+    "return Sample(input=input, choices=choices, target=target)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  }
+ ]
+}

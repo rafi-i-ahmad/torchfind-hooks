@@ -1,0 +1,641 @@
+{
+ "shard": "plotly-01",
+ "bucket": "plotly",
+ "neighbours": [],
+ "entries": [
+  {
+   "id": "plotly.express.imshow",
+   "kind": "function",
+   "library": "plotly",
+   "forms": [
+    "plotly.express.imshow"
+   ],
+   "doc": "Display an image, i.e. data on a 2D regular raster.",
+   "uses": 15,
+   "written_by_learner": 1,
+   "first_section": "0.1",
+   "where": [
+    "1.4.2 SAE Circuits / latents alive in one but not both: 8</pre>",
+    "0.1 Ray Tracing / 4 Video & Lighting",
+    "4.4 LLM Psychology & Persona Vectors / 1 Mapping Persona Space",
+    "0.1 Ray Tracing / 3 Triangles"
+   ],
+   "arena_examples": [
+    "fig = px.imshow(img, facet_col=0, origin=\"lower\", color_continuous_scale=\"magma\", width=1000)",
+    "px.imshow(",
+    "fig = px.imshow("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "plotly.graph_objects.FigureWidget",
+   "kind": "class",
+   "library": "plotly",
+   "forms": [
+    "plotly.graph_objects.FigureWidget"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.1",
+   "where": [
+    "0.1 Ray Tracing / 1 Rays & Segments"
+   ],
+   "arena_examples": [
+    "fig: go.FigureWidget = setup_widget_fig_ray()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.graph_objects.FigureWidget.batch_update",
+   "kind": "method",
+   "library": "plotly",
+   "forms": [
+    "plotly.graph_objects.FigureWidget.batch_update"
+   ],
+   "doc": "A context manager that batches up trace and layout assignment operations into a singe plotly_update message that is executed when the context exits.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "0.1",
+   "where": [
+    "0.1 Ray Tracing / 1 Rays & Segments"
+   ],
+   "arena_examples": [
+    "with fig.batch_update():"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.graph_objects.FigureWidget.update_traces",
+   "kind": "method",
+   "library": "plotly",
+   "forms": [
+    "plotly.graph_objects.FigureWidget.update_traces"
+   ],
+   "doc": "Perform a property update operation on all traces that satisfy the specified selection criteria",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "0.1",
+   "where": [
+    "0.1 Ray Tracing / 1 Rays & Segments"
+   ],
+   "arena_examples": [
+    "fig.update_traces({\"x\": x, \"y\": y}, 0)",
+    "fig.update_traces({\"x\": [L_1[0], L_2[0]], \"y\": [L_1[1], L_2[1]]}, 1)",
+    "fig.update_traces({\"x\": [P(v)[0]], \"y\": [P(v)[1]]}, 2)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.express.histogram",
+   "kind": "function",
+   "library": "plotly",
+   "forms": [
+    "plotly.express.histogram"
+   ],
+   "doc": "In a histogram, rows of `data_frame` are grouped together into a rectangular mark to visualize the 1D distribution of an aggregate function `histfunc` (e.g. the count or sum) of the value `y` (or `x` if `orientation` is `'h'`).",
+   "uses": 5,
+   "written_by_learner": 2,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.4.2 SAE Circuits / 2 Transcoders",
+    "1.5.3 OthelloGPT / 3 Neuron Interpretability: A Deep Dive"
+   ],
+   "arena_examples": [
+    "fig = px.histogram(",
+    "px.histogram("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "plotly.graph_objects.Bar",
+   "kind": "class",
+   "library": "plotly",
+   "forms": [
+    "plotly.graph_objects.Bar"
+   ],
+   "doc": "",
+   "uses": 13,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis",
+    "1.3.1 Linear Probes / 3 Causal interventions",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "1.3.1 Linear Probes / 2 Training & comparing probes"
+   ],
+   "arena_examples": [
+    "fig.add_trace(go.Bar(name=\"MMProbe\", x=DATASET_NAMES, y=[float(r[\"MM Test Acc\"]) for r in results_rows]))",
+    "fig.add_trace(go.Bar(name=\"LRProbe\", x=DATASET_NAMES, y=[float(r[\"LR Test Acc\"]) for r in results_rows]))",
+    "go.Bar("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.graph_objects.Figure",
+   "kind": "class",
+   "library": "plotly",
+   "forms": [
+    "plotly.graph_objects.Figure"
+   ],
+   "doc": "",
+   "uses": 14,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 3 Causal interventions",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection"
+   ],
+   "arena_examples": [
+    "fig = go.Figure()",
+    "bar_fig = go.Figure("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.graph_objects.Figure.add_hline",
+   "kind": "method",
+   "library": "plotly",
+   "forms": [
+    "plotly.graph_objects.Figure.add_hline"
+   ],
+   "doc": "Add a horizontal line to a plot or subplot that extends infinitely in the x-dimension.",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "1.3.1 Linear Probes / 3 Causal interventions",
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis"
+   ],
+   "arena_examples": [
+    "fig.add_hline(y=0, line_dash=\"dash\", line_color=\"gray\")",
+    "fig.add_hline(y=0, line_color=\"black\", line_width=0.5)",
+    "fig.add_hline("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.graph_objects.Figure.add_trace",
+   "kind": "method",
+   "library": "plotly",
+   "forms": [
+    "plotly.graph_objects.Figure.add_trace"
+   ],
+   "doc": "Add a trace to the figure",
+   "uses": 20,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 3 Causal interventions",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "1.3.1 Linear Probes / 1 Setup & visualizing truth representations"
+   ],
+   "arena_examples": [
+    "fig.add_trace(go.Scatter(x=all_layers, y=sweep_results[\"train_acc\"], mode=\"lines+markers\", name=\"Train\"))",
+    "fig.add_trace(go.Scatter(x=all_layers, y=sweep_results[\"test_acc\"], mode=\"lines+markers\", name=\"Test\"))",
+    "fig.add_trace(go.Bar(name=\"MMProbe\", x=DATASET_NAMES, y=[float(r[\"MM Test Acc\"]) for r in results_rows]))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.graph_objects.Figure.add_vline",
+   "kind": "method",
+   "library": "plotly",
+   "forms": [
+    "plotly.graph_objects.Figure.add_vline"
+   ],
+   "doc": "Add a vertical line to a plot or subplot that extends infinitely in the y-dimension.",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 1 Setup & visualizing truth representations",
+    "1.3.1 Linear Probes / 3 Causal interventions"
+   ],
+   "arena_examples": [
+    "fig.add_vline(x=PROBE_LAYER, line_dash=\"dash\", line_color=\"gray\", annotation_text=f\"Probe layer ({PROBE_LAYER})\")",
+    "fig.add_vline(x=0, line_dash=\"dash\", line_color=\"gray\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.graph_objects.Figure.show",
+   "kind": "method",
+   "library": "plotly",
+   "forms": [
+    "plotly.graph_objects.Figure.show"
+   ],
+   "doc": "Show a figure using either the default renderer(s) or the renderer(s) specified by the renderer argument",
+   "uses": 14,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 3 Causal interventions",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection"
+   ],
+   "arena_examples": [
+    "fig.show()",
+    "bar_fig.show()"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.graph_objects.Figure.update_layout",
+   "kind": "method",
+   "library": "plotly",
+   "forms": [
+    "plotly.graph_objects.Figure.update_layout"
+   ],
+   "doc": "Update the properties of the figure's layout with a dict and/or with keyword arguments. This recursively updates the structure of the original layout with the values in the input dict / keyword arguments.",
+   "uses": 14,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 3 Causal interventions",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection"
+   ],
+   "arena_examples": [
+    "fig.update_layout(",
+    "bar_fig.update_layout("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.graph_objects.Heatmap",
+   "kind": "class",
+   "library": "plotly",
+   "forms": [
+    "plotly.graph_objects.Heatmap"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 2 Training & comparing probes"
+   ],
+   "arena_examples": [
+    "go.Heatmap("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.graph_objects.Histogram",
+   "kind": "class",
+   "library": "plotly",
+   "forms": [
+    "plotly.graph_objects.Histogram"
+   ],
+   "doc": "",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 3 Causal interventions",
+    "1.3.1 Linear Probes / 4 Probing for Deception"
+   ],
+   "arena_examples": [
+    "go.Histogram(x=p_diffs[sp_eval_labels == 1].numpy(), name=\"True\", marker_color=\"blue\", opacity=0.6, nbinsx=30)",
+    "go.Histogram(x=p_diffs[sp_eval_labels == 0].numpy(), name=\"False\", marker_color=\"red\", opacity=0.6, nbinsx=30)",
+    "go.Histogram(x=lr_scores_test[n_test_dis:], name=\"Honest\", marker_color=\"green\", opacity=0.6, nbinsx=20)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.graph_objects.Scatter",
+   "kind": "class",
+   "library": "plotly",
+   "forms": [
+    "plotly.graph_objects.Scatter"
+   ],
+   "doc": "",
+   "uses": 9,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 1 Setup & visualizing truth representations",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection"
+   ],
+   "arena_examples": [
+    "go.Scatter(",
+    "fig.add_trace(go.Scatter(x=[None], y=[None], mode=\"markers\", marker=dict(color=\"blue\", size=8), name=\"True\"))",
+    "fig.add_trace(go.Scatter(x=[None], y=[None], mode=\"markers\", marker=dict(color=\"red\", size=8), name=\"False\"))"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.subplots.make_subplots",
+   "kind": "function",
+   "library": "plotly",
+   "forms": [
+    "plotly.subplots.make_subplots"
+   ],
+   "doc": "Return an instance of plotly.graph_objs.Figure with predefined subplots configured in 'layout'.",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 2 Black-box Analysis",
+    "1.3.1 Linear Probes / 1 Setup & visualizing truth representations",
+    "1.3.1 Linear Probes / 2 Training & comparing probes",
+    "2.2.1 DQN / 3 Main DQN Algorithm"
+   ],
+   "arena_examples": [
+    "fig = make_subplots(rows=1, cols=3, subplot_titles=DATASET_NAMES)",
+    "fig = make_subplots(rows=1, cols=2, subplot_titles=[\"MMProbe\", \"LRProbe\"], horizontal_spacing=0.15)",
+    "fig = make_subplots(rows=5, cols=1, shared_xaxes=True, vertical_spacing=0.06, subplot_titles=["
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.express.line",
+   "kind": "function",
+   "library": "plotly",
+   "forms": [
+    "plotly.express.line"
+   ],
+   "doc": "In a 2D line plot, each row of `data_frame` is represented as a vertex of a polyline mark in 2D space.",
+   "uses": 8,
+   "written_by_learner": 5,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "1.4.2 SAE Circuits / 3 Attribution graphs",
+    "4.4 LLM Psychology & Persona Vectors / 3 Contrastive Prompting",
+    "4.4 LLM Psychology & Persona Vectors / 4 Steering with Persona Vectors"
+   ],
+   "arena_examples": [
+    "px.line(",
+    "fig = px.line("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "plotly.express.scatter",
+   "kind": "function",
+   "library": "plotly",
+   "forms": [
+    "plotly.express.scatter"
+   ],
+   "doc": "In a scatter plot, each row of `data_frame` is represented by a symbol mark in 2D space.",
+   "uses": 8,
+   "written_by_learner": 3,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive",
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability",
+    "4.4 LLM Psychology & Persona Vectors / 1 Mapping Persona Space",
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 5 Sparse Autoencoders in Toy Models"
+   ],
+   "arena_examples": [
+    "px.scatter(",
+    "fig = px.scatter("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "plotly.express.colors.sample_colorscale",
+   "kind": "function",
+   "library": "plotly",
+   "forms": [
+    "plotly.express.colors.sample_colorscale"
+   ],
+   "doc": "Samples a colorscale at specific points. Interpolates between colors in a colorscale to find the specific colors corresponding to the specified sample values. The colorscale can be specified as a list of `[scale, color]` pairs, as a list of colors, or as a named plotly colorscale. The samplepoints can be specefied as an iterable of specific points in the range [0.0, 1.0], or as an integer number of points which will be spaced equally between the low value (default 0.0) and the high value (default 1.0). The output i",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 1 Intro to SAE Interpretability"
+   ],
+   "arena_examples": [
+    "color_discrete_sequence=px.colors.sample_colorscale(\"Viridis\", 7) + [\"#aaa\"],"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "plotly.express.colors.n_colors",
+   "kind": "function",
+   "library": "plotly",
+   "forms": [
+    "plotly.express.colors.n_colors"
+   ],
+   "doc": "Splits a low and high color into a list of n_colors colors in it Accepts two color tuples and returns a list of n_colors colors which form the intermediate colors between lowcolor and highcolor from linearly interpolating through RGB space. If colortype is 'rgb' the function will return a list of colors in the same form.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.3",
+   "where": [
+    "1.3.3 Interpretability with SAEs / 2 Understanding latents: a deeper dive"
+   ],
+   "arena_examples": [
+    "[\"rgba(170,170,170,0.5)\"] + px.colors.n_colors(\"rgb(0,120,0)\", \"rgb(144,238,144)\", n - 1, colortype=\"rgb\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.express.colors.qualitative.Dark2",
+   "kind": "class",
+   "library": "plotly",
+   "forms": [
+    "plotly.express.colors.qualitative.Dark2"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.4.1",
+   "where": [
+    "1.4.1 Indirect Object Identification / 5 Full Replication: Minimal Circuits and more"
+   ],
+   "arena_examples": [
+    "color_sequence = [px.colors.qualitative.Dark2[i] for i in [0, 1, 2, 5, 3, 6]] + [\"#BAEA84\"]"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.express.colors.qualitative.Bold",
+   "kind": "class",
+   "library": "plotly",
+   "forms": [
+    "plotly.express.colors.qualitative.Bold"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.5.3",
+   "where": [
+    "1.5.3 OthelloGPT / 3 Neuron Interpretability: A Deep Dive"
+   ],
+   "arena_examples": [
+    "color_discrete_sequence=px.colors.qualitative.Bold,"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.express.strip",
+   "kind": "function",
+   "library": "plotly",
+   "forms": [
+    "plotly.express.strip"
+   ],
+   "doc": "In a strip plot each row of `data_frame` is represented as a jittered mark within categories.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.5.4",
+   "where": [
+    "1.5.4 Toy Models of Superposition & Sparse Autoencoders / 4 Superposition & Deep Double Descent"
+   ],
+   "arena_examples": [
+    "px.strip("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "plotly.express.bar",
+   "kind": "function",
+   "library": "plotly",
+   "forms": [
+    "plotly.express.bar"
+   ],
+   "doc": "In a bar plot, each row of `data_frame` is represented as a rectangular mark.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.2",
+   "where": [
+    "3.2 Dataset Generation / 2 Dataset Quality Control"
+   ],
+   "arena_examples": [
+    "px.bar("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "plotly.express.box",
+   "kind": "function",
+   "library": "plotly",
+   "forms": [
+    "plotly.express.box"
+   ],
+   "doc": "In a box plot, rows of `data_frame` are grouped together into a box-and-whisker mark to visualize their distribution. Each box spans from quartile 1 (Q1) to quartile 3 (Q3). The second quartile (Q2) is marked by a line inside the box. By default, the whiskers correspond to the box' edges +/- 1.5 times the interquartile range (IQR: Q3-Q1), see \"points\" for other options.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "4.4",
+   "where": [
+    "4.4 LLM Psychology & Persona Vectors / 4 Steering with Persona Vectors"
+   ],
+   "arena_examples": [
+    "fig = px.box("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  }
+ ]
+}

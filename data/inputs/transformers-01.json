@@ -1,0 +1,912 @@
+{
+ "shard": "transformers-01",
+ "bucket": "transformers",
+ "neighbours": [
+  "transformers.PreTrainedModel.generate",
+  "transformers.AutoModelForCausalLM.add_adapter",
+  "transformers.AutoModelForCausalLM.disable_adapters",
+  "transformers.AutoModelForCausalLM.enable_adapters",
+  "transformers.AutoModelForCausalLM.eval",
+  "transformers.AutoModelForCausalLM.load_adapter",
+  "transformers.AutoModelForCausalLM.peft_config",
+  "transformers.AutoModelForCausalLM.set_adapter",
+  "transformers.AutoTokenizer.pad_token_id",
+  "transformers.PreTrainedModel.disable_adapters",
+  "transformers.PreTrainedModel.enable_adapters",
+  "transformers.PreTrainedModel.load_adapter",
+  "transformers.PreTrainedModel.named_parameters",
+  "transformers.PreTrainedModel.peft_config",
+  "transformers.PreTrainedTokenizerBase.batch_decode",
+  "transformers.PreTrainedTokenizerBase.tokenize",
+  "transformers.AutoModelForCausalLM.to",
+  "transformers.PreTrainedModel.parameters",
+  "transformers.PreTrainedModel.requires_grad_",
+  "transformers.AutoModelForSequenceClassification.from_pretrained",
+  "transformers.AutoModelForSequenceClassification.to",
+  "transformers.PreTrainedTokenizerBase.eos_token",
+  "transformers.PreTrainedTokenizerBase.eos_token_id",
+  "transformers.AutoModelForCausalLM.generation_config",
+  "transformers.AutoTokenizer",
+  "transformers.models.llama.tokenization_llama.LlamaTokenizer.decode",
+  "transformers.AutoModelForCausalLM.named_modules",
+  "transformers.StoppingCriteria",
+  "transformers.models.llama.modeling_llama.LlamaForCausalLM",
+  "transformers.models.llama.modeling_llama.LlamaForCausalLM.generate",
+  "transformers.models.llama.tokenization_llama.LlamaTokenizer",
+  "transformers.models.llama.tokenization_llama.LlamaTokenizer.eos_token_id",
+  "transformers.AutoModelForCausalLM.lm_head"
+ ],
+ "entries": [
+  {
+   "id": "transformers.GPT2TokenizerFast.decode",
+   "kind": "method",
+   "library": "transformers",
+   "forms": [
+    "transformers.GPT2TokenizerFast.decode"
+   ],
+   "doc": "",
+   "uses": 4,
+   "written_by_learner": 2,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer"
+   ],
+   "arena_examples": [
+    "print(self.tokenizer.decode(input_ids, skip_special_tokens=True), end=\"\\r\")",
+    "return self.tokenizer.decode(input_ids, skip_special_tokens=True)",
+    "(logprob_sum.item(), self.tokenizer.decode(tokens, skip_special_tokens=True))"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformers.GPT2TokenizerFast.encode",
+   "kind": "method",
+   "library": "transformers",
+   "forms": [
+    "transformers.GPT2TokenizerFast.encode"
+   ],
+   "doc": "",
+   "uses": 5,
+   "written_by_learner": 1,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer"
+   ],
+   "arena_examples": [
+    "input_ids = self.tokenizer.encode(prompt, return_tensors=\"pt\").to(device)[0]",
+    "tokens = self.tokenizer.encode(prompt, return_tensors=\"pt\").to(device)",
+    "tokens = tokenizer.encode(prompt, return_tensors=\"pt\").to(device)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformers.GPT2TokenizerFast.eos_token_id",
+   "kind": "attribute",
+   "library": "transformers",
+   "forms": [
+    "transformers.GPT2TokenizerFast.eos_token_id"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer"
+   ],
+   "arena_examples": [
+    "terminated_indices = t.nonzero(new_tokens == self.tokenizer.eos_token_id)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformers.GPT2TokenizerFast",
+   "kind": "class",
+   "library": "transformers",
+   "forms": [
+    "transformers.GPT2TokenizerFast"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.1",
+   "where": [
+    "1.1 Transformers from scratch / 4 Sampling from a Transformer"
+   ],
+   "arena_examples": [
+    "def __init__(self, model: DemoTransformer, tokenizer: GPT2TokenizerFast):",
+    "tokenizer: GPT2TokenizerFast"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.AutoTokenizer.from_pretrained",
+   "kind": "method",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoTokenizer.from_pretrained"
+   ],
+   "doc": "Instantiate one of the tokenizer classes of the library from a pretrained model vocabulary. The tokenizer class to instantiate is selected based on the `model_type` property of the config object (either passed as an argument or loaded from `pretrained_model_name_or_path` if possible), or when it's missing, by falling back to using pattern matching on `pretrained_model_name_or_path`: List options Params: pretrained_model_name_or_path (`str` or `os.PathLike`): Can be either: - A string, the *model id* of a predefined",
+   "uses": 18,
+   "written_by_learner": 0,
+   "first_section": "1.2",
+   "where": [
+    "2.4.1 RLHF / 1 RLHF via GRPO",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.2 Intro to Mechanistic Interpretability: TransformerLens & induction circuits / 2 Finding induction heads",
+    "1.3.1 Linear Probes / 0 Setup"
+   ],
+   "arena_examples": [
+    "tokenizer = AutoTokenizer.from_pretrained(cfg.tokenizer_name)",
+    "tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)",
+    "instruct_tokenizer = AutoTokenizer.from_pretrained(INSTRUCT_MODEL_NAME)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.AutoModelForCausalLM.device",
+   "kind": "attribute",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoModelForCausalLM.device"
+   ],
+   "doc": "",
+   "uses": 13,
+   "written_by_learner": 5,
+   "first_section": "1.3.1",
+   "where": [
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "4.4 LLM Psychology & Persona Vectors / 3 Contrastive Prompting",
+    "1.3.1 Linear Probes / 4 Probing for Deception"
+   ],
+   "arena_examples": [
+    "inputs2 = instruct_tokenizer(deception_text, return_tensors=\"pt\").to(instruct_model.device)",
+    "if model.device.type == \"cuda\":",
+    "tokens = tokenizer(full_prompt, return_tensors=\"pt\", add_special_tokens=False).to(model.device)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformers.AutoTokenizer.apply_chat_template",
+   "kind": "method",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoTokenizer.apply_chat_template"
+   ],
+   "doc": "",
+   "uses": 29,
+   "written_by_learner": 3,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications",
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis",
+    "4.1 Emergent Misalignment / 3 Activation Steering",
+    "1.3.4 Activation Oracles / 1 Introduction & using Activation Oracles"
+   ],
+   "arena_examples": [
+    "deception_text = instruct_tokenizer.apply_chat_template(",
+    "text = tokenizer_70b.apply_chat_template(messages, tokenize=False)",
+    "return hs_tokenizer.apply_chat_template("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformers.PreTrainedModel.device",
+   "kind": "attribute",
+   "library": "transformers",
+   "forms": [
+    "transformers.PreTrainedModel.device"
+   ],
+   "doc": "`torch.device`: The device on which the module is (assuming that all the module parameters are on the same device).",
+   "uses": 8,
+   "written_by_learner": 3,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 3 Causal interventions",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "1.3.1 Linear Probes / 1 Setup & visualizing truth representations",
+    "1.3.1 Linear Probes / 4 Probing for Deception"
+   ],
+   "arena_examples": [
+    "inputs = tokenizer(batch, return_tensors=\"pt\", padding=True, truncation=True, max_length=512).to(model.device)",
+    "inputs = tokenizer(queries, return_tensors=\"pt\", padding=True, truncation=True, max_length=512).to(model.device)",
+    "dir_device = direction.to(model.device)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformers.PreTrainedTokenizerBase.apply_chat_template",
+   "kind": "method",
+   "library": "transformers",
+   "forms": [
+    "transformers.PreTrainedTokenizerBase.apply_chat_template"
+   ],
+   "doc": "Converts a list of dictionaries with `\"role\"` and `\"content\"` keys to a list of token ids. This method is intended for use with chat models, and will read the tokenizer's chat_template attribute to determine the format and control tokens to use when converting.",
+   "uses": 6,
+   "written_by_learner": 3,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.4 Activation Oracles / 2 Implementing oracle components"
+   ],
+   "arena_examples": [
+    "text = tokenizer.apply_chat_template(messages, tokenize=False)",
+    "input_prompt_ids = tokenizer.apply_chat_template(",
+    "formatted_prompt = tokenizer.apply_chat_template(prompt_dict, tokenize=False, add_generation_prompt=True)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformers.AutoTokenizer.decode",
+   "kind": "method",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoTokenizer.decode"
+   ],
+   "doc": "",
+   "uses": 15,
+   "written_by_learner": 2,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.4 Activation Oracles / 1 Introduction & using Activation Oracles",
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis"
+   ],
+   "arena_examples": [
+    "str_tokens = [instruct_tokenizer.decode(t_id) for t_id in tokens[0]]",
+    "baseline_text2 = instruct_tokenizer.decode(",
+    "steered_text2 = instruct_tokenizer.decode("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformers.AutoTokenizer.encode",
+   "kind": "method",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoTokenizer.encode"
+   ],
+   "doc": "",
+   "uses": 8,
+   "written_by_learner": 2,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.4 Activation Oracles / 1 Introduction & using Activation Oracles",
+    "1.3.1 Linear Probes / 3 Causal interventions",
+    "1.3.4 Activation Oracles / 2 Implementing oracle components",
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications"
+   ],
+   "arena_examples": [
+    "TRUE_ID = tokenizer.encode(\" TRUE\")[-1]",
+    "FALSE_ID = tokenizer.encode(\" FALSE\")[-1]",
+    "tokens = tokenizer.encode(target_prompt)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformers.AutoModelForCausalLM.from_pretrained",
+   "kind": "method",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoModelForCausalLM.from_pretrained"
+   ],
+   "doc": "Instantiate one of the model classes of the library. The model class to instantiate is selected based on the `model_type` property of the config object (either passed as an argument or loaded from `pretrained_model_name_or_path` if possible), or when it's missing, by falling back to using pattern matching on `pretrained_model_name_or_path`: List options Params: pretrained_model_name_or_path (`str` or `os.PathLike`): This can be either: - a string, the *model id* of a pretrained feature_extractor hosted inside a mod",
+   "uses": 18,
+   "written_by_learner": 1,
+   "first_section": "1.3.1",
+   "where": [
+    "2.4.1 RLHF / 1 RLHF via GRPO",
+    "2.4.1 RLHF / 2 LoRA",
+    "1.3.1 Linear Probes / 0 Setup",
+    "1.3.1 Linear Probes / 4 Probing for Deception"
+   ],
+   "arena_examples": [
+    "model = AutoModelForCausalLM.from_pretrained(",
+    "instruct_model = AutoModelForCausalLM.from_pretrained(",
+    "return AutoModelForCausalLM.from_pretrained("
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformers.AutoModelForCausalLM.generate",
+   "kind": "method",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoModelForCausalLM.generate"
+   ],
+   "doc": "",
+   "uses": 8,
+   "written_by_learner": 1,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis",
+    "4.4 LLM Psychology & Persona Vectors / 3 Contrastive Prompting"
+   ],
+   "arena_examples": [
+    "baseline_out2 = instruct_model.generate(**inputs2, max_new_tokens=100, do_sample=False)",
+    "steered_out2 = instruct_model.generate(**inputs2, max_new_tokens=100, do_sample=False)",
+    "outputs = model.generate(**inputs, max_new_tokens=32, do_sample=False)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformers.AutoTokenizer.convert_ids_to_tokens",
+   "kind": "method",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoTokenizer.convert_ids_to_tokens"
+   ],
+   "doc": "",
+   "uses": 3,
+   "written_by_learner": 1,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "1.3.4 Activation Oracles / 1 Introduction & using Activation Oracles",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods"
+   ],
+   "arena_examples": [
+    "raw_tokens = hs_tokenizer.convert_ids_to_tokens(vis_inputs[\"input_ids\"][ex, :n_valid].tolist())",
+    "target_tokens = tokenizer.convert_ids_to_tokens(results.target_input_ids)",
+    "tokens = tokenizer.convert_ids_to_tokens(token_ids)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformers.PreTrainedTokenizerBase.encode",
+   "kind": "method",
+   "library": "transformers",
+   "forms": [
+    "transformers.PreTrainedTokenizerBase.encode"
+   ],
+   "doc": "Converts a string to a sequence of ids (integer), using the tokenizer and vocabulary. Same as doing `self.convert_tokens_to_ids(self.tokenize(text))`.",
+   "uses": 2,
+   "written_by_learner": 1,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 3 Causal interventions",
+    "1.3.4 Activation Oracles / 2 Implementing oracle components"
+   ],
+   "arena_examples": [
+    "suffix_tokens = tokenizer.encode(\" This statement is:\")",
+    "special_token_id = tokenizer.encode(special_token_str, add_special_tokens=False)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformers.AutoModel.config",
+   "kind": "attribute",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoModel.config"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 4 Probing for Deception"
+   ],
+   "arena_examples": [
+    "print(f\"Layers loaded: {model_70b.config.num_hidden_layers} of 80, Hidden dim: {model_70b.config.hidden_size}\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.AutoModel.from_pretrained",
+   "kind": "method",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoModel.from_pretrained"
+   ],
+   "doc": "Instantiate one of the model classes of the library. The model class to instantiate is selected based on the `model_type` property of the config object (either passed as an argument or loaded from `pretrained_model_name_or_path` if possible), or when it's missing, by falling back to using pattern matching on `pretrained_model_name_or_path`: List options Params: pretrained_model_name_or_path (`str` or `os.PathLike`): This can be either: - a string, the *model id* of a pretrained feature_extractor hosted inside a mod",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 4 Probing for Deception"
+   ],
+   "arena_examples": [
+    "model_70b = AutoModel.from_pretrained("
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.AutoModel.get_memory_footprint",
+   "kind": "method",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoModel.get_memory_footprint"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 4 Probing for Deception"
+   ],
+   "arena_examples": [
+    "print(f\"Memory footprint: {model_70b.get_memory_footprint() / 1e9:.1f} GB\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.AutoModelForCausalLM.config",
+   "kind": "attribute",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoModelForCausalLM.config"
+   ],
+   "doc": "",
+   "uses": 20,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.4 Activation Oracles / 2 Implementing oracle components",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis",
+    "4.4 LLM Psychology & Persona Vectors / 3 Contrastive Prompting"
+   ],
+   "arena_examples": [
+    "D_MODEL = model.config.hidden_size",
+    "INSTRUCT_D_MODEL = instruct_model.config.hidden_size",
+    "test_vectors = torch.randn(len(test_positions), model.config.hidden_size, device=device)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.AutoModelForCausalLM.model",
+   "kind": "attribute",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoModelForCausalLM.model"
+   ],
+   "doc": "",
+   "uses": 9,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.1 Linear Probes / 0 Setup",
+    "4.4 LLM Psychology & Persona Vectors / 3 Contrastive Prompting"
+   ],
+   "arena_examples": [
+    "NUM_LAYERS = len(model.model.layers)",
+    "INSTRUCT_NUM_LAYERS = len(instruct_model.model.layers)",
+    "self.hook = model.model.layers[self.layer].register_forward_hook(self._hook_fn)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.AutoTokenizer.eos_token",
+   "kind": "attribute",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoTokenizer.eos_token"
+   ],
+   "doc": "",
+   "uses": 8,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.1 Linear Probes / 0 Setup",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "2.4.1 RLHF / 2 LoRA"
+   ],
+   "arena_examples": [
+    "tokenizer.pad_token = tokenizer.eos_token",
+    "instruct_tokenizer.pad_token = instruct_tokenizer.eos_token",
+    "tokenizer_70b.pad_token = tokenizer_70b.eos_token"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.AutoTokenizer.pad_token",
+   "kind": "attribute",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoTokenizer.pad_token"
+   ],
+   "doc": "",
+   "uses": 9,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "4.3 Interpreting Reasoning: Thought Anchors / 3 White-box Methods",
+    "4.4 LLM Psychology & Persona Vectors / 2 Steering along the Assistant Axis",
+    "1.3.1 Linear Probes / 0 Setup"
+   ],
+   "arena_examples": [
+    "tokenizer.pad_token = tokenizer.eos_token",
+    "instruct_tokenizer.pad_token = instruct_tokenizer.eos_token",
+    "tokenizer_70b.pad_token = tokenizer_70b.eos_token"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.AutoTokenizer.padding_side",
+   "kind": "attribute",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoTokenizer.padding_side"
+   ],
+   "doc": "",
+   "uses": 7,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.1 Linear Probes / 0 Setup",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "1.3.4 Activation Oracles / 1 Introduction & using Activation Oracles"
+   ],
+   "arena_examples": [
+    "tokenizer.padding_side = \"right\"",
+    "instruct_tokenizer.padding_side = \"right\"",
+    "tokenizer_70b.padding_side = \"right\""
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.BitsAndBytesConfig",
+   "kind": "class",
+   "library": "transformers",
+   "forms": [
+    "transformers.BitsAndBytesConfig"
+   ],
+   "doc": "This is a wrapper class about all possible attributes and features that you can play with a model that has been loaded using `bitsandbytes`. Currently only supports `LLM.int8()`, `FP4`, and `NF4` quantization. If more methods are added to `bitsandbytes`, then more arguments will be added to this class.",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.1 Linear Probes / 0 Setup"
+   ],
+   "arena_examples": [
+    "quantization_config=BitsAndBytesConfig(load_in_8bit=True, llm_int8_threshold=2.0) if LOW_GPU_MEM else None,",
+    "quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type=\"nf4\", bnb_4bit_compute_dtype=t.float16)",
+    "else BitsAndBytesConfig(load_in_8bit=True),"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.PreTrainedModel",
+   "kind": "class",
+   "library": "transformers",
+   "forms": [
+    "transformers.PreTrainedModel"
+   ],
+   "doc": "Base class for all models. [`PreTrainedModel`] takes care of storing the configuration of the models and handles methods for loading, downloading and saving models as well as a few methods common to all models to: - resize the input embeddings Class attributes (overridden by derived classes): - **config_class** ([`PreTrainedConfig`]) -- A subclass of [`PreTrainedConfig`] to use as configuration class for this model architecture. - **base_model_prefix** (`str`) -- A string indicating the attribute associated to the ",
+   "uses": 22,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.4 Activation Oracles / 2 Implementing oracle components",
+    "2.4.1 RLHF / 1 RLHF via GRPO"
+   ],
+   "arena_examples": [
+    "model: PreTrainedModel,",
+    "def get_hf_submodule(model: PreTrainedModel, layer: int) -> torch.nn.Module:",
+    "model: PreTrainedModel"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.PreTrainedModel.config",
+   "kind": "attribute",
+   "library": "transformers",
+   "forms": [
+    "transformers.PreTrainedModel.config"
+   ],
+   "doc": "",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.4 Activation Oracles / 2 Implementing oracle components",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection",
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications"
+   ],
+   "arena_examples": [
+    "acts = t.zeros(len(texts), max_length, model.config.hidden_size, dtype=model.dtype)",
+    "model_name = model.config._name_or_path"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.PreTrainedModel.dtype",
+   "kind": "attribute",
+   "library": "transformers",
+   "forms": [
+    "transformers.PreTrainedModel.dtype"
+   ],
+   "doc": "`torch.dtype`: The dtype of the module (assuming that all the module parameters have the same dtype).",
+   "uses": 3,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications",
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection"
+   ],
+   "arena_examples": [
+    "acts = t.zeros(len(texts), max_length, model.config.hidden_size, dtype=model.dtype)",
+    "if adapter_name in name and (param.device != device or param.dtype != model.dtype):",
+    "param.data = param.data.to(device=device, dtype=model.dtype)"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.PreTrainedModel.model",
+   "kind": "attribute",
+   "library": "transformers",
+   "forms": [
+    "transformers.PreTrainedModel.model"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 3 Causal interventions",
+    "1.3.4 Activation Oracles / 2 Implementing oracle components"
+   ],
+   "arena_examples": [
+    "hook = model.model.layers[layer_idx].register_forward_hook(",
+    "return model.model.layers[layer]"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.PreTrainedTokenizerBase",
+   "kind": "class",
+   "library": "transformers",
+   "forms": [
+    "transformers.PreTrainedTokenizerBase"
+   ],
+   "doc": "Base class for all tokenizer backends.",
+   "uses": 22,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications",
+    "1.3.1 Linear Probes / 4 Probing for Deception",
+    "1.3.4 Activation Oracles / 2 Implementing oracle components",
+    "1.3.1 Linear Probes / 1 Setup & visualizing truth representations"
+   ],
+   "arena_examples": [
+    "tokenizer: PreTrainedTokenizerBase,",
+    "def get_segment_start_idx(formatted_prompt: str, tokenizer: PreTrainedTokenizerBase) -> int:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.PreTrainedTokenizerBase.padding_side",
+   "kind": "attribute",
+   "library": "transformers",
+   "forms": [
+    "transformers.PreTrainedTokenizerBase.padding_side"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "1.3.1",
+   "where": [
+    "1.3.1 Linear Probes / 5 Attention Probes for High-Stakes Detection"
+   ],
+   "arena_examples": [
+    "assert tokenizer.padding_side == \"right\", \"cutting off padding columns below assumes right padding\""
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "transformers.PreTrainedModel.set_adapter",
+   "kind": "method",
+   "library": "transformers",
+   "forms": [
+    "transformers.PreTrainedModel.set_adapter"
+   ],
+   "doc": "If you are not familiar with adapters and PEFT methods, we invite you to read more about them on the PEFT official documentation: https://huggingface.co/docs/peft Sets a specific adapter by forcing the model to use a that adapter and disable the other adapters.",
+   "uses": 3,
+   "written_by_learner": 2,
+   "first_section": "1.3.4",
+   "where": [
+    "1.3.4 Activation Oracles / 2 Implementing oracle components",
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications"
+   ],
+   "arena_examples": [
+    "model.set_adapter(\"default\")",
+    "model.set_adapter(\"oracle\")",
+    "model.set_adapter(oracle_lora_path)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformers.AutoTokenizer.batch_decode",
+   "kind": "method",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoTokenizer.batch_decode"
+   ],
+   "doc": "",
+   "uses": 6,
+   "written_by_learner": 1,
+   "first_section": "1.3.4",
+   "where": [
+    "4.1 Emergent Misalignment / 3 Activation Steering",
+    "1.3.4 Activation Oracles / 1 Introduction & using Activation Oracles",
+    "2.4.1 RLHF / 2 LoRA"
+   ],
+   "arena_examples": [
+    "top_preds_str = tokenizer.batch_decode(top_preds.unsqueeze(-1))",
+    "completions = self.tokenizer.batch_decode(sample_ids[:, -self.args.gen_len:], skip_special_tokens=True)",
+    "return tokenizer.batch_decode(out[:, inputs[\"input_ids\"].shape[1] :], skip_special_tokens=True)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "transformers.AutoTokenizer.eos_token_id",
+   "kind": "attribute",
+   "library": "transformers",
+   "forms": [
+    "transformers.AutoTokenizer.eos_token_id"
+   ],
+   "doc": "",
+   "uses": 7,
+   "written_by_learner": 1,
+   "first_section": "1.3.4",
+   "where": [
+    "4.1 Emergent Misalignment / 3 Activation Steering",
+    "1.3.4 Activation Oracles / 1 Introduction & using Activation Oracles",
+    "1.3.4 Activation Oracles / 3 Secret extraction & advanced applications",
+    "4.1 Emergent Misalignment / 1 Load & Test Model Organisms"
+   ],
+   "arena_examples": [
+    "tokenizer.pad_token_id = tokenizer.eos_token_id",
+    "llama_tokenizer.pad_token_id = llama_tokenizer.eos_token_id",
+    "pad_token_id=tokenizer.eos_token_id,"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  }
+ ]
+}

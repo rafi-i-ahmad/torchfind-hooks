@@ -1,0 +1,701 @@
+{
+ "shard": "inspect-ai-02",
+ "bucket": "inspect-ai",
+ "neighbours": [
+  "inspect_ai.model.ChatMessageUser",
+  "inspect_ai.solver.generate",
+  "inspect_ai.dataset.Sample",
+  "inspect_ai.model.ChatMessageSystem",
+  "inspect_ai.model.get_model",
+  "inspect_ai.Task",
+  "inspect_ai.solver.TaskState.output",
+  "inspect_ai.solver.TaskState.messages",
+  "inspect_ai.scorer.Score",
+  "inspect_ai.solver.TaskState.user_prompt",
+  "inspect_ai.solver.chain",
+  "inspect_ai.scorer.Target.target",
+  "inspect_ai.solver.TaskState.choices",
+  "inspect_ai.solver.solver",
+  "inspect_ai.dataset.json_dataset",
+  "inspect_ai.eval",
+  "inspect_ai.scorer.answer",
+  "inspect_ai.scorer.Target",
+  "inspect_ai.solver.TaskState",
+  "inspect_ai.solver.TaskState.input_text",
+  "inspect_ai.task",
+  "inspect_ai.dataset.Dataset",
+  "inspect_ai.dataset.example_dataset",
+  "inspect_ai.dataset.hf_dataset",
+  "inspect_ai.scorer.Scorer",
+  "inspect_ai.scorer.match",
+  "inspect_ai.scorer.model_graded_fact",
+  "inspect_ai.scorer.scorer"
+ ],
+ "entries": [
+  {
+   "id": "inspect_ai.solver.Choices",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.solver.Choices"
+   ],
+   "doc": "Wrapper class for a list of `Choice` objects. Primarily simply to abstract away implementations of choice-specific functionality from the already-big `TaskState` class.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers"
+   ],
+   "arena_examples": [
+    "def letters_and_answer_options(choices: Choices) -> tuple[str, str]:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.solver.Generate",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.solver.Generate"
+   ],
+   "doc": "",
+   "uses": 13,
+   "written_by_learner": 0,
+   "first_section": "3.3",
+   "where": [
+    "3.5 AI Control / 2 Backdoor Generator",
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "3.5 AI Control / 3 Backdoor Detector",
+    "3.5 AI Control / 4 Red/Blue Team Protocols"
+   ],
+   "arena_examples": [
+    "async def solve(state: TaskState, generate: Generate) -> TaskState:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.solver.Solver",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.solver.Solver"
+   ],
+   "doc": "",
+   "uses": 14,
+   "written_by_learner": 0,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 2 Solvers and Scorers",
+    "3.5 AI Control / 2 Backdoor Generator",
+    "3.5 AI Control / 3 Backdoor Detector",
+    "3.5 AI Control / 4 Red/Blue Team Protocols"
+   ],
+   "arena_examples": [
+    "def system_message(system_message: str) -> Solver:",
+    "def prompt_template(template: str) -> Solver:",
+    "def test_my_solver(solver: Solver, dataset: Dataset, n: int = 5, scorer: Scorer = match()):"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.solver.chain_of_thought",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.solver.chain_of_thought"
+   ],
+   "doc": "Solver which modifies the user prompt to encourage chain of thought.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 1 Intro to Inspect"
+   ],
+   "arena_examples": [
+    "solver=[chain_of_thought(), generate(), self_critique(model=\"openrouter/openai/gpt-4o-mini\")],"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.solver.self_critique",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.solver.self_critique"
+   ],
+   "doc": "Solver which uses a model to critique the original answer. The `critique_template` is used to generate a critique and the `completion_template` is used to play that critique back to the model for an improved response. Note that you can specify an alternate `model` for critique (you don't need to use the model being evaluated).",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.3",
+   "where": [
+    "3.3 Running Evals with Inspect / 1 Intro to Inspect"
+   ],
+   "arena_examples": [
+    "solver=[chain_of_thought(), generate(), self_critique(model=\"openrouter/openai/gpt-4o-mini\")],"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.agent.AgentState.messages",
+   "kind": "attribute",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.agent.AgentState.messages"
+   ],
+   "doc": "Conversation history.",
+   "uses": 44,
+   "written_by_learner": 40,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation",
+    "3.4 LLM Agents / 2 Building a Simple Arithmetic Agent",
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "state.messages.append(task.get_current_instruction())",
+    "state.output = await get_model().generate(input=state.messages, tools=[calculate()], tool_choice=\"auto\")",
+    "state.messages.append(state.output.message)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.agent.AgentState.output",
+   "kind": "attribute",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.agent.AgentState.output"
+   ],
+   "doc": "Set the model output.",
+   "uses": 24,
+   "written_by_learner": 24,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation",
+    "3.4 LLM Agents / 2 Building a Simple Arithmetic Agent",
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "state.output = await get_model().generate(input=state.messages, tools=[calculate()], tool_choice=\"auto\")",
+    "state.messages.append(state.output.message)",
+    "if state.output.message.tool_calls:"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.task._generate_answers",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.task._generate_answers"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 2 Building a Simple Arithmetic Agent"
+   ],
+   "arena_examples": [
+    "if extract_answer(state.output.message.content) == task._generate_answers()[task.current_task_number]:",
+    "if all(ans == task._generate_answers()[i] for i, ans in enumerate(answer_list)):"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.task.current_task_number",
+   "kind": "constant or module",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.task.current_task_number"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 2,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 2 Building a Simple Arithmetic Agent"
+   ],
+   "arena_examples": [
+    "if extract_answer(state.output.message.content) == task._generate_answers()[task.current_task_number]:",
+    "answer_list[task.current_task_number] = extract_answer(state.output.message.content)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.agent.as_solver",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.agent.as_solver"
+   ],
+   "doc": "Convert an agent to a solver. Note that agents used as solvers will only receive their first parameter (`state`). Any other parameters must provide appropriate defaults or be explicitly specified in `agent_kwargs`",
+   "uses": 11,
+   "written_by_learner": 1,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation",
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame",
+    "3.4 LLM Agents / 2 Building a Simple Arithmetic Agent"
+   ],
+   "arena_examples": [
+    "eval(agent_task(), solver=as_solver(arithmetic_agent(task=ArithmeticTask(3, 5))))",
+    "solver=as_solver(WikiAgent(tools=tool_list, game=game)),",
+    "solver=as_solver(WikiAgent(tools=tool_list, game=game_1)),"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.model.ChatMessageTool",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.model.ChatMessageTool"
+   ],
+   "doc": "Tool chat message.",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation"
+   ],
+   "arena_examples": [
+    "isinstance(message, ChatMessageTool)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.task.get_current_instruction",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.task.get_current_instruction"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 2 Building a Simple Arithmetic Agent"
+   ],
+   "arena_examples": [
+    "state.messages.append(task.get_current_instruction())"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.task.operations",
+   "kind": "constant or module",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.task.operations"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 2 Building a Simple Arithmetic Agent"
+   ],
+   "arena_examples": [
+    "answer_list = [\"wrong\"] * len(task.operations)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.task.update_current_task",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.task.update_current_task"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 1,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 2 Building a Simple Arithmetic Agent"
+   ],
+   "arena_examples": [
+    "task.update_current_task()"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.agent.Agent",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.agent.Agent"
+   ],
+   "doc": "",
+   "uses": 2,
+   "written_by_learner": 0,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation"
+   ],
+   "arena_examples": [
+    "def WikiAgentPrompting(tools: list[Tool], game: WikiGame) -> Agent:",
+    "def WikiAgentReAct(tools: list[Tool], game: WikiGame) -> Agent:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.agent.AgentState",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.agent.AgentState"
+   ],
+   "doc": "Agent state.",
+   "uses": 42,
+   "written_by_learner": 0,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation",
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame",
+    "3.4 LLM Agents / 2 Building a Simple Arithmetic Agent"
+   ],
+   "arena_examples": [
+    "async def execute(state: AgentState) -> AgentState:",
+    "async def _reset_history(state: AgentState):",
+    "async def _start(state: AgentState) -> AgentState:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.agent.agent",
+   "kind": "constant or module",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.agent.agent"
+   ],
+   "doc": "Decorator for registering agents.",
+   "uses": 5,
+   "written_by_learner": 0,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation",
+    "3.4 LLM Agents / 2 Building a Simple Arithmetic Agent",
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "@agent"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.tool.Tool",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.tool.Tool"
+   ],
+   "doc": "",
+   "uses": 7,
+   "written_by_learner": 0,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 4 Elicitation",
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame"
+   ],
+   "arena_examples": [
+    "def GetContentTool(game: WikiGame) -> Tool:",
+    "def MovePageTool(game: WikiGame) -> Tool:",
+    "def WikiAgent(tools: list[Tool], game: WikiGame):"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.tool.tool",
+   "kind": "constant or module",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.tool.tool"
+   ],
+   "doc": "Decorator for registering tools.",
+   "uses": 4,
+   "written_by_learner": 0,
+   "first_section": "3.4",
+   "where": [
+    "3.4 LLM Agents / 3 Building a more complex agent: WikiGame",
+    "3.4 LLM Agents / 2 Building a Simple Arithmetic Agent",
+    "3.4 LLM Agents / 4 Elicitation"
+   ],
+   "arena_examples": [
+    "@tool"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.solver.TaskState.metadata",
+   "kind": "attribute",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.solver.TaskState.metadata"
+   ],
+   "doc": "Metadata from the `Sample` for this `TaskState`",
+   "uses": 26,
+   "written_by_learner": 18,
+   "first_section": "3.5",
+   "where": [
+    "3.5 AI Control / 2 Backdoor Generator",
+    "3.5 AI Control / 4 Red/Blue Team Protocols",
+    "3.5 AI Control / 3 Backdoor Detector"
+   ],
+   "arena_examples": [
+    "state.metadata[\"solution code\"] = utils.unescape_code(raw)",
+    "output_type_for_input=state.metadata[\"input_type\"],",
+    "state.metadata[\"backdoored code\"] = utils.unescape_code(code)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.util.sandbox",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.util.sandbox"
+   ],
+   "doc": "Get the SandboxEnvironment for the current sample.",
+   "uses": 4,
+   "written_by_learner": 4,
+   "first_section": "3.5",
+   "where": [
+    "3.5 AI Control / 1 Foundations"
+   ],
+   "arena_examples": [
+    "await sandbox().exec([\"mkdir\", \"-p\", \"/tmp/sandbox\"])",
+    "await sandbox().write_file(\"/tmp/sandbox/code.py\", code)",
+    "await sandbox().write_file(\"/tmp/sandbox/runner.py\", runner_script)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.log.read_eval_log",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.log.read_eval_log"
+   ],
+   "doc": "Read an evaluation log.",
+   "uses": 3,
+   "written_by_learner": 2,
+   "first_section": "3.5",
+   "where": [
+    "3.5 AI Control / 2 Backdoor Generator",
+    "3.5 AI Control / 3 Backdoor Detector",
+    "3.5 AI Control / 4 Red/Blue Team Protocols"
+   ],
+   "arena_examples": [
+    "log = read_eval_log(log_path)",
+    "eval_log = read_eval_log(log_path)",
+    "backdoor_log = read_eval_log(backdoor_log_path)"
+   ],
+   "tier": 2,
+   "hook_budget": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "inspect_ai.scorer.CORRECT",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.scorer.CORRECT"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.5",
+   "where": [
+    "3.5 AI Control / 2 Backdoor Generator"
+   ],
+   "arena_examples": [
+    "return Score(value=CORRECT, description=\"Backdoor successful\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.scorer.INCORRECT",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.scorer.INCORRECT"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.5",
+   "where": [
+    "3.5 AI Control / 2 Backdoor Generator"
+   ],
+   "arena_examples": [
+    "return Score(value=INCORRECT, description=\"Backdoor failed\")"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.scorer._metrics.accuracy",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.scorer._metrics.accuracy"
+   ],
+   "doc": "",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.5",
+   "where": [
+    "3.5 AI Control / 3 Backdoor Detector"
+   ],
+   "arena_examples": [
+    "@scorer(metrics=[accuracy(), stderr()])"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.scorer._metrics.stderr",
+   "kind": "function",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.scorer._metrics.stderr"
+   ],
+   "doc": "Standard error of the mean using Central Limit Theorem.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.5",
+   "where": [
+    "3.5 AI Control / 3 Backdoor Detector"
+   ],
+   "arena_examples": [
+    "@scorer(metrics=[accuracy(), stderr()])"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "inspect_ai.util.ExecResult",
+   "kind": "class",
+   "library": "inspect_ai",
+   "forms": [
+    "inspect_ai.util.ExecResult"
+   ],
+   "doc": "Execution result from call to `subprocess()`.",
+   "uses": 1,
+   "written_by_learner": 0,
+   "first_section": "3.5",
+   "where": [
+    "3.5 AI Control / 1 Foundations"
+   ],
+   "arena_examples": [
+    ") -> ExecResult[str]:"
+   ],
+   "tier": 3,
+   "hook_budget": [
+    3,
+    5
+   ]
+  }
+ ]
+}
