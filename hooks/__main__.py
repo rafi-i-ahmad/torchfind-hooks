@@ -69,9 +69,17 @@ def main(argv=None) -> None:
     p.add_argument("--model", default="hotchpotch/bekko-embedding-v1-a25m")
     p.add_argument("--top-k", type=int, default=3)
 
+    p = sub.add_parser("dupes", help="duplicate check: drop hooks shared by unrelated entries, report ties between twins")
+    p.add_argument("--run", required=True)
+    p.add_argument("--drop-twins", action="store_true", help="also drop hooks shared by the same operation in two libraries or classes")
+    p.add_argument("--near", default=None, metavar="MODEL", help="embedding model: also list near-duplicate pairs (report only)")
+    p.add_argument("--threshold", type=float, default=0.95, help="cosine cut-off for --near")
+
     p = sub.add_parser("export", help="write out/hooks.json and out/section_priors.json")
     p.add_argument("--run", required=True)
-    p.add_argument("--unfiltered", action="store_true", help="export merged/ even if filtered/ exists")
+    p.add_argument("--source", default="auto", choices=["auto", "merged", "deduped", "filtered"],
+                   help="which set to export; auto takes filtered/ or deduped/ if exactly one exists, else merged/")
+    p.add_argument("--unfiltered", action="store_true", help="same as --source merged")
 
     a = ap.parse_args(argv)
     if a.cmd == "sources":
@@ -107,8 +115,11 @@ def main(argv=None) -> None:
         elif a.cmd == "roundtrip":
             from . import roundtrip
             roundtrip.main(a.run, a.model, a.top_k)
+        elif a.cmd == "dupes":
+            from . import dupes
+            dupes.main(a.run, a.drop_twins, a.near, a.threshold)
         elif a.cmd == "export":
-            report.export(a.run, filtered=not a.unfiltered)
+            report.export(a.run, filtered=not a.unfiltered, source=a.source)
 
 
 if __name__ == "__main__":

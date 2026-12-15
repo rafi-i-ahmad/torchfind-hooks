@@ -74,10 +74,23 @@ def stats(run: str) -> dict:
     return out
 
 
-def export(run: str, filtered: bool = True) -> None:
+def export_source(run: str, filtered: bool = True, source: str = "auto"):
+    """The folder to export: merged/, deduped/ (duplicate check) or filtered/ (round-trip filter)."""
+    d = config.RUNS / run
+    if source == "auto":
+        have = [s for s in ("filtered", "deduped") if (d / s).is_dir()] if filtered else []
+        if len(have) > 1:
+            raise SystemExit(f"runs/{run} has both filtered/ and deduped/: pass --source filtered, deduped or merged")
+        source = have[0] if have else "merged"
+    if not (d / source).is_dir():
+        raise SystemExit(f"runs/{run}/{source} does not exist")
+    return d / source
+
+
+def export(run: str, filtered: bool = True, source: str = "auto") -> None:
     """Write out/hooks.json (what Torchfind indexes) and out/section_priors.json (what its ranking boost needs)."""
     config.OUT.mkdir(exist_ok=True)
-    src = config.RUNS / run / ("filtered" if filtered and (config.RUNS / run / "filtered").is_dir() else "merged")
+    src = export_source(run, filtered, source)
     meta = {e["id"]: e for s in load_shards() for e in s["entries"]}
     entries = []
     for p in sorted(src.glob("*.json")):

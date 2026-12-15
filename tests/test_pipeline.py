@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from hooks import batch, config, inputs, parse, report, roundtrip
+from hooks import batch, config, dupes, inputs, parse, report, roundtrip
 from hooks.docs import StaticResolver, excerpt
 
 
@@ -197,6 +197,55 @@ def test_roundtrip_catches_a_hook_that_sits_with_a_sibling():
     owners = ["A", "A", "A", "B", "B", "A"]  # the last hook belongs to A but points along B
     ranks, better = roundtrip.rank_own_entry(np.stack(vectors), owners)
     assert ranks[:5] == [1, 1, 1, 1, 1] and ranks[5] == 2 and better[5][0][0] == "B"
+
+
+# ------------------------------------------------------------------ duplicate check
+def _dupe_entries():
+    h = lambda *texts: [{"text": t, "type": "intent", "sources": ["fable"]} for t in texts]
+    return [{"id": "numpy.log", "hooks": h("Natural logarithm of each element", "ln on an array")},
+            {"id": "torch.log", "hooks": h("natural  logarithm of each element.", "ln on a tensor")},
+            {"id": "numpy.add", "hooks": h("function form of the operator", "the + operator as a function")},
+            {"id": "numpy.multiply", "hooks": h("function form of the operator", "the * operator as a function")},
+            {"id": "torch.nn.functional.cosine_similarity", "hooks": h("cosine of the angle between two vectors")},
+            {"id": "torch.cosine", "hooks": h("cosine of the angle between two vectors")}]
+
+
+def test_duplicates_are_ties_for_twins_and_dropped_otherwise():
+    groups = {g["text"].lower(): g for g in dupes.find_duplicates(_dupe_entries(), {"torch.cosine": ["torch.cosine_similarity"]})}
+    assert len(groups) == 3  # "the + operator" and "the * operator" are different hooks
+    assert groups["natural logarithm of each element"]["twins"]  # same final name; case, spacing and the full stop ignored
+    assert not groups["function form of the operator"]["twins"]
+    assert groups["cosine of the angle between two vectors"]["twins"]  # the shared name comes from a form
+
+
+def test_dupes_writes_a_deduped_set_and_export_needs_a_choice(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "RUNS", tmp_path / "runs")
+    monkeypatch.setattr(dupes, "load_shards", lambda: [])
+    merged = tmp_path / "runs" / "t" / "merged"
+    merged.mkdir(parents=True)
+    (merged / "t-01.json").write_text(json.dumps({"entries": [e | {"rejected": []} for e in _dupe_entries()]}))
+    rep = dupes.main("t")
+    kept = {e["id"]: [h["text"] for h in e["hooks"]] for e in json.loads((tmp_path / "runs" / "t" / "deduped" / "t-01.json").read_text())["entries"]}
+    assert kept["numpy.add"] == ["the + operator as a function"] and len(kept["torch.log"]) == 2
+    assert rep["dropped_hooks"] == 4 and len(rep["ties_kept"]) == 1  # without forms the cosine pair is not a twin
+    assert len(json.loads((merged / "t-01.json").read_text())["entries"][2]["hooks"]) == 2  # merged/ is untouched
+    assert dupes.main("t", drop_twins=True)["dropped_hooks"] == 6
+
+    assert report.export_source("t").name == "deduped"
+    (tmp_path / "runs" / "t" / "filtered").mkdir()
+    with pytest.raises(SystemExit):
+        report.export_source("t")
+    assert report.export_source("t", source="deduped").name == "deduped" and report.export_source("t", filtered=False).name == "merged"
+
+
+def test_near_duplicates_skip_exact_matches_and_same_entry_pairs():
+    np = pytest.importorskip("numpy")
+    entries = [{"id": "m.W_K", "hooks": [{"text": "key weights, not query weights"}, {"text": "keys"}]},
+               {"id": "m.W_Q", "hooks": [{"text": "query weights, not key weights"}, {"text": "Keys"}]}]
+    unit = lambda *v: np.array(v) / np.linalg.norm(v)
+    vectors = np.stack([unit(1, 0.05), unit(0, 1), unit(1, 0.0), unit(0, 1)])
+    pairs = dupes.near_duplicates(entries, vectors, 0.95)
+    assert len(pairs) == 1 and {pairs[0]["a"]["id"], pairs[0]["b"]["id"]} == {"m.W_K", "m.W_Q"} and not pairs[0]["twins"]
 
 
 def test_estimate_runs_on_real_inputs():

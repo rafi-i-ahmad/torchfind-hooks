@@ -212,7 +212,10 @@ def collect_gen(run: str) -> dict:
     """Download finished generation batches, clean them and report what needs redoing."""
     d, shards = run_dir(run), {s["shard"]: s for s in load_shards()}
     report = {"ok": 0, "redo": []}
-    for b in read_state(run)["gen"]:
+    state = read_state(run)
+    for b in state["gen"]:
+        if b.get("collected"):  # already downloaded: collecting it again would double-count usage and re-list old failures
+            continue
         for cid, ok, text, stop, usage, err in batch_results(b["id"]):
             _, key, shard_id = cid.split("-", 2)
             (d / "raw" / f"{cid}.txt").write_text(text)
@@ -234,6 +237,8 @@ def collect_gen(run: str) -> dict:
             cleaned["problems"] = problems
             (out / f"{shard_id}.json").write_text(json.dumps(cleaned, indent=1, ensure_ascii=False))
             report["ok"] += 1
+        b["collected"] = True
+    write_state(run, state)
     (d / "collect_gen_report.json").write_text(json.dumps(report, indent=1))
     print(f"generation: {report['ok']} shard outputs saved; {len(report['redo'])} to redo "
           f"(`submit-gen --missing-only` resubmits them)")
@@ -285,7 +290,10 @@ def collect_merge(run: str) -> dict:
     d, shards = run_dir(run), {s["shard"]: s for s in load_shards()}
     maps = json.loads((d / "merge_labels.json").read_text())
     report = {"ok": 0, "redo": []}
-    for b in read_state(run)["merge"]:
+    state = read_state(run)
+    for b in state["merge"]:
+        if b.get("collected"):
+            continue
         for cid, ok, text, stop, usage, err in batch_results(b["id"]):
             shard_id = cid.split("-", 1)[1]
             (d / "raw" / f"{cid}.txt").write_text(text)
@@ -308,6 +316,8 @@ def collect_merge(run: str) -> dict:
             cleaned["merger"] = b.get("merger", config.MERGER)
             (d / "merged" / f"{shard_id}.json").write_text(json.dumps(cleaned, indent=1, ensure_ascii=False))
             report["ok"] += 1
+        b["collected"] = True
+    write_state(run, state)
     (d / "collect_merge_report.json").write_text(json.dumps(report, indent=1))
     print(f"merge: {report['ok']} shards saved; {len(report['redo'])} to redo (`submit-merge --missing-only` resubmits them)")
     for r in report["redo"]:

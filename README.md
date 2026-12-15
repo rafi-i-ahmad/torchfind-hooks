@@ -2,7 +2,7 @@
 
 Search hooks for [Torchfind](https://torchfind.rafi-ai.chatgpt.site), the in-browser docs search for an ARENA coding tutor.
 
-A learner who has forgotten a function's name types a description ("repeat along a dimension without copying memory"). Docstrings rarely use those words, so the search misses. This repo builds the fix offline: for every library symbol the ARENA curriculum uses, three Claude models write short learner-style phrases ("hooks"), a fourth pass merges them, and an embedding filter drops any hook that does not find its own symbol. Nothing generative runs when a learner searches.
+A learner who has forgotten a function's name types a description ("repeat along a dimension without copying memory"). Docstrings rarely use those words, so the search misses. This repo builds the fix offline: for every library symbol the ARENA curriculum uses, three Claude models write short learner-style phrases ("hooks"), a fourth pass merges them, and a duplicate check drops any hook that sits on two unrelated symbols. Nothing generative runs when a learner searches.
 
 ```mermaid
 flowchart LR
@@ -12,7 +12,7 @@ flowchart LR
     D --> I
     I --> G[generate<br/>Sonnet, Opus, Fable<br/>Batch API]
     G --> M[merge blind<br/>Batch API]
-    M --> R[round-trip filter<br/>embedding model]
+    M --> R[duplicate check]
     R --> X[out/hooks.json<br/>out/section_priors.json]
 ```
 
@@ -24,10 +24,13 @@ flowchart LR
 | Docstring excerpts (`data/docs.json`) | done: 830 of 1,090 symbols have one |
 | Generation inputs (`data/inputs/`) | done: 1,054 entries in 36 shards |
 | Pilot on sections 0.0 and 0.1 (`data/pilot/`) | done: 48 entries, 3 models, merged |
-| Full generation and merge | **not run**: needs an API key (`python -m hooks submit-gen`) |
-| Round-trip filter and export | code written and unit-tested; not run on real embeddings |
+| Full generation and merge (run `full`) | done on 15 December 2026: 7,439 hooks for all 1,054 entries, merged by Fable |
+| Merger comparison (runs `full-merger-opus`, `full-merger-sonnet`) | done: Opus and Sonnet favour Fable's hooks about as much as Fable does |
+| Round-trip filter | run once, **not used**: it dropped 69% of the hooks regardless of quality |
+| Duplicate check and export | done: `out/hooks.json` holds 7,437 hooks (`out/` and `runs/` are git-ignored) |
+| Joining to Torchfind's index, and evaluation | not started; both happen on the Torchfind side |
 
-The Batch API code is written against the Anthropic Python SDK's signatures (checked on 2.21.0) and tested offline with canned replies. It has not been run against the live API yet. Run `smoke` on one shard first.
+The Batch API code ran against the live API on 15 December 2026 with the Anthropic Python SDK 2.21.0. "Full run result" below has the numbers.
 
 ## Quick start
 
@@ -48,16 +51,21 @@ python -m hooks status --run full --wait
 python -m hooks collect-merge --run full
 
 python -m hooks stats --run full         # what each model contributed
-pip install -e ".[embed]"
-python -m hooks roundtrip --run full --model hotchpotch/bekko-embedding-v1-a25m
-python -m hooks export --run full        # out/hooks.json, out/section_priors.json
+python -m hooks dupes --run full         # drop hooks shared by unrelated entries; add --near <embedding model> to list near-duplicates
+python -m hooks export --run full --source deduped   # out/hooks.json, out/section_priors.json (--source merged, deduped or filtered)
 ```
 
-`--only torch-core numpy` restricts any submit command to shards with those prefixes. `--merger claude-opus-5-5` changes the merging model.
+`--only torch-core numpy` restricts any submit command to shards with those prefixes. `--merger claude-opus-5-5` changes the merging model. To compare mergers on the same candidates, copy `runs/full/gen` into a new run folder and run `submit-merge --run <new run> --merger <model id>` there.
+
+`python -m hooks roundtrip --run full --model hotchpotch/bekko-embedding-v1-a25m` is the round-trip filter. It still runs, but its result is not used (see "Full run result").
+
+The embedding commands (`roundtrip`, `dupes --near`) need `pip install -e ".[embed]"` and a PyTorch build for your machine. PyTorch stopped publishing Intel-Mac builds after 2.2.2, so on an Intel Mac use a separate Python 3.11 environment with `torch==2.2.2`, `numpy<2` and `transformers==4.57.6`.
 
 ## Cost
 
-`python -m hooks estimate` prints about **$67 at batch prices** for everything (generation about $31, merge about $37). That figure assumes 2.5 characters per token, the midpoint of each entry's hook budget, and one thinking token per visible output token. The last assumption is a guess, so treat the total as accurate to within a factor of two. `runs/<run>/usage.json` records the real token counts as results are collected.
+`python -m hooks estimate` prints about **$67 at batch prices** for everything (generation about $31, merge about $37). That figure assumes 2.5 characters per token, the midpoint of each entry's hook budget, and one thinking token per visible output token. `runs/<run>/usage.json` records the real token counts as results are collected.
+
+The full run cost about **$63**: generation $26 (Sonnet $3, Opus $5, Fable $18) and the Fable merge $37. The two comparison merges added $19 (Opus $12, Sonnet $7).
 
 ## What is in `data/`
 
@@ -95,7 +103,51 @@ Sections 0.0 and 0.1, 48 entries, same prompt to each model, merged by Fable wit
 | Opus 5.5 | 304 | 274 | 8 | 12 |
 | Fable 5.2 | 371 | 358 | 70 | 6 |
 
-387 hooks were kept. Fable plus either other model covers 98% of them. The merger was also Fable, so it may favour its own phrasing; the round-trip filter is the neutral check.
+387 hooks were kept. Fable plus either other model covers 98% of them. The merger was also Fable, which raised the question of whether it favoured its own phrasing; the full run tested that with two other mergers.
+
+## Full run result
+
+All 1,054 entries, 15 December 2026, same prompts as the pilot, merged by Fable.
+
+| Model | Hooks written | In final set | Only this model | Rejected |
+|---|---|---|---|---|
+| Sonnet 5.5 | 6,224 | 5,464 | 384 | 334 |
+| Opus 5.5 | 5,376 | 5,047 | 223 | 128 |
+| Fable 5.2 | 6,749 | 6,522 | 1,104 | 41 |
+
+7,439 hooks were kept, 7.1 per entry: 3,880 proposed by all three models, 1,841 by two, 1,711 by one, and 7 written by the merger.
+
+What needed redoing:
+
+- Fable ran out of output tokens on the three largest torch-core shards, because thinking tokens count towards `max_tokens`. `GEN_MAX_TOKENS` went from 32,000 to 64,000 and the resubmission succeeded.
+- Four outputs each skipped one entry. A resubmission fixed three. Opus skipped the `TransformerBridge` class twice, so that entry was requested alone, with the rest of its shard as neighbours, and spliced in (recorded in the output file's `problems`).
+
+### Does the merger favour its own hooks?
+
+The merge was repeated with Opus and with Sonnet on the same 108 candidate sets, writers hidden as A/B/C.
+
+| Merger | Final hooks | Credited to Fable alone | To Sonnet alone | To Opus alone | Fable's candidates kept word for word |
+|---|---|---|---|---|---|
+| Fable | 7,439 | 1,104 (14.8%) | 384 (5.2%) | 223 (3.0%) | 78% |
+| Opus | 7,363 | 1,001 (13.6%) | 403 (5.5%) | 197 (2.7%) | 76% |
+| Sonnet | 7,194 | 1,025 (14.2%) | 452 (6.3%) | 201 (2.8%) | 62% |
+
+Every merger credits about 88% of its final set to Fable, against about 74% to Sonnet and 68% to Opus. Of the 1,104 hooks the Fable merger credited to Fable alone, the Opus merger kept 84% word for word. Self-preference exists but is small: Fable keeps about 10% more Fable-only hooks than the other two mergers do, Sonnet tilts slightly towards its own, and Opus not at all. Sonnet rewrites the most (18% of its final hooks match no writer's wording, against 8% for Opus and 4% for Fable). The export uses the Fable merge.
+
+### Round-trip filter: not used
+
+`roundtrip` keeps a hook only if its own entry ranks in the top 3 when the hook is scored against every entry's other hooks. With `hotchpotch/bekko-embedding-v1-a25m` it kept 2,330 of 7,439 hooks and left 249 entries with none. It dropped 69% of hooks whether one, two or three models had proposed them, so it does not measure hook quality. An entry's hooks are written to differ from one another (intent, maths, contrast, curriculum use), so a hook is often closer to a related entry's hooks than to its own siblings: "name the y axis of my plot" was dropped from `matplotlib.pyplot.ylabel` because `xlabel`'s hooks sit closer.
+
+### Duplicate check
+
+`dupes` compares hook text across entries, ignoring case, spacing and closing punctuation. 18 texts sit on more than one entry:
+
+- 17 are ties between the same operation in two libraries or classes ("natural logarithm of each element" on `numpy.log` and `torch.log`). The entries share their final name. The ties are kept, because the phrase is right for both; `--drop-twins` removes them.
+- 1 is shared by entries with different names ("np.single equivalent dtype" on `torch.float` and `torch.float32`) and is dropped from both.
+
+The export therefore holds 7,437 hooks.
+
+`dupes --near <embedding model>` lists pairs of hooks on different entries with cosine similarity of 0.95 or more, and drops nothing. There are 37 such pairs, and 13 of them are mirrored contrast hooks: "key weights, not query weights" on `W_K` against "query weights, not key weights" on `W_Q`. The embedding model cannot tell these apart, so a search may return either entry for both phrasings.
 
 ## Using the output in Torchfind
 
@@ -118,4 +170,6 @@ python -m hooks docs && python -m hooks inputs
 
 - Method owners are partly guessed. `resolution` in `arena_symbols.csv` says how each name was resolved (`import`, `typed`, `by_name`).
 - 642 attribute names in ARENA's solutions could not be attached to a library (config fields, plot methods, API response fields). They are listed in `arena_symbols.json` under `unresolved_attributes` and get no hooks.
-- Hooks are written from docstrings and the models' knowledge. A wrong hook sends learners to the wrong symbol, so run the round-trip filter and spot-check `rejected` before indexing.
+- Hooks are written from docstrings and the models' knowledge. A wrong hook sends learners to the wrong symbol, and nothing in this repo tests the hooks against real learner queries. Spot-check `rejected` in `runs/<run>/merged/` and evaluate in Torchfind before relying on them.
+- Contrast hooks of the form "X, not Y" embed almost identically to their mirror image on the neighbouring entry (see "Duplicate check").
+- `python -m hooks leaks` flags 87 hooks in the full run as possibly containing the symbol's own name. Those read so far were attribute names that are ordinary words (`layer`, `model`, `name`, `device`).

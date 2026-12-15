@@ -19,8 +19,10 @@ MODELS = {
 # The model that combines the candidate sets. It sees them as A, B, C in a random order.
 MERGER = "claude-fable-5-2"
 
-GEN_MAX_TOKENS = 32_000
-MERGE_MAX_TOKENS = 64_000
+# Ceilings, not targets. They include thinking tokens, which Fable and Opus always spend: at 32,000 Fable ran out
+# on the three largest torch-core shards with 31 to 34 of 36 entries written (full run, 15 December 2026).
+GEN_MAX_TOKENS = 64_000
+MERGE_MAX_TOKENS = 128_000
 
 # Libraries whose symbols get the largest hook budget.
 CORE_LIBS = {"torch", "numpy", "einops", "jaxtyping", "transformer_lens"}
